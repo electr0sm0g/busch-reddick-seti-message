@@ -14,10 +14,10 @@ the verdicts of `brdecode.check` depends on this module: it was written after
 they were finished, and it is used for comparison only.
 
 The decoded text and the digits are not two views of one object. The text has
-five copies of the first block of statements where the digits have six; one
-line of the text (the composition of Neptune) is not in the digits; the three
-copies of the block of constants are identical in the digits and differ in
-the text. Each can therefore be wrong where the other is right, and ORIGIN
+five copies of the first block of statements where the digits have six; two
+statements of the text (a second formula for the Planck time, the composition
+of Neptune) are not in the digits; the three copies of the block of constants
+are identical in the digits and differ in the text. Each can therefore be wrong where the other is right, and ORIGIN
 records which:
 
     "encoding"  the decoded text is right, or different; the defect was made
@@ -63,8 +63,10 @@ KEY = OrderedDict([
     ("31130303", "Moon"), ("31131000", "Mars"), ("31131100", "Jupiter"), ("31131200", "Saturn"),
     ("31131300", "Uranus"), ("31132000", "Neptune"),
 ])
-# The key also gives four examples of numbers. The third is wrong by its own rule.
-KEY_NUMBER_EXAMPLES = (("10000001", "+1"), ("12313101", "+1729"), ("20000001", "-1"), ("20000022", "-10"))
+# The key also gives five examples of numbers. The second is printed without its figure, and
+# the third is wrong by the rule of the message.
+KEY_NUMBER_EXAMPLES = (("10000001", "+1"), ("10000003", "+"), ("12313101", "+1729"), ("20000001", "-1"),
+                       ("20000022", "-10"))
 
 # Words whose reading in `brdecode.language` did not come from the digits alone.
 FROM_THE_KEY = {
@@ -154,15 +156,31 @@ ORIGIN_OF_KIND = {
 
 # Differences between the decoded text and the digits that no check on the digits could find.
 ONLY_BY_COMPARISON = (
+    # figures
     ("p40.9.4", 11, "e = 2 . 78183 in the text; the digits have 2.71826, which is right"),
     ("p46.32.2", 14, "abundance of 18_O in the Sun: 1 . 57 x 10^-5 in the text, 1.5075 x 10^-5 in the digits"),
     ("p60.8.2", 23, "argon in the air: 0 . 00930 in the text, 0.00897 in the digits"),
+    ("p44.42.4", 14, "1/alpha: 137 . 035999 in the text, 137.03613 in the digits"),
+    ("p45.8.5", 14, "mass of the proton: 7 . 68513 in the text, 7.68549 in the digits (with the class digit "
+                    "of the fraction put right)"),
+    ("p47.32.6", 15, "red line of hydrogen: 4 . 06063 in the text, 4.06079 in the digits"),
+    ("p59.40.6", 23, "silicon in the Earth: 0 . 139 in the text, 0.13995 in the digits"),
+    ("p60.6.7", 23, "oxygen in the air: 0 . 20862 in the text, 0.20850 in the digits"),
+    ("p62.34.4", 24, "hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits"),
+    ("p38.15.3", 10, "1/3, and the square roots of 2 and 5: 0 . 333, 1 . 414 and 2 . 2 in the text; the digits "
+                     "are closer, 0.33331, 1.41418 and 2.23602"),
+    # statements
     ("p44.39.1", 14, "alpha = * ( 7 . 29735 , 0 . 001 ) in the text; the digits write the factor as 10^-3"),
     ("p45.42.2", 21, "the text has 't_pl = l_pl / c' in two of its three copies of the block of constants "
                      "and 'T_pl = e_pl / k', 'P_pl = c^5 / G' in the other; the digits have all three "
                      "statements in each copy"),
     (None, 21, "t_pl = ^ ( / ( * ( h_b , G ) , ^ ( c , 5 ) ) , 0 . 5 ): in the text, not in the digits"),
     (None, 25, "( m = * ( m , 1 ) ), the last line of Neptune's entry: in the text, not in the digits"),
+    # brackets
+    ("p37.32.3", 10, "eleven statements of the text lack a closing bracket in at least one copy, and the relation "
+                     "between alpha and the electric charge has one too many; the digits are balanced there"),
+    ("p47.18.6", 15, "mass, radius and binding energy of 1_H: in the text a bracket closes after the mantissa, as "
+                     "it does for 2_H, 3_He and 4_He; the digits are right for 1_H"),
     ("p47.28.7", 15, "list of spectral lines: the text opens a bracket before each wavelength and never "
                      "closes it; the digits have a plain list"),
     ("p47.17.5", 15, "composition of the nuclides: '+ ( + ( a , b , c ) )' with a bracket missing in the "

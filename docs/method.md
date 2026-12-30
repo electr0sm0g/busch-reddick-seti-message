@@ -215,8 +215,9 @@ two statements, the definitions of the Planck mass and of the Planck energy
 (p45.10.6 and p45.32.5). Both are true if the word is ħ and false, by a factor
 √(2π) = 2.5066, if it is h. In the message the two words therefore have the same value.
 
-The key illustrates the notation of numbers with four examples. One of them is wrong:
-`12313101` is given as +1729; by the rule of the message it is 11729.
+The key illustrates the notation of numbers with five examples. One of them is wrong:
+`12313101` is given as +1729; by the rule of the message it is 11729. Another is
+unfinished: `10000003` is given as `+`, without the figure 3.
 
 ## 6. How a statement is checked
 
@@ -323,11 +324,11 @@ is then 0.13 per cent too small.
 The reading and the verdict of each of the 289 statements are printed in the
 [README](../README.md#the-plain-text), in a section that the programs write
 themselves. The defects are listed with positions in [errata.md](errata.md), and
-with every copy in the results file. The listing has 74 entries. One slip of the authors can appear
-under more than one heading (the semi-major axis of Mercury is both a value that differs
-from the reference and a contradiction of the third law), and one entry can cover many
-words (the `add` for `mul` of a whole planet), so 74 is the length of a list, not a count
-of independent errors.
+with every copy in the results file. The listing has 74 entries. One slip of the authors
+can appear under more than one heading (the semi-major axis of Mercury is both a value
+that differs from the reference and a contradiction of the third law), and one entry can
+cover many words (the `add` for `mul` of a whole planet), so 74 is the length of a list,
+not a count of independent errors.
 
 The most systematic defect: in the records of the proton, the eight planets and the Moon,
 every multiplication is written with the word for addition, and every period is given in
@@ -383,11 +384,22 @@ subtraction; the radius of the Earth, a thousand times too large; the two bounds
 mass of the Earth's atmosphere, which are in kilograms and exclude each other.
 
 The comparison also shows differences that no check of the digits can find, because the
-digits are right or merely different. There are nine; the report lists them. Three are
-figures: the text gives e as 2.78183 where the digits have 2.71826; the abundance of ¹⁸O
-in the Sun and the argon of the Earth's atmosphere differ between the two. Two statements
-of the text are not in the digits at all. The text has five copies of the first block
-where the digits have six.
+digits are right or merely different. The report lists them in eighteen entries:
+
+- Nine are figures. The text gives e as 2.78183 where the digits have 2.71826. The
+  abundance of ¹⁸O in the Sun and the argon of the Earth's atmosphere differ by about 4
+  per cent. In six other values only the last digits differ, by less than 1 per cent: 1/α,
+  the mass of the proton, the red line of hydrogen, the silicon of the Earth, the oxygen
+  of the air and the hydrogen of Jupiter.
+- One is a matter of rounding: the text has fewer decimals for 1/3, √2 and √5.
+- Four concern whole statements. Two statements of the text are not in the digits at all,
+  the first statement about α is written in another form, and the text changes the last
+  statements of the block of constants from one copy to another.
+- Four are brackets missing or misplaced in the text where the digits are right.
+
+The number of copies differs too. The text has five copies of the first block where the
+digits have six, and five copies of the four statements about mixed numbers where the
+digits have four.
 
 The comparison itself needs the decoded text, which is not redistributed here, so it is
 not reproduced by the programs: the table of origins is data, and each line of it can be

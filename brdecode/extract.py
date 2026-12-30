@@ -40,6 +40,7 @@ import os
 import re
 import sys
 import zlib
+from http.client import HTTPException
 
 from . import __author__, __email__, __version__
 from . import corpus
@@ -428,7 +429,11 @@ def write(data, path=None, say=print):
     pdf_sha256 = hashlib.sha256(data).hexdigest()
     say("PDF: %d bytes, SHA-256 %s (%s)" % (len(data), pdf_sha256,
                                            KNOWN_PDF.get(pdf_sha256, "not a file this was tested with")))
-    by_page = message(data)
+    try:
+        by_page = message(data)
+    except (AttributeError, IndexError, OverflowError, RecursionError, TypeError) as error:
+        raise PdfError("the file is damaged, or built in a way this reader does not know (%s: %s)"
+                       % (type(error).__name__, error))
     count, found = digest(by_page)
     say("message: pages %d to %d, %d lines, %d groups, SHA-256 %s"
         % (FIRST_PAGE, LAST_PAGE, sum(len(lines) for lines in by_page.values()), count, found))
@@ -454,7 +459,7 @@ def main(argv=None):
             with io.open(argv[0], "rb") as handle:
                 data = handle.read()
         write(data)
-    except (PdfError, IOError, OSError, ValueError, KeyError, zlib.error) as error:
+    except (PdfError, HTTPException, OSError, ValueError, KeyError, zlib.error) as error:
         print("extract: %s: %s" % (type(error).__name__, error))
         print("Get the PDF by hand from %s and run: python -m brdecode extract PAPER.pdf" % ARXIV_ABSTRACT)
         return 1

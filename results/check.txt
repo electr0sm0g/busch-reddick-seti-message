@@ -1213,6 +1213,7 @@ the word 31002013, read as h-bar and as h:
    p45.10.6  m_Pl = pow(mul(hbar, div(c, G)), 0.2000000) -> with h-bar: TRUE; with h: FALSE, sides in the ratio 2.5066
    p45.32.5  E_Pl = pow(mul(hbar, div(pow(c, 11), G)), 0.2000000) -> with h-bar: TRUE; with h: FALSE, sides in the ratio 2.5066
    example of the key: 10000001 is given as +1; by the rule of the message it is +1
+   example of the key: 10000003 is given as +; by the rule of the message it is +3   <- the figure is missing
    example of the key: 12313101 is given as +1729; by the rule of the message it is +11729   <- the example is wrong
    example of the key: 20000001 is given as -1; by the rule of the message it is -1
    example of the key: 20000022 is given as -10; by the rule of the message it is -10
@@ -1220,10 +1221,19 @@ differences between the authors' decoded text and the digits that no check of th
    [p40.9.4; text page 11] e = 2 . 78183 in the text; the digits have 2.71826, which is right
    [p46.32.2; text page 14] abundance of 18_O in the Sun: 1 . 57 x 10^-5 in the text, 1.5075 x 10^-5 in the digits
    [p60.8.2; text page 23] argon in the air: 0 . 00930 in the text, 0.00897 in the digits
+   [p44.42.4; text page 14] 1/alpha: 137 . 035999 in the text, 137.03613 in the digits
+   [p45.8.5; text page 14] mass of the proton: 7 . 68513 in the text, 7.68549 in the digits (with the class digit of the fraction put right)
+   [p47.32.6; text page 15] red line of hydrogen: 4 . 06063 in the text, 4.06079 in the digits
+   [p59.40.6; text page 23] silicon in the Earth: 0 . 139 in the text, 0.13995 in the digits
+   [p60.6.7; text page 23] oxygen in the air: 0 . 20862 in the text, 0.20850 in the digits
+   [p62.34.4; text page 24] hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits
+   [p38.15.3; text page 10] 1/3, and the square roots of 2 and 5: 0 . 333, 1 . 414 and 2 . 2 in the text; the digits are closer, 0.33331, 1.41418 and 2.23602
    [p44.39.1; text page 14] alpha = * ( 7 . 29735 , 0 . 001 ) in the text; the digits write the factor as 10^-3
    [p45.42.2; text page 21] the text has 't_pl = l_pl / c' in two of its three copies of the block of constants and 'T_pl = e_pl / k', 'P_pl = c^5 / G' in the other; the digits have all three statements in each copy
    [not in the digits; text page 21] t_pl = ^ ( / ( * ( h_b , G ) , ^ ( c , 5 ) ) , 0 . 5 ): in the text, not in the digits
    [not in the digits; text page 25] ( m = * ( m , 1 ) ), the last line of Neptune's entry: in the text, not in the digits
+   [p37.32.3; text page 10] eleven statements of the text lack a closing bracket in at least one copy, and the relation between alpha and the electric charge has one too many; the digits are balanced there
+   [p47.18.6; text page 15] mass, radius and binding energy of 1_H: in the text a bracket closes after the mantissa, as it does for 2_H, 3_He and 4_He; the digits are right for 1_H
    [p47.28.7; text page 15] list of spectral lines: the text opens a bracket before each wavelength and never closes it; the digits have a plain list
    [p47.17.5; text page 15] composition of the nuclides: '+ ( + ( a , b , c ) )' with a bracket missing in the text, 'add(a, b, c)' in the digits
 

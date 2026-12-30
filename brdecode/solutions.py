@@ -32,7 +32,7 @@ END = "<!-- solutions:end -->"
 # Markdown helpers
 # ---------------------------------------------------------------------------
 def code(text):
-    """Inline code; the cipher alphabets contain no backquote."""
+    """Inline code; no reading contains a backquote."""
     return "`%s`" % text
 
 
@@ -207,6 +207,8 @@ def main(argv=None):
             current = embedded(handle.read()) == section()
         print("README.md is up to date" if current else "README.md is STALE: run python -m brdecode.solutions --write")
         return 0 if current else 1
+    if hasattr(sys.stdout, "reconfigure"):                      # the section has signs that a legacy encoding lacks
+        sys.stdout.reconfigure(encoding="utf-8")
     print(section())
     return 0
 

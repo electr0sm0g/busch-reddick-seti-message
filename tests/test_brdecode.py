@@ -9,8 +9,11 @@ them are skipped, and the others (the reader of the PDF, the language) run.
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
+import contextlib
 import hashlib
+import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -102,6 +105,22 @@ class ExtractTest(unittest.TestCase):
             extract.message(make_pdf(contents[:5]))
         with self.assertRaises(extract.PdfError):
             extract.message(b"<html>not the paper</html>")
+
+    def test_a_damaged_file_gives_a_message(self):
+        data = make_pdf([piece(72, 700, "00000000")])
+        folder = tempfile.mkdtemp()
+        path, said = os.path.join(folder, "damaged.pdf"), io.StringIO()
+        damaged = [data[:n] for n in range(0, len(data), 7)]
+        damaged += [data[:n] + b"R" + data[n + 1:] for n in range(len(data))]
+        try:
+            for content in damaged:
+                with open(path, "wb") as out:
+                    out.write(content)
+                with contextlib.redirect_stdout(said):
+                    self.assertEqual(extract.main([path]), 1)                  # no exception, and nothing written
+        finally:
+            shutil.rmtree(folder)
+        self.assertIn("extract: PdfError: the file is damaged", said.getvalue())
 
     def test_fetch_makes_one_request(self):
         data = make_pdf([piece(72, 700, "00000000")])
@@ -369,7 +388,7 @@ class CheckTest(unittest.TestCase):
         tokens = self.facts["tokens"]
         index = dict((language.where(i), i) for i in range(len(tokens)))
         places = [place for place, _, _ in authors.ONLY_BY_COMPARISON if place is not None]
-        self.assertEqual(len(authors.ONLY_BY_COMPARISON), 9)
+        self.assertEqual(len(authors.ONLY_BY_COMPARISON), 18)
         self.assertTrue(all(place in index for place in places))
 
         def number(place, skip):                                # whole . fraction, some words after the place
@@ -380,6 +399,12 @@ class CheckTest(unittest.TestCase):
         self.assertAlmostEqual(number("p40.9.4", 3), 2.71826, places=5)      # e: the text has 2.78183
         self.assertAlmostEqual(number("p46.32.2", 0), 1.5075, places=4)      # 18_O in the Sun: the text has 1.57
         self.assertAlmostEqual(number("p60.8.2", 0), 0.00897, places=5)      # argon: the text has 0.00930
+        for place, text, digits in (("p44.42.4", 137.035999, 137.03613), ("p47.32.6", 4.06063, 4.06079),
+                                    ("p59.40.6", 0.139, 0.13995), ("p60.6.7", 0.20862, 0.20850),
+                                    ("p62.34.4", 0.71, 0.71027), ("p45.8.5", 7.68513, 7.68549)):
+            self.assertAlmostEqual(number(place, 0), digits, places=5)
+            self.assertGreater(abs(number(place, 0) - text), 1.0 / 4 ** 7)     # more than the last digit
+            self.assertLess(abs(number(place, 0) / text - 1), 0.01)
 
 
 @needs_message

@@ -941,8 +941,10 @@ def report(facts=None):
     for word, shown in authors.KEY_NUMBER_EXAMPLES:
         value = lang.Token(0, word)
         number = -value.value if value.negative else value.value
+        remark = "   <- the figure is missing" if shown in "+-" else (
+            "" if int(shown) == number else "   <- the example is wrong")
         print("   example of the key: %s is given as %s; by the rule of the message it is %+d%s"
-              % (word, shown, number, "" if int(shown) == number else "   <- the example is wrong"))
+              % (word, shown, number, remark))
     print("differences between the authors' decoded text and the digits that no check of the digits can find:")
     for place, page, description in authors.ONLY_BY_COMPARISON:
         print("   [%s; text page %d] %s" % (place or "not in the digits", page, description))

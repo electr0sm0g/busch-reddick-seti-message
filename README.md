@@ -55,10 +55,10 @@ python -m brdecode check              # every statement, every defect (about 10 
 python -m brdecode blind              # word length, brackets, numerals, operators: no key given
 python -m brdecode all                # both
 python -m brdecode.solutions          # the section "The key and the plain text" of this README
-python -m unittest discover -s tests  # 32 tests; every number in this README is asserted
+python -m unittest discover -s tests  # 33 tests; every number in this README is asserted
 ```
 
-Without the digits, 24 of the 32 tests are skipped and say so. The automatic tests run on
+Without the digits, 24 of the 33 tests are skipped and say so. The automatic tests run on
 GitHub do not download the paper, so they are run in that reduced form.
 
 ## What the message says
@@ -106,10 +106,10 @@ that the authors intended.
 
 **The key follows from the digits.** A program that is given no key finds the word length
 (8 digits), the two brackets, the notation of numbers, the four relations and the six
-operators: 61 of the 62 statements without names are true under that reading, and the
-next best reading gives 58. The key found in this way agrees with the authors' key on 100
-of its 103 words. Two words ("Life", "Humanity") cannot be read from the digits. One
-differs: the word the key calls *h* is used as *ħ*.
+operators: 61 of the 62 statements without names or variables are true under that
+reading, and the next best reading gives 58. The key found in this way agrees with the
+authors' key on 100 of its 103 words. Two words ("Life", "Humanity") cannot be read from
+the digits. One differs: the word the key calls *h* is used as *ħ*.
 
 Details: [docs/method.md](docs/method.md).
 

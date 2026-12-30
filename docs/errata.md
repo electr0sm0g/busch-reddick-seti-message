@@ -84,7 +84,7 @@ consistently into digits.
 | # | Where | Problem |
 |---|---|---|
 | E36 | key (PDF page 35) | `31002013` is listed as *h* and `31002023` as *h_b*. The two statements that use `31002013` (p45.10.6, p45.32.5) are true for ħ and false for h |
-| E37 | key | the example `12313101` is given as +1729; it is 11729 (1729 is `10123001`) |
+| E37 | key | the example `12313101` is given as +1729; it is 11729 (1729 is `10123001`). The example `10000003` has a plus sign and no figure; it is +3 |
 | E38 | key | the word `31330100` (E9) is not listed |
 | E39 | decoded text (PDF page 11) | e is given as 2.78183; the digits have 2.71826 (p40.9.4) |
 | E40 | paper (PDF page 3) | the example `( 10031242 01000100 10031243 )` contains the digit 4; the message has `10031212`, `10031213` (p36.7.4) |

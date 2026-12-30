@@ -223,7 +223,7 @@ class Parser(object):
                    | ( expr or expr ... )          alternatives
         number    := NUMBER [ point NUMBER ]
 
-    With ``tolerant`` set, five irregular forms found in the source are also
+    With ``tolerant`` set, six irregular forms found in the source are also
     accepted, and each use is recorded in ``notes``."""
 
     def __init__(self, toks, tolerant=False):
