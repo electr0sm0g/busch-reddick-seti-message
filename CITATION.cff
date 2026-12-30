@@ -1,0 +1,34 @@
+# Author and contact: Etienne Lacoche <etienne.lacoche@pm.me>
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The Busch-Reddick SETI test message, machine-checked"
+abstract: >-
+  Machine check of the test message published by M. W. Busch and
+  R. M. Reddick in "Testing SETI Message Designs" (arXiv:0911.3976, 2009):
+  the 14,245 words of the message parsed, every one of its 738 statements
+  evaluated, a list of the defects of the source with their positions, and
+  tests showing that the key follows from the digits alone.
+authors:
+  - family-names: "Lacoche"
+    given-names: "Etienne"
+    email: "etienne.lacoche@pm.me"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: MIT
+keywords:
+  - SETI
+  - METI
+  - interstellar message
+  - Lincos
+  - machine checking
+references:
+  - type: article
+    title: "Testing SETI Message Designs"
+    authors:
+      - family-names: "Busch"
+        given-names: "Michael W."
+      - family-names: "Reddick"
+        given-names: "Rachel M."
+    year: 2009
+    url: "https://arxiv.org/abs/0911.3976"

@@ -1,0 +1,11 @@
+# Author and contact: Etienne Lacoche <etienne.lacoche@pm.me>
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.idea/
+.vscode/
+
+# the digits of the message: written locally by "python -m brdecode extract", never committed
+data/busch_reddick_message.txt

@@ -1,0 +1,1242 @@
+==============================================================================================================
+THE BUSCH-REDDICK TEST MESSAGE (arXiv:0911.3976)
+==============================================================================================================
+words: 14245 of 8 digits (113960 digits); distinct words: 394
+word classes by first digit: 0: 10299, 1: 2095, 2: 215, 3: 1636
+brackets: 2753 opening, 2745 closing; last word at depth 0: p50.39.1; depth at the end: 8
+top-level items: 486 (163 distinct); statements: 738 (289 distinct)
+copies per distinct item: 2 items sent once, 47 items sent 2 times, 86 items sent 3 times, 18 items sent 4 times, 10 items sent 6 times
+
+==============================================================================================================
+KEY
+==============================================================================================================
+structure:
+   00000000  (             2753 times
+   00010000  )             2745 times
+   00020000  ,             1782 times
+   01020000  radix point    473 times
+   01222210  or              63 times
+relations:
+   01000001  =              664 times
+   01000100  !=              26 times
+   01001001  >=              48 times
+   01001010  <=              48 times
+   01111110  :=              27 times
+operators:
+   01001000  add            613 times
+   01010000  mul            532 times
+   01100000  sub             33 times
+   01000200  div             90 times
+   01000002  pow            364 times
+   01000030  im              38 times
+numbers: 1ddddddd is the base-4 integer ddddddd, 2ddddddd its negative;
+         A radix-point B is A + B / 4^7 (B always has seven digits)
+variables: 30dddddd (20 distinct); names: 31dddddd (88 distinct)
+names:
+   31000001  e                  number      15  base of the natural logarithms
+   31000002  pi                 number      18  ratio of circumference to diameter
+   31002000  alpha              constant     9  fine-structure constant
+   31002001  mp/me              constant     6  proton-to-electron mass ratio
+   31002002  alpha_G            constant     6  gravitational coupling constant G me^2 / (hbar c)
+   31002003  m_e                constant    14  mass of the electron
+   31002010  m_p                constant    14  mass of the proton
+   31002011  m_n                constant     8  mass of the neutron
+   31002012  m_Pl               constant    90  Planck mass
+   31002013  hbar               constant     6  reduced Planck constant
+   31002020  c                  constant    27  speed of light
+   31002021  G                  constant    18  constant of gravitation
+   31002022  q_e                constant    13  charge of the electron (taken as the positive unit)
+   31002023  hbar'              constant     6  reduced Planck constant, under a second name
+   31002030  eps0               constant     6  electric constant
+   31002031  l_Pl               constant    75  Planck length
+   31002032  q_Pl               constant     6  Planck charge
+   31002033  E_Pl               constant    15  Planck energy
+   31002100  T_Pl               constant    67  Planck temperature
+   31002101  k_B                constant     3  Boltzmann constant
+   31002102  P_Pl               constant     5  Planck power
+   31002103  t_Pl               constant     5  Planck time
+   31003001  proton             particle    42  proton
+   31003002  neutron            particle    40  neutron
+   31003003  electron           particle    42  electron
+   31003010  mass               property   106  mass
+   31003011  charge             property     6  electric charge
+   31003012  radius             property    38  radius
+   31003013  atomic-radius      property     2  radius of the atom (Bohr radius for hydrogen)
+   31003020  ionisation-energy  property     2  ionisation energy
+   31003021  binding-energy     property     6  binding energy of the nucleus
+   31003022  spectral-lines     property     2  wavelengths of spectral lines
+   31003023  temperature        property    28  temperature
+   31003030  luminosity         property     2  luminosity
+   31003031  age                property     2  age
+   31003032  orbited-by         property     4  bodies in orbit around it
+   31003033  semi-major-axis    property    18  semi-major axis of the orbit
+   31003100  eccentricity       property    18  eccentricity of the orbit
+   31003101  orbital-period     property    18  orbital period
+   31003102  rotation-period    property    18  rotation period
+   31003103  orbits             property    18  body around which it orbits
+   31003110  atmosphere         property    10  atmosphere
+   31003111  flag-1             property     2  stated of the third planet only, without a value
+   31003112  flag-2             property     2  stated of the third planet only, without a value
+   31020000  H-1                nuclide     16  nuclide H-1
+   31020001  H-2                nuclide     16  nuclide H-2
+   31020002  He-3               nuclide      2  nuclide He-3
+   31020003  He-4               nuclide     12  nuclide He-4
+   31020010  C-12               nuclide     12  nuclide C-12
+   31020011  C-13               nuclide     12  nuclide C-13
+   31020012  N-14               nuclide     12  nuclide N-14
+   31020013  N-15               nuclide     12  nuclide N-15
+   31020020  O-16               nuclide     20  nuclide O-16
+   31020021  O-17               nuclide     18  nuclide O-17
+   31020022  O-18               nuclide     18  nuclide O-18
+   31020023  Ne-20              nuclide     10  nuclide Ne-20
+   31020030  Ne-21              nuclide      4  nuclide Ne-21
+   31020031  Ne-22              nuclide      4  nuclide Ne-22
+   31020032  Na-23              nuclide      4  nuclide Na-23
+   31020033  Mg-24              nuclide      4  nuclide Mg-24
+   31020100  Si-28              nuclide      6  nuclide Si-28
+   31020101  S-32               nuclide     10  nuclide S-32
+   31020102  Ar-40              nuclide      8  nuclide Ar-40
+   31020103  Fe-56              nuclide      6  nuclide Fe-56
+   31021001  H2                 molecule     6  molecular hydrogen
+   31021002  H2O                molecule     6  water
+   31021003  O2                 molecule     8  molecular oxygen
+   31021010  O3                 molecule     4  ozone
+   31021011  N2                 molecule     8  molecular nitrogen
+   31021012  NO                 molecule     4  nitric oxide
+   31021013  CO                 molecule     6  carbon monoxide
+   31021020  CO2                molecule     8  carbon dioxide
+   31021021  SO2                molecule     4  sulphur dioxide
+   31021022  NH3                molecule     2  ammonia
+   31021023  CH4                molecule     4  methane
+   31021030  C2H6               molecule     2  ethane
+   31021031  NH4SH              molecule     2  ammonium hydrosulphide
+   31130000  Sun                body        18  the star
+   31130100  Mercury            body         2  first planet, as named in the list of planets
+   31330100  Mercury*           body         2  first planet, under the word that heads its entry
+   31130200  Venus              body         4  second planet
+   31130300  Earth              body         6  third planet
+   31130303  Moon               body         4  satellite of the third planet
+   31131000  Mars               body         4  fourth planet
+   31131100  Jupiter            body         4  fifth planet
+   31131200  Saturn             body         6  sixth planet
+   31131300  Uranus             body         4  seventh planet
+   31132000  Neptune            body         4  eighth planet
+names without a reading: none
+
+==============================================================================================================
+STATEMENTS (each distinct statement once, with the positions of its copies)
+==============================================================================================================
+   1  p36.1.1  x6  0 = 0
+        -> TRUE
+   2  p36.1.6  x6  1 = 1
+        -> TRUE
+   3  p36.2.4  x6  2 = 2
+        -> TRUE
+   4  p36.3.2  x6  3 = 3
+        -> TRUE
+   5  p36.3.7  x6  22133 = 22133
+        -> TRUE
+   6  p36.4.5  x6  0 = -0
+        -> TRUE
+   7  p36.5.3  x6  1 != -1
+        -> TRUE
+   8  p36.6.1  x6  1 != 0
+        -> TRUE
+   9  p36.6.6  x6  31212 = 31212
+        -> TRUE
+  10  p36.7.4  x6  31212 != 31213
+        -> TRUE
+  11  p36.8.2  x4  2 >= 1
+        -> TRUE
+  12  p36.8.7  x4  1 >= 1
+        -> TRUE
+  13  p36.9.5  x4  101 >= 1
+        -> TRUE
+  14  p36.10.3  x4  11111 >= 11111
+        -> TRUE
+  15  p36.11.1  x4  100220 >= 11111
+        -> TRUE
+  16  p36.11.6  x4  1 <= 1
+        -> TRUE
+  17  p36.12.4  x4  0 <= 1
+        -> TRUE
+  18  p36.13.2  x4  -101 <= 1
+        -> TRUE
+  19  p36.13.7  x4  -313 <= 0
+        -> TRUE
+  20  p36.14.5  x4  1001 <= 1001
+        -> TRUE
+  21  p36.15.3  x4  -2013 <= 0
+        -> TRUE
+  22  p36.16.1  x3  add(0, 0) = 0
+        -> TRUE
+  23  p36.17.4  x3  add(0, 1) = 1
+        -> TRUE
+  24  p36.18.7  x3  add(0, 33123) = 33123
+        -> TRUE
+  25  p36.20.3  x3  add(1, 1) = 2
+        -> TRUE
+  26  p36.21.6  x3  add(312, 1) = 313
+        -> TRUE
+  27  p36.23.2  x3  add(2133, 22023) = 30222
+        -> TRUE
+  28  p36.24.5  x3  add(2, 2) = 10
+        -> TRUE
+  29  p36.26.1  x3  add(2, -2) = 0
+        -> TRUE
+  30  p36.27.4  x3  add(add(11, 221), 12) = 310
+        -> TRUE
+  31  p36.29.5  x3  add(add(221, 12), 11) = 310
+        -> TRUE
+  32  p36.31.6  x3  add(20303, 23211) = add(23211, 20303)
+        -> TRUE
+  33  p36.33.7  x4  [ x := 1 ; x = 1 ; add(x, 1) = 2 ; x != 1221 ]
+        -> TRUE (1 case)
+  34  p36.37.6  x4  [ x := 1221 ; x != 1 ; add(x, 1) = 1222 ; x = 1221 ]
+        -> TRUE (1 case)
+  35  p36.41.5  x4  [ x := 20301 ; y := x ; y = 20301 ; add(y, -23) = 20212 ; y := add(x, 302) ; y = 21203 ]
+        -> TRUE (1 case)
+  36  p37.1.5  x3  mul(0, 0) = 0
+        -> TRUE
+  37  p37.3.1  x3  mul(1, 0) = 0
+        -> TRUE
+  38  p37.4.4  x3  mul(1, 2) = 2
+        -> TRUE
+  39  p37.5.7  x3  mul(2, 2) = 10
+        -> TRUE
+  40  p37.7.3  x3  mul(3, 10) = 30
+        -> TRUE
+  41  p37.8.6  x3  mul(x, 0) = 0
+        -> TRUE (10 cases)
+  42  p37.10.2  x3  mul(x, 2) = add(x, x)
+        -> TRUE (10 cases)
+  43  p37.12.3  x3  mul(x, 2) = mul(2, x)
+        -> TRUE (10 cases)
+  44  p37.14.4  x3  mul(x, y) = mul(y, x)
+        -> TRUE (100 cases)
+  45  p37.16.5  x3  mul(add(x, y), a) = add(mul(x, a), mul(y, a))
+        -> TRUE (1000 cases)
+  46  p37.20.7  x3  mul(mul(x, y), a) = mul(mul(x, a), y)
+        -> TRUE (1000 cases)
+  47  p37.32.3  x3  sub(x, y) = add(x, mul(-1, y))
+        -> TRUE (100 cases)
+  48  p37.35.2  x3  sub(10, -11) = 21
+        -> TRUE
+  49  p37.36.5  x3  sub(32, 21) = 11
+        -> TRUE
+  50  p37.38.1  x3  sub(sub(x, y), a) = sub(x, add(y, a))
+        -> TRUE (1000 cases)
+  51  p37.41.5  x3  sub(-1003, 1013) = -2022
+        -> TRUE
+  52  p37.43.1  x3  div(10, 10) = 1
+        -> TRUE
+  53  p37.44.4  x3  div(10, 2) = 2
+        -> TRUE
+  54  p37.45.7  x3  div(add(x, y), y) = x
+        -> FALSE (e.g. x = 1, y = 1)
+           repair: sub for div at p37.46.1
+           repair: mul for add at p37.46.3
+  55  p37.48.1  x3  div(add(x, y), x) = y
+        -> FALSE (e.g. x = 1, y = 1)
+           repair: sub for div at p37.48.2
+           repair: mul for add at p37.48.4
+  56  p38.2.2  x3  div(div(x, y), a) = div(x, add(y, a))
+        -> FALSE (e.g. x = 1, y = 1, a = 1)
+           repair: mul for add at p38.4.5
+  57  p38.5.6  x3  div(div(x, y), div(a, b)) = div(add(x, b), add(y, a))
+        -> FALSE (e.g. x = 1, y = 1, a = 1, b = 2)
+           repair: mul for every add (2 places)
+           repair: add for every div (4 places)
+           repair: sub for every div (4 places)
+  58  p38.10.6  x3  div(333, 21) = 13
+        -> TRUE
+  59  p38.12.2  x3  div(1331, 121) = 11
+        -> TRUE
+  60  p38.13.5  x3  div(3, 2) = 1.2000000
+        -> TRUE
+  61  p38.15.3  x3  div(1, 3) = 0.1111111
+        -> TRUE
+  62  p38.17.1  x3  div(33, 10) = 3.3000000
+        -> TRUE
+  63  p38.18.6  x3  div(20, 13) = 1.0210210
+        -> TRUE
+  64  p38.20.4  x4  mul(1.1111111, 201) = 230
+        -> TRUE
+  65  p38.22.2  x4  mul(210, 12.0222223) = 3132
+        -> TRUE
+  66  p38.23.7  x4  add(2.1111111, 11.2222222) = 120
+        -> FALSE: left side 131071/16384 (7.999939), right side 24
+           repair: 10000102 for 10000002 at p38.24.3
+           repair: 10000111 for 10000011 at p38.24.7
+           repair: 10000020 for 10000120 at p38.25.5
+  67  p38.25.7  x4  add(13.0312313, 23.1021021) = 102.2000000
+        -> TRUE
+  68  p38.28.2  x3  pow(1, x) = 1
+        -> TRUE (10 cases)
+  69  p38.29.5  x3  pow(10, 0.2000000) = 2
+        -> TRUE
+  70  p38.31.3  x3  pow(21, 0.2000000) = 3
+        -> TRUE
+  71  p38.33.1  x3  pow(mul(x, x), 0.2000000) = x
+        -> TRUE for positive values only (3 of 10 cases fail, e.g. x = -1)
+  72  p38.35.4  x3  pow(x, 2) = mul(x, x)
+        -> TRUE (10 cases)
+  73  p38.37.5  x3  pow(x, 3) = mul(mul(x, x), x)
+        -> TRUE (10 cases)
+  74  p38.40.4  x3  pow(pow(x, y), a) = pow(x, mul(y, a))
+        -> TRUE for positive values only (45 of 950 cases fail, e.g. x = -1, y = 2, a = 1/2)
+  75  p38.44.1  x3  pow(3, 10) = 1101
+        -> TRUE
+  76  p38.45.4  x3  pow(10, 1.2000000) = 20
+        -> TRUE
+  77  p38.47.2  x3  pow(2, 0.2000000) = 1.1222002
+        -> TRUE
+  78  p39.1.2  x3  pow(11, 0.2000000) = 2.0330123
+        -> TRUE
+  79  p39.3.2  x3  pow(-1, 0.2000000) = im(1)
+        -> TRUE
+  80  p39.5.3  x3  pow(-10, 0.2000000) = im(2)
+        -> TRUE
+  81  p39.7.4  x3  mul(im(1), im(1)) = -1
+        -> TRUE
+  82  p39.9.6  x3  mul(add(x, im(y)), add(a, im(b))) = add(sub(mul(x, a), mul(y, b)), im(add(mul(y, a), mul(x, b))))
+        -> TRUE (10000 cases)
+           note: operator written between its operands at p39.14.3
+  83  p39.18.4  x2  [ pow(x, 2) := 1 ; x = 1 or x = -1 ]
+        -> TRUE (2 cases)
+  84  p39.21.6  x2  [ mul(add(x, 1), add(x, -1)) := 0 ; x = 1 or x = -1 ]
+        -> TRUE (2 cases)
+  85  p39.26.4  x3  ( v222222 := 0 ) ( v333333 = div ( add ( mul ( -1 , v232323 ) , pow ( sub ( mul ( v232323 , v232323 ) , mul ( 10 , mul ( v121212 , v303030 ) ) , 0 . 2000000 ) ) ) , mul ( 2 , v121212 ) ) ) or ( v333333 = div ( sub ( mul ( -1 , v232323 ) , pow ( sub ( mul ( v232323 , v232323 ) , mul ( 10 , mul ( v121212 , v303030 ) ) , 0 . 2000000 ) ) ) , mul ( 2 , v121212 ) ) ) ( v222222 = add ( mul ( v121212 , mul ( v333333 , v333333 ) ) , add ( mul ( v232323 , v333333 ) , v303030 ) ) )
+        -> MALFORMED: sub with 3 arguments at p39.29.5
+           repair: closing bracket moved from p39.33.1 to before p39.32.2; closing bracket moved from p39.40.5 to before p39.39.6
+  86  p39.46.6  x3  pow(x, mul(-1, y)) = div(1, pow(x, y))
+        -> TRUE (91 cases)
+  87  p40.2.3  x3  pow(im(1), 0.2000000) = add(pow(2, -0.2000000), im(pow(2, -0.2000000)))
+        -> TRUE
+  88  p40.7.5  x3  pow(e, im(pi)) = -1
+        -> TRUE
+  89  p40.9.4  x3  e = 2.2313320
+        -> TRUE
+  90  p40.10.4  x3  pi = 3.0210033
+        -> TRUE
+  91  p40.11.4  x3  pow(e, im(div(pi, 2))) = im(-1)
+        -> FALSE: left side 1i, right side -1i
+           repair: 20000002 for 10000002 at p40.13.1
+           repair: 10000001 for 20000001 at p40.14.1
+  92  p40.14.4  x3  pow(e, 2) = 13.1203212
+        -> TRUE
+  93  p40.16.2  x3  pow(pi, e) = 112.1311202
+        -> TRUE
+  94  p44.39.1  x3  alpha = mul(13.1030013, pow(22, -3))
+        -> TRUE
+  95  p44.41.4  x3  alpha = div(1, 2021.0021100)
+        -> TRUE
+  96  p44.43.2  x3  mp/me = 130101.0213011
+        -> FALSE: left side 1836.153, right side 29641157/16384 (1809.153)
+  97  p44.44.2  x3  alpha_G = mul(1.3000131, pow(22, -231))
+        -> TRUE
+  98  p44.46.5  x3  m_e = mul(pow(alpha_G, 0.2000000), m_Pl)
+        -> TRUE
+  99  p45.1.1  x3  m_p = mul(mp/me, m_e)
+        -> TRUE
+ 100  p45.2.4  x3  m_p = mul(130101.0213011, m_e)
+        -> FALSE: left side 1.672622e-27, right side 1.648027e-27
+ 101  p45.4.2  x3  m_n = mul(130233.2233001, m_e)
+        -> FALSE: left side 1.674927e-27, right side 1.675838e-27
+ 102  p45.5.7  x3  m_n = mul(1.0000113, m_p)
+        -> TRUE
+ 103  p45.7.5  x3  m_p = mul(mul(13.2233133, pow(22, -110)), m_Pl)
+        -> TRUE
+           note: fraction word 22233133 carries the class digit of negative numbers at p45.8.7
+ 104  p45.10.6  x3  m_Pl = pow(mul(hbar, div(c, G)), 0.2000000)
+        -> TRUE
+ 105  p45.13.7  x3  alpha = div(mul(q_e, q_e), mul(hbar', mul(c, mul(10, mul(pi, eps0)))))
+        -> TRUE
+ 106  p45.18.7  x3  l_Pl = pow(div(mul(hbar', G), pow(c, 3)), 0.2000000)
+        -> TRUE
+ 107  p45.22.6  x3  l_Pl = div(mul(2, mul(G, m_Pl)), pow(c, 2))
+        -> FALSE: left side 1.616255e-35, right side 3.23251e-35
+ 108  p45.26.3  x3  q_Pl = mul(m_Pl, mul(2, mul(pi, pow(mul(G, eps0), 0.0000011))))
+        -> ILL-TYPED: the two sides have different dimensions
+ 109  p45.30.7  x3  q_Pl = mul(23.2310303, q_e)
+        -> TRUE
+ 110  p45.32.5  x3  E_Pl = pow(mul(hbar, div(pow(c, 11), G)), 0.2000000)
+        -> TRUE
+ 111  p45.36.4  x3  E_Pl = mul(m_Pl, mul(c, c))
+        -> TRUE
+ 112  p45.38.5  x3  T_Pl = div(E_Pl, k_B)
+        -> TRUE
+ 113  p45.40.1  x3  P_Pl = div(pow(c, 11), G)
+        -> TRUE
+ 114  p45.42.2  x3  t_Pl = div(l_Pl, c)
+        -> TRUE
+
+   --- Sun ---
+ 115  p45.44.2  x2  mass = mul(mul(21.0203130, pow(22, -211)), m_Pl)
+        -> AGREES-AFTER: 1.9889e+30 kg | reference value 1.9884e+30 kg, ratio 1.0003 | read with: sign of the exponent of ten reversed
+ 116  p45.47.3  x2  temperature = mul(mul(3.3233322, pow(22, -131)), T_Pl)
+        -> DIFFERS: 5578.1 K | reference value 5772 K, ratio 0.9664
+           the reference would be written 10.0102330 where the message has 3.3233322
+           one digit would restore agreement: 13333322 for 13233322 at p45.48.5 (ratio to the reference then 0.9817)
+ 117  p46.2.4  x2  luminosity = mul(mul(1.0033113, pow(22, -122)), P_Pl)
+        -> AGREES: 3.8459e+26 W | reference value 3.828e+26 W, ratio 1.0047
+ 118  p46.5.5  x2  radius = mul(mul(10.1031213, pow(22, 223)), l_Pl)
+        -> AGREES: 6.955e+08 m | reference value 6.957e+08 m, ratio 0.99971
+ 119  p46.8.6  x2  age = mul(mul(2.2230303, pow(22, 330)), t_Pl)
+        -> AGREES: 1.4422e+17 s | reference value 1.4422e+17 s, ratio 0.99998
+ 120  p46.11.7  x2  orbited-by: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
+        -> FACT
+ 121  p46.14.6  x2  mass = mul(mass, add(mul(0.2330002, H-1), mul(0.0333213, He-4), mul(0.0001332, O-16), mul(0.0000300, C-12), mul(0.0000121, Fe-56), mul(0.0000102, S-32), mul(0.0000033, N-14), mul(0.0000023, Si-28), mul(0.0000002, H-2), mul(0.0000103, Ne-20), mul(mul(3.1002203, pow(22, -11)), C-13), mul(mul(1.2001323, pow(22, -11)), O-18), mul(mul(2.3130022, pow(22, -12)), O-17), mul(mul(3.1030303, pow(22, -12)), N-15), mul(mul(1.0303031, pow(22, -10)), Ne-21), mul(mul(3.2000000, pow(22, -12)), Ne-22), 0.0000031))
+        -> AGREES: fractions add up to 1.0001
+           note: digit outside 0-3 in 20000005 at p46.30.5
+           note: digit outside 0-3 in 20000005 at p46.33.3
+           note: digit outside 0-3 in 20000006 at p46.36.1
+           note: digit outside 0-3 in 20000006 at p46.38.6
+           note: digit outside 0-3 in 20000006 at p46.44.2
+           H-1 0.734497, He-4 0.248474, O-16 0.00769043, C-12 0.00292969, Fe-56 0.00152588, S-32 0.00109863, N-14 0.000915527, Si-28 0.000671387, H-2 0.00012207, Ne-20 0.00115967, C-13 3.25995e-05, O-18 1.50751e-05, O-17 2.85999e-06, N-15 3.29999e-06, Ne-21 0.000120001, Ne-22 3.5e-06, rest 0.000793457
+ 122  p46.46.3  x3  add(x, y, a) = add(add(x, y), a)
+        -> TRUE (1000 cases)
+ 123  p47.1.4  x3  add(x, y, a, b) = add(add(x, y), add(a, b))
+        -> TRUE (10000 cases)
+
+   --- proton ---
+ 124  p47.6.2  x2  mass = m_p
+        -> AGREES: 1.6726e-27 kg | reference value 1.6726e-27 kg, ratio 1
+ 125  p47.6.7  x2  charge = add(-1, q_e)
+        -> AGREES-AFTER: -1.6022e-19 C | reference value -1.6022e-19 C, ratio 1 | read with: 'add' read as 'mul' (1 place)
+ 126  p47.8.3  x2  radius = add(add(11.1221330, pow(22, 103)), l_Pl)
+        -> AGREES-AFTER: 8.7501e-16 m | reference value 8.414e-16 m, ratio 1.0399 | read with: 'add' read as 'mul' (2 places)
+           note: the word for the imaginary unit stands where the radix point is expected at p47.9.4
+
+   --- electron ---
+ 127  p47.12.3  x2  mass = m_e
+        -> AGREES: 9.1094e-31 kg | reference value 9.1094e-31 kg, ratio 1
+ 128  p47.13.1  x2  charge = q_e
+        -> AGREES: 1.6022e-19 C | reference value 1.6022e-19 C, ratio 1
+ 129  p47.13.6  x2  radius = 0
+        -> AGREES: 0 m | reference value 0 m, ratio 1
+
+   --- neutron ---
+ 130  p47.15.3  x2  mass = m_n
+        -> AGREES: 1.6749e-27 kg | reference value 1.6749e-27 kg, ratio 1
+ 131  p47.16.1  x2  charge = 0
+        -> AGREES: 0 C | reference value 0 C, ratio 1
+
+   --- H-1 ---
+ 132  p47.17.5  x2  add(proton, electron)
+        -> DEFINITION
+ 133  p47.18.6  x2  mass = mul(mul(13.2232132, pow(22, -110)), m_Pl)
+        -> DIFFERS: 1.6718e-27 kg | reference value 1.6735e-27 kg, ratio 0.99898
+           the reference would be written 13.2300132 where the message has 13.2232132
+ 134  p47.21.7  x2  atomic-radius = mul(mul(3.1012100, pow(22, 120)), l_Pl)
+        -> AGREES: 5.2923e-11 m | reference value 5.2918e-11 m, ratio 1.0001
+ 135  p47.25.1  x2  ionisation-energy = mul(mul(1.0131022, pow(22, -123)), E_Pl)
+        -> AGREES: 2.1789e-18 J | reference value 2.1799e-18 J, ratio 0.99954
+ 136  p47.28.2  x2  binding-energy = 0
+        -> AGREES: 0 J | reference value 0 J, ratio 1
+ 137  p47.28.7  x1  spectral-lines = (mul(mul(1.1032103, pow(22, 202)), l_Pl), mul(mul(10.0033210, pow(22, 130)), l_Pl), mul(mul(3.0001330, pow(22, 130)), l_Pl), mul(mul(2.2233211, pow(22, 130)), l_Pl), mul(mul(2.2021232, pow(22, 130)), l_Pl))
+        -> AGREES: 0.21106 m; 6.5633e-07 m; 4.861e-07 m; 4.341e-07 m; 4.102e-07 m | reference values 0.21106 m; 6.5628e-07 m; 4.8614e-07 m; 4.3405e-07 m; 4.1017e-07 m | ratios 0.99999, 1.0001, 0.99993, 1.0001, 1.0001
+
+   --- H-2 ---
+ 138  p47.44.1  x2  add(proton, neutron, electron)
+        -> DEFINITION
+ 139  p47.45.4  x2  mass = mul ( mul ( 1 . 2020321 ) , pow ( 22 , -103 ) ) , m_Pl
+        -> MALFORMED: mul with 1 argument at p47.46.2
+           repair: closing bracket moved from p47.46.7 to before p47.48.4
+           after the repair: mass = mul(mul(1.2020321, pow(22, -103)), m_Pl) -> DIFFERS: 3.3402e-27 kg | reference value 3.3445e-27 kg, ratio 0.99873
+ 140  p47.48.5  x2  binding-energy = mul ( mul ( 1 . 3102000 ) , pow ( 22 , -112 ) ) , E_Pl
+        -> MALFORMED: mul with 1 argument at p48.1.3
+           repair: closing bracket moved from p48.2.1 to before p48.3.5
+           after the repair: binding-energy = mul(mul(1.3102000, pow(22, -112)), E_Pl) -> AGREES: 3.5607e-13 J | reference value 3.5641e-13 J, ratio 0.99903
+
+   --- He-3 ---
+ 141  p48.4.5  x2  add(mul(2, proton), neutron, mul(2, electron))
+        -> DEFINITION
+ 142  p48.7.4  x2  mass = mul ( mul ( 2 . 1031011 ) , pow ( 22 , -103 ) ) , m_Pl
+        -> MALFORMED: mul with 1 argument at p48.8.2
+           repair: closing bracket moved from p48.8.7 to before p48.10.4
+           after the repair: mass = mul(mul(2.1031011, pow(22, -103)), m_Pl) -> AGREES: 5.0082e-27 kg | reference value 5.0082e-27 kg, ratio 0.99999
+
+   --- He-4 ---
+ 143  p48.11.4  x2  add(mul(2, proton), mul(2, neutron), mul(2, electron))
+        -> DEFINITION
+ 144  p48.15.1  x2  mass = mul ( mul ( 3 . 0031301 ) , pow ( 22 , -103 ) ) , m_Pl
+        -> MALFORMED: mul with 1 argument at p48.15.6
+           repair: closing bracket moved from p48.16.4 to before p48.18.1
+           after the repair: mass = mul(mul(3.0031301, pow(22, -103)), m_Pl) -> AGREES: 6.6463e-27 kg | reference value 6.6465e-27 kg, ratio 0.99998
+
+   --- C-12 ---
+ 145  p48.19.1  x2  add(mul(12, proton), mul(12, neutron), mul(12, electron))
+        -> DEFINITION
+ 146  p48.22.5  x2  mass = mul(mul(21.0213310, pow(22, -103)), m_Pl)
+        -> AGREES: 1.9926e-26 kg | reference value 1.9926e-26 kg, ratio 1
+ 147  p48.25.6  x2  binding-energy = mul(mul(13.2030132, pow(22, -111)), E_Pl)
+        -> AGREES: 1.4766e-11 J | reference value 1.4766e-11 J, ratio 1
+
+   --- C-13 ---
+ 148  p48.29.6  x2  add(mul(12, proton), mul(13, neutron), mul(12, electron))
+        -> DEFINITION
+ 149  p48.33.3  x2  mass = mul(mul(21.3223303, pow(22, -103)), m_Pl)
+        -> AGREES: 2.1593e-26 kg | reference value 2.1593e-26 kg, ratio 1
+
+   --- N-14 ---
+ 150  p48.37.3  x2  add(mul(13, proton), mul(13, neutron), mul(13, electron))
+        -> DEFINITION
+ 151  p48.40.7  x2  mass = mul(mul(1.0101200, pow(22, -102)), m_Pl)
+        -> AGREES: 2.3252e-26 kg | reference value 2.3253e-26 kg, ratio 0.99998
+
+   --- N-15 ---
+ 152  p48.44.7  x2  add(mul(13, proton), mul(20, neutron), mul(13, electron))
+        -> DEFINITION
+ 153  p48.48.4  x2  mass = mul(mul(1.0210333, pow(22, -102)), m_Pl)
+        -> AGREES: 2.4909e-26 kg | reference value 2.4908e-26 kg, ratio 1
+
+   --- O-16 ---
+ 154  p49.4.4  x2  add(mul(20, proton), mul(20, neutron), mul(20, electron))
+        -> DEFINITION
+ 155  p49.8.1  x2  mass = mul(mul(1.0320122, pow(22, -102)), m_Pl)
+        -> AGREES: 2.656e-26 kg | reference value 2.656e-26 kg, ratio 0.99999
+
+   --- O-17 ---
+ 156  p49.12.1  x2  add(mul(20, proton), mul(21, neutron), mul(20, electron))
+        -> DEFINITION
+ 157  p49.15.5  x2  mass = mul(mul(1.1320003, pow(22, -102)), m_Pl)
+        -> DIFFERS: 3.197e-26 kg | reference value 2.8228e-26 kg, ratio 1.1326
+           the reference would be written 1.1030001 where the message has 1.1320003
+
+   --- O-18 ---
+ 158  p49.19.5  x2  add(mul(20, proton), mul(22, neutron), mul(20, electron))
+        -> DEFINITION
+ 159  p49.23.2  x2  mass = mul(mul(1.1133210, pow(22, -102)), m_Pl)
+        -> AGREES: 2.9889e-26 kg | reference value 2.9888e-26 kg, ratio 1
+
+   --- Ne-20 ---
+ 160  p49.27.2  x2  add(mul(22, proton), mul(22, neutron), mul(22, electron))
+        -> DEFINITION
+ 161  p49.30.6  x2  mass = mul(mul(1.2012200, pow(22, -102)), m_Pl)
+        -> AGREES: 3.3199e-26 kg | reference value 3.3198e-26 kg, ratio 1
+
+   --- Ne-21 ---
+ 162  p49.34.6  x2  add(mul(22, proton), mul(23, neutron), mul(22, electron))
+        -> DEFINITION
+ 163  p49.38.3  x2  mass = mul(mul(1.2122003, pow(22, -102)), m_Pl)
+        -> AGREES: 3.4861e-26 kg | reference value 3.4861e-26 kg, ratio 1
+
+   --- Ne-22 ---
+ 164  p49.42.3  x2  add(mul(22, proton), mul(30, neutron), mul(22, electron))
+        -> DEFINITION
+ 165  p49.45.7  x2  mass = mul(mul(1.2231202, pow(22, -102)), m_Pl)
+        -> AGREES: 3.6517e-26 kg | reference value 3.6518e-26 kg, ratio 1
+
+   --- Na-23 ---
+ 166  p50.1.7  x2  add(mul(22, proton), mul(31, neutron), mul(22, electron))
+        -> DEFINITION
+ 167  p50.5.4  x2  mass = mul(mul(1.3001003, pow(22, -102)), m_Pl)
+        -> AGREES: 3.8177e-26 kg | reference value 3.8175e-26 kg, ratio 1
+
+   --- Mg-24 ---
+ 168  p50.9.4  x2  add(mul(30, proton), mul(30, neutron), mul(30, electron))
+        -> DEFINITION
+ 169  p50.13.1  x2  mass = mul(mul(1.3110132, pow(22, -102)), m_Pl)
+        -> AGREES: 3.9828e-26 kg | reference value 3.9828e-26 kg, ratio 0.99999
+
+   --- Si-28 ---
+ 170  p50.17.1  x2  add(mul(32, proton), mul(32, neutron), mul(32, electron))
+        -> DEFINITION
+ 171  p50.20.5  x2  mass = mul(mul(2.0202130, pow(22, -102)), m_Pl)
+        -> AGREES: 4.6456e-26 kg | reference value 4.6457e-26 kg, ratio 0.99999
+
+   --- S-32 ---
+ 172  p50.24.5  x2  add(mul(100, proton), mul(100, neutron), mul(100, electron))
+        -> DEFINITION
+ 173  p50.28.2  x2  mass = mul(mul(2.1300132, pow(22, -102)), m_Pl)
+        -> AGREES: 5.309e-26 kg | reference value 5.3091e-26 kg, ratio 0.99999
+
+   --- Ar-40 ---
+ 174  p50.32.2  x2  add(mul(102, proton), mul(112, neutron), mul(102, electron))
+        -> DEFINITION
+ 175  p50.35.6  x2  mass = mul(mul(3.0030202, pow(22, -102)), m_Pl)
+        -> AGREES: 6.6358e-26 kg | reference value 6.6359e-26 kg, ratio 0.99999
+
+   --- Fe-56 ---
+ 176  p50.39.6  x2  add(mul(122, proton), mul(132, neutron), mul(122, electron))
+        -> DEFINITION
+ 177  p50.43.3  x2  mass = mul(mul(10.1010201, pow(22, -102)), m_Pl)
+        -> AGREES: 9.2882e-26 kg | reference value 9.2882e-26 kg, ratio 1
+           note: 1 closing bracket supplied at the end of the line at p50.46.1
+
+   --- H2 ---
+ 178  p50.46.6  x2  mul(2, (H-1 or H-2))
+        -> DEFINITION
+
+   --- H2O ---
+ 179  p51.1.3  x2  add(mul(2, (H-1 or H-2)), (O-16 or O-17 or O-18))
+        -> DEFINITION
+
+   --- O2 ---
+ 180  p51.5.4  x2  mul(2, (O-16 or O-17 or O-18))
+        -> DEFINITION
+
+   --- O3 ---
+ 181  p51.8.3  x2  mul(3, (O-16 or O-17 or O-18))
+        -> DEFINITION
+
+   --- N2 ---
+ 182  p51.11.2  x2  mul(2, (N-14 or N-15))
+        -> DEFINITION
+
+   --- NO ---
+ 183  p51.13.6  x2  add((N-14 or N-15), (O-16 or O-17 or O-18))
+        -> DEFINITION
+
+   --- CO ---
+ 184  p51.17.2  x2  add((C-12 or C-13), (O-16 or O-17 or O-18))
+        -> DEFINITION
+
+   --- CO2 ---
+ 185  p51.20.5  x2  add((C-12 or C-13), mul(2, (O-16 or O-17 or O-18)))
+        -> DEFINITION
+
+   --- SO2 ---
+ 186  p51.24.6  x2  add(S-32, mul(2, (O-16 or O-17 or O-18)))
+        -> DEFINITION
+
+   --- NH3 ---
+ 187  p51.28.3  x2  add((N-14 or N-15), mul(3, (H-1 or H-2)))
+        -> DEFINITION
+
+   --- CH4 ---
+ 188  p51.32.2  x2  add((C-12 or C-13), mul(10, (H-1 or H-2)))
+        -> DEFINITION
+
+   --- C2H6 ---
+ 189  p51.36.1  x2  add(mul(2, (C-12 or C-13)), mul(12, (H-1 or H-2)))
+        -> DEFINITION
+
+   --- NH4SH ---
+ 190  p51.40.5  x2  add((N-14 or N-15), S-32, mul(11, (H-1 or H-2)))
+        -> DEFINITION
+
+   --- Mercury* ---
+ 191  p57.26.1  x2  mass = add(add(1.2010123, pow(22, 133)), m_Pl)
+        -> AGREES-AFTER: 3.3022e+23 kg | reference value 3.301e+23 kg, ratio 1.0004 | read with: 'add' read as 'mul' (2 places)
+ 192  p57.29.2  x2  temperature <= add(add(10.3300311, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 700 K | reference typical value 440 K, ratio 1.5909 | read with: 'add' read as 'mul' (2 places)
+ 193  p57.32.3  x2  temperature >= add(add(11.2211202, pow(22, -133)), T_Pl)
+        -> AGREES-AFTER: 80 K | reference typical value 440 K, ratio 0.18182 | read with: 'add' read as 'mul' (2 places)
+ 194  p57.35.4  x2  radius = add(add(1.2002123, pow(22, 221)), l_Pl)
+        -> AGREES-AFTER: 2.4397e+06 m | reference value 2.4397e+06 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places)
+ 195  p57.38.5  x2  semi-major-axis = add(add(3.2111033, pow(22, -203)), l_Pl)
+        -> DIFFERS: 5.791e-70 m | reference value 5.7909e+10 m, ratio 1e-80 | read with: 'add' read as 'mul' (2 places)
+           the digits agree with the reference; the power of ten is off by -80
+ 196  p57.41.6  x2  eccentricity = 0.0310221
+        -> AGREES: 0.20563 | reference value 0.2056 , ratio 1.0001
+ 197  p57.42.6  x2  orbital-period = add(add(1.1220322, pow(22, -302)), T_Pl)
+        -> AGREES-AFTER: 7.6005e+06 s | reference value 7.6005e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T_Pl read as t_Pl
+ 198  p57.45.7  x2  rotation-period = add(add(21.1212003, pow(22, -301)), T_Pl)
+        -> AGREES-AFTER: 5.067e+06 s | reference value 5.0674e+06 s, ratio 0.99993 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T_Pl read as t_Pl
+ 199  p58.1.1  x2  orbits: Sun
+        -> FACT
+
+   --- Mercury* / atmosphere ---
+ 200  p58.2.4  x2  mass = add(add(21.0311301, pow(22, 22)), m_Pl)
+        -> AGREES-AFTER: 2004.5 kg | reference upper limit 10000 kg, ratio 0.20045 | read with: 'add' read as 'mul' (2 places)
+ 201  p58.5.5  x2  mass = add(mass, add(add(0.1223201, O2), add(0.1022033, Na-23), add(0.0320110, H2), add(0.0033113, He-4), 0.0002210))
+        -> AGREES-AFTER: fractions add up to 0.9999 | read with: 'add' read as 'mul' (5 places)
+           O2 0.419983, Na-23 0.289978, H2 0.219971, He-4 0.0599976, rest 0.0100098
+
+   --- Venus ---
+ 202  p58.14.1  x2  mass = add(add(2.0330231, pow(22, 200)), m_Pl)
+        -> AGREES-AFTER: 4.8689e+24 kg | reference value 4.8673e+24 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 203  p58.17.2  x2  temperature = add(add(11.0300011, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 735 K | reference value 737 K, ratio 0.99729 | read with: 'add' read as 'mul' (2 places)
+ 204  p58.20.3  x2  radius = add(add(3.2332203, pow(22, -221)), l_Pl)
+        -> AGREES-AFTER: 6.0518e+06 m | reference value 6.0518e+06 m, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+ 205  p58.23.4  x2  semi-major-axis = add(add(12.2301330, pow(22, -231)), l_Pl)
+        -> AGREES-AFTER: 1.0821e+11 m | reference value 1.0821e+11 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+ 206  p58.26.5  x2  eccentricity = 0.0001233
+        -> AGREES: 0.0067749 | reference value 0.0068 , ratio 0.99631
+ 207  p58.27.5  x2  orbital-period = add(add(3.0121320, pow(22, 302)), T_Pl)
+        -> DIFFERS: 1.6719e+07 s | reference value 1.9414e+07 s, ratio 0.86116 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+           the reference would be written 3.2121313 where the message has 3.0121320
+           one digit would restore agreement: 12121320 for 10121320 at p58.28.7 (ratio to the reference then 1)
+ 208  p58.30.6  x2  rotation-period = add(add(3.3211001, pow(22, 302)), T_Pl)
+        -> AGREES-AFTER: 2.0997e+07 s | reference value 2.0997e+07 s, ratio 0.99997 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 209  p58.33.7  x2  orbits: Sun
+        -> FACT
+
+   --- Venus / atmosphere ---
+ 210  p58.35.3  x2  mass = add(add(2.0310211, pow(22, 130)), m_Pl)
+        -> AGREES-AFTER: 4.7999e+20 kg | reference value 4.8e+20 kg, ratio 0.99997 | read with: 'add' read as 'mul' (2 places)
+ 211  p58.38.4  x2  mass = add(mass, add(add(0.3313003, CO2), add(0.0020331, N2), add(add(1.2000000, pow(22, -10)), SO2), add(add(13, pow(22, -11)), Ar-40), add(add(1.2303031, pow(22, -11)), CO), add(add(1.0303031, pow(22, -11)), He-4), add(add(13, pow(22, -12)), Ne-20)))
+        -> AGREES-AFTER: fractions add up to 1.0003 | read with: 'add' read as 'mul' (13 places)
+           CO2 0.965027, N2 0.0349731, SO2 0.00015, Ar-40 7e-05, CO 1.70001e-05, He-4 1.20001e-05, Ne-20 7e-06
+           CO2    stated 0.965027, reference 0.965, ratio 1.000
+           N2     stated 0.0349731, reference 0.035, ratio 0.999
+           SO2    stated 0.00015, reference 0.00015, ratio 1.000
+           Ar-40  stated 7e-05, reference 7e-05, ratio 1.000
+           CO     stated 1.70001e-05, reference 1.7e-05, ratio 1.000
+           He-4   stated 1.20001e-05, reference 1.2e-05, ratio 1.000
+           Ne-20  stated 7e-06, reference 7e-06, ratio 1.000
+
+   --- Earth ---
+ 212  p59.8.6  x2  mass = add(add(2.2332231, pow(22, 200)), m_Pl)
+        -> AGREES-AFTER: 5.9742e+24 kg | reference value 5.9722e+24 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 213  p59.11.7  x2  temperature <= add(add(2.1112012, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 331 K | reference typical value 288 K, ratio 1.1493 | read with: 'add' read as 'mul' (2 places)
+ 214  p59.15.1  x2  temperature >= add(add(1.1030132, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 184 K | reference typical value 288 K, ratio 0.63888 | read with: 'add' read as 'mul' (2 places)
+ 215  p59.18.2  x2  radius <= add(add(3.3302033, pow(22, 230)), l_Pl)
+        -> DIFFERS: 6.3781e+09 m | reference bound 6.3781e+06 m, ratio 1000 | read with: 'add' read as 'mul' (2 places)
+           the digits agree with the reference; the power of ten is off by +3
+ 216  p59.21.3  x2  radius >= add(add(3.3232313, pow(22, 230)), l_Pl)
+        -> DIFFERS: 6.3568e+09 m | reference bound 6.3568e+06 m, ratio 1000 | read with: 'add' read as 'mul' (2 places)
+           the digits agree with the reference; the power of ten is off by +3
+ 217  p59.24.4  x2  semi-major-axis = add(add(21.1001200, pow(22, 231)), l_Pl)
+        -> AGREES-AFTER: 1.496e+11 m | reference value 1.496e+11 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 218  p59.27.5  x2  eccentricity = 0.0010102
+        -> AGREES: 0.016724 | reference value 0.0167 , ratio 1.0014
+ 219  p59.28.5  x2  orbital-period = add(add(11.3122201, pow(22, 302)), T_Pl)
+        -> AGREES-AFTER: 3.1558e+07 s | reference value 3.1558e+07 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 220  p59.31.6  x2  rotation-period = add(add(1.2121021, pow(22, 300)), T_Pl)
+        -> AGREES-AFTER: 86163 s | reference value 86164 s, ratio 0.99999 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 221  p59.34.7  x2  orbits: Sun
+        -> FACT
+ 222  p59.35.6  x2  orbited-by: Moon
+        -> FACT
+ 223  p59.36.5  x2  mass = add(mass, add(add(0.1023122, Fe-56), add(0.1030303, O-16), add(0.0203311, Si-28), add(0.0130022, Mg-24), add(0.0013023, S-32), 0.0211220))
+        -> DIFFERS: fractions add up to 1.0195 | read with: 'add' read as 'mul' (6 places)
+           Fe-56 0.294556, O-16 0.299988, Si-28 0.139954, Mg-24 0.109985, S-32 0.0280151, rest 0.146973
+
+   --- Earth / atmosphere ---
+ 224  p59.45.6  x2  mass <= add(add(11.0211231, pow(22, 102)), m_Pl)
+        -> AGREES-AFTER: 5.1473e+18 kg | reference typical value 5.1e+18 kg, ratio 1.0093 | read with: 'add' read as 'mul' (2 places); figure taken as SI units, not as a multiple of m_Pl
+ 225  p59.48.7  x2  mass >= add(add(11.0212011, pow(22, 102)), m_Pl)
+        -> AGREES-AFTER: 5.1487e+18 kg | reference typical value 5.1e+18 kg, ratio 1.0096 | read with: 'add' read as 'mul' (2 places); figure taken as SI units, not as a multiple of m_Pl
+ 226  p60.4.1  x2  mass = add(mass, add(add(0.2013012, N2), add(0.0311120, O2), add(0.0002103, Ar-40), add(0.0001001, H2O), add(add(at least 3.3110133, pow(22, -10)), CO2), add(add(1.3033213, pow(22, -11)), Ne-20), add(add(11.0320110, pow(22, -12)), He-4), add(add(at least 1.2332232, pow(22, -12)), CH4), add(add(3.2000000, pow(22, -20)), O3)))
+        -> DIFFERS: fractions add up to 0.7496 | read with: 'add' read as 'mul' (15 places)
+           note: relation word used as a prefix (at least / at most) at p60.11.1
+           note: relation word used as a prefix (at least / at most) at p60.19.3
+           one digit would restore agreement: 13013012 for 12013012 at p60.5.7 (fractions then add up to 0.9996)
+           N2 0.52771, O2 0.208496, Ar-40 0.00897217, H2O 0.00396729, CO2 0.000383002, Ne-20 1.81097e-05, He-4 5.21997e-06, CH4 1.745e-06, O3 3.5e-08
+           N2     stated 0.52771, reference 0.7808, ratio 0.676
+           O2     stated 0.208496, reference 0.2095, ratio 0.995
+           Ar-40  stated 0.00897217, reference 0.00934, ratio 0.961
+           CO2    stated 0.000383002, reference 0.00042, ratio 0.912
+           Ne-20  stated 1.81097e-05, reference 1.818e-05, ratio 0.996
+           He-4   stated 5.21997e-06, reference 5.24e-06, ratio 0.996
+           CH4    stated 1.745e-06, reference 1.94e-06, ratio 0.899
+
+   --- Earth ---
+ 227  p60.24.7  x2  flag-1
+        -> STATED
+ 228  p60.25.3  x2  flag-2
+        -> STATED
+
+   --- Moon ---
+ 229  p60.26.5  x2  mass = add(add(3.1200101, pow(22, 132)), m_Pl)
+        -> AGREES-AFTER: 7.3477e+22 kg | reference value 7.346e+22 kg, ratio 1.0002 | read with: 'add' read as 'mul' (2 places)
+ 230  p60.29.6  x2  temperature <= add(add(2.3000231, pow(22, 132)), T_Pl)
+        -> AGREES-AFTER: 390 K | reference bound 390 K, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+ 231  p60.32.7  x2  temperature >= add(add(10.3300311, pow(22, -133)), T_Pl)
+        -> AGREES-AFTER: 70 K | reference typical value 270.4 K, ratio 0.25887 | read with: 'add' read as 'mul' (2 places)
+ 232  p60.36.1  x2  radius >= add(add(1.0102332, pow(22, 221)), l_Pl)
+        -> AGREES-AFTER: 1.736e+06 m | reference bound 1.736e+06 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 233  p60.39.2  x2  radius <= add(add(1.0103110, pow(22, 221)), l_Pl)
+        -> AGREES-AFTER: 1.7382e+06 m | reference bound 1.7381e+06 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 234  p60.42.3  x2  semi-major-axis = add(add(2.1200312, pow(22, 223)), l_Pl)
+        -> AGREES-AFTER: 3.8439e+08 m | reference value 3.844e+08 m, ratio 0.99998 | read with: 'add' read as 'mul' (2 places)
+ 235  p60.45.4  x2  eccentricity = 0.0032003
+        -> AGREES: 0.054871 | reference value 0.0549 , ratio 0.99946
+ 236  p60.46.4  x2  orbital-period = add(add(10.1200323, pow(22, 301)), T_Pl)
+        -> AGREES-AFTER: 2.3606e+06 s | reference value 2.3606e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 237  p61.1.5  x2  rotation-period = add(add(10.1200323, pow(22, 301)), T_Pl)
+        -> AGREES-AFTER: 2.3606e+06 s | reference value 2.3606e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 238  p61.4.6  x2  orbits: Earth
+        -> FACT
+
+   --- Moon / atmosphere ---
+ 239  p61.6.2  x2  mass = add(add(3.1010012, pow(22, 23)), m_Pl)
+        -> DIFFERS: 7108.2 kg | reference value 25000 kg, ratio 0.28433 | read with: 'add' read as 'mul' (2 places)
+           the reference would be written 23.1330211 where the message has 3.1010012
+           one digit would restore agreement: 10000023 for 10000003 at p61.7.2 (ratio to the reference then 0.9808)
+
+   --- Mars ---
+ 240  p61.10.4  x2  mass = add(add(2.3303002, pow(22, 133)), m_Pl)
+        -> AGREES-AFTER: 6.419e+23 kg | reference value 6.4169e+23 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 241  p61.13.5  x2  temperature <= add(add(1.3210100, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 268 K | reference typical value 214 K, ratio 1.2523 | read with: 'add' read as 'mul' (2 places)
+ 242  p61.16.6  x2  temperature >= add(add(1.1100011, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 186 K | reference typical value 214 K, ratio 0.86914 | read with: 'add' read as 'mul' (2 places)
+ 243  p61.19.7  x2  radius <= add(add(2.0121323, pow(22, 221)), l_Pl)
+        -> AGREES-AFTER: 3.3962e+06 m | reference bound 3.3962e+06 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places)
+ 244  p61.23.1  x2  radius >= add(add(2.0112301, pow(22, 221)), l_Pl)
+        -> AGREES-AFTER: 3.3762e+06 m | reference bound 3.3762e+06 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 245  p61.26.2  x2  semi-major-axis = add(add(1.1221002, pow(22, 232)), l_Pl)
+        -> AGREES-AFTER: 2.2794e+11 m | reference value 2.2796e+11 m, ratio 0.99992 | read with: 'add' read as 'mul' (2 places)
+ 246  p61.29.3  x2  eccentricity = 0.0113322
+        -> AGREES: 0.093384 | reference value 0.0935 , ratio 0.99876
+ 247  p61.30.3  x2  orbital-period = add(add(1.0121312, pow(22, 303)), T_Pl)
+        -> AGREES-AFTER: 5.9355e+07 s | reference value 5.9355e+07 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 248  p61.33.4  x2  rotation-period = add(add(1.2210323, pow(22, 300)), T_Pl)
+        -> AGREES-AFTER: 88644 s | reference value 88642 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 249  p61.36.5  x2  orbits: Sun
+        -> FACT
+
+   --- Mars / atmosphere ---
+ 250  p61.38.1  x2  mass = add(add(1.0212010, pow(22, 120)), m_Pl)
+        -> AGREES-AFTER: 2.5e+16 kg | reference value 2.5e+16 kg, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 251  p61.41.2  x2  mass = add(mass, add(add(0.3310001, CO2), add(0.0010013, N2), add(0.0010012, Ar-40), add(0.0000111, O2), add(0.0000023, CO), add(0.0000011, H2O), add(add(1.1030303, pow(22, -10)), NO), add(add(2.2000000, pow(22, -12)), Ne-20)))
+        -> DIFFERS: fractions add up to 0.9876 | read with: 'add' read as 'mul' (11 places)
+           one digit would restore agreement: 10013013 for 10010013 at p61.44.3 (fractions then add up to 0.9993)
+           CO2 0.953186, N2 0.0160522, Ar-40 0.0159912, O2 0.00128174, CO 0.000671387, H2O 0.000305176, NO 0.000129999, Ne-20 2.5e-06
+           CO2    stated 0.953186, reference 0.951, ratio 1.002
+           N2     stated 0.0160522, reference 0.0259, ratio 0.620
+           Ar-40  stated 0.0159912, reference 0.0194, ratio 0.824
+           O2     stated 0.00128174, reference 0.0016, ratio 0.801
+           CO     stated 0.000671387, reference 0.0006, ratio 1.119
+           H2O    stated 0.000305176, reference 0.00021, ratio 1.453
+           NO     stated 0.000129999, reference 0.0001, ratio 1.300
+           Ne-20  stated 2.5e-06, reference 2.5e-06, ratio 1.000
+
+   --- Jupiter ---
+ 252  p62.9.1  x2  mass = add(add(20.2321110, pow(22, 202)), m_Pl)
+        -> AGREES-AFTER: 1.8987e+27 kg | reference value 1.8981e+27 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 253  p62.12.2  x2  temperature = add(add(1.0222021, pow(22, -132)), T_Pl)
+        -> AGREES-AFTER: 165 K | reference value 165 K, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 254  p62.15.3  x2  radius <= add(add(10.1230120, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 7.1492e+07 m | reference bound 7.1492e+07 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 255  p62.18.4  x2  radius >= add(add(10.0202322, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 6.6854e+07 m | reference bound 6.6854e+07 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 256  p62.21.5  x2  semi-major-axis = add(add(10.3101022, pow(22, 232)), l_Pl)
+        -> AGREES-AFTER: 7.7855e+11 m | reference value 7.7848e+11 m, ratio 1.0001 | read with: 'add' read as 'mul' (2 places)
+ 257  p62.24.6  x2  eccentricity = 0.0030121
+        -> AGREES: 0.048401 | reference value 0.0487 , ratio 0.99386
+ 258  p62.25.6  x2  orbital-period = add(add(12.3301012, pow(22, 303)), T_Pl)
+        -> AGREES-AFTER: 3.7425e+08 s | reference value 3.7434e+08 s, ratio 0.99977 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 259  p62.28.7  x2  rotation-period = add(add(12.2200220, pow(22, 233)), T_Pl)
+        -> AGREES-AFTER: 35730 s | reference value 35730 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 260  p62.32.1  x2  orbits: Sun
+        -> FACT
+ 261  p62.32.7  x2  mass = add(mass, add(add(0.2311311, H2), add(0.0331130, He-4), 0.0030303))
+        -> AGREES-AFTER: fractions add up to 1.0002 | read with: 'add' read as 'mul' (3 places)
+           H2 0.710266, He-4 0.23999, rest 0.0499878
+
+   --- Saturn ---
+ 262  p62.38.4  x2  mass = add(add(2.2130231, pow(22, 202)), m_Pl)
+        -> AGREES-AFTER: 5.6851e+26 kg | reference value 5.6832e+26 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 263  p62.41.5  x2  temperature = add(add(21.1311100, pow(22, -133)), T_Pl)
+        -> AGREES-AFTER: 134 K | reference value 134 K, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 264  p62.44.6  x2  radius <= add(add(3.2322212, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 6.0268e+07 m | reference bound 6.0268e+07 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 265  p62.47.7  x2  radius >= add(add(3.1131011, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 5.4364e+07 m | reference bound 5.4364e+07 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 266  p63.3.1  x2  semi-major-axis = add(add(20.3132131, pow(22, 232)), l_Pl)
+        -> AGREES-AFTER: 1.4334e+12 m | reference value 1.432e+12 m, ratio 1.001 | read with: 'add' read as 'mul' (2 places)
+ 267  p63.6.2  x2  eccentricity = 0.<name>
+        -> UNREADABLE: a number has no fraction digits
+           note: a name stands where the fraction digits are expected at p63.6.7
+ 268  p63.7.2  x2  orbital-period = add(add(1.2330122, pow(22, 310)), T_Pl)
+        -> AGREES-AFTER: 9.359e+08 s | reference value 9.2929e+08 s, ratio 1.0071 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 269  p63.10.3  x2  rotation-period = add(add(13.0131211, pow(22, 233)), T_Pl)
+        -> AGREES-AFTER: 38362 s | reference value 38362 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 270  p63.13.4  x2  orbits: Sun
+        -> FACT
+
+   --- Uranus ---
+ 271  p63.15.2  x2  mass = add(add(3.3331203, pow(2, 201)), m_Pl)
+        -> DIFFERS: 746.03 kg | reference value 8.6811e+25 kg, ratio 8.5937e-24 | read with: 'add' read as 'mul' (2 places)
+           one digit would restore agreement: 10000022 for 10000002 at p63.17.1 (ratio to the reference then 1)
+ 272  p63.18.3  x2  temperature = add(add(11.1131100, pow(22, -133)), T_Pl)
+        -> AGREES-AFTER: 76 K | reference value 76 K, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 273  p63.21.4  x2  radius <= add(add(1.2110311, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 2.5559e+07 m | reference bound 2.5559e+07 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places)
+ 274  p63.24.5  x2  radius >= add(add(1.2023203, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 2.4973e+07 m | reference bound 2.4973e+07 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places)
+ 275  p63.27.6  x2  semi-major-axis = add(add(1.3013221, pow(22, 233)), l_Pl)
+        -> AGREES-AFTER: 2.8767e+12 m | reference value 2.867e+12 m, ratio 1.0034 | read with: 'add' read as 'mul' (2 places)
+ 276  p63.30.7  x2  eccentricity = 0.0030011
+        -> AGREES: 0.04718 | reference value 0.0469 , ratio 1.006
+ 277  p63.31.7  x2  orbital-period = add(add(10.3233211, pow(22, 310)), T_Pl)
+        -> AGREES-AFTER: 2.661e+09 s | reference value 2.6512e+09 s, ratio 1.0037 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 278  p63.35.1  x2  rotation-period = add(add(1.0212231, pow(22, 300)), T_Pl)
+        -> AGREES-AFTER: 62063 s | reference value 62064 s, ratio 0.99999 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 279  p63.38.2  x2  orbits: Sun
+        -> FACT
+
+   --- Neptune ---
+ 280  p63.39.7  x2  mass = add(add(10.2310330, pow(22, 201)), m_Pl)
+        -> AGREES-AFTER: 1.0244e+26 kg | reference value 1.0241e+26 kg, ratio 1.0003 | read with: 'add' read as 'mul' (2 places)
+ 281  p63.43.1  x2  temperature = add(add(11.0110332, pow(22, -133)), T_Pl)
+        -> AGREES-AFTER: 72 K | reference value 72 K, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 282  p63.46.2  x2  radius <= add(add(1.2020033, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 2.4764e+07 m | reference bound 2.4764e+07 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places)
+ 283  p64.1.3  x2  radius >= add(add(1.2001203, pow(22, 222)), l_Pl)
+        -> AGREES-AFTER: 2.4341e+07 m | reference bound 2.4341e+07 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
+ 284  p64.4.4  x2  semi-major-axis = add(add(2.3021110, pow(22, 233)), l_Pl)
+        -> AGREES-AFTER: 4.5035e+12 m | reference value 4.515e+12 m, ratio 0.99746 | read with: 'add' read as 'mul' (2 places)
+ 285  p64.7.5  x2  eccentricity = 0.0002031
+        -> AGREES: 0.008606 | reference value 0.0097 , ratio 0.88721
+ 286  p64.8.5  x2  orbital-period = add(add(21.2211121, pow(22, 310)), T_Pl)
+        -> AGREES-AFTER: 5.2004e+09 s | reference value 5.2003e+09 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 287  p64.11.6  x2  rotation-period = add(add(1.0103122, pow(22, 300)), T_Pl)
+        -> AGREES-AFTER: 57999 s | reference value 57996 s, ratio 1.0001 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
+ 288  p64.14.7  x2  orbits: Sun
+        -> FACT
+
+   --- H-1 ---
+ 289  p67.8.3  x1  spectral-lines = (mul(mul(1.1032103, pow(22, 202)), l_Pl), mul(mul(1.0033210, pow(22, 130)), l_Pl), mul(mul(3.0001330, pow(22, 130)), l_Pl), mul(mul(2.2233211, pow(22, 130)), l_Pl), mul(mul(2.2021232, pow(22, 130)), l_Pl))
+        -> DIFFERS: 0.21106 m; 1.7145e-07 m; 4.861e-07 m; 4.341e-07 m; 4.102e-07 m | reference values 0.21106 m; 6.5628e-07 m; 4.8614e-07 m; 4.3405e-07 m; 4.1017e-07 m | ratios 0.99999, 0.26125, 0.99993, 1.0001, 1.0001
+
+==============================================================================================================
+TOTALS
+==============================================================================================================
+all statements:      AGREES 75, AGREES-AFTER 142, DEFINITION 66, DIFFERS 25, FACT 22, FALSE 31, ILL-TYPED 3, MALFORMED 11, STATED 4, TRUE 351, TRUE-POSITIVE 6, UNREADABLE 2
+distinct statements: AGREES 38, AGREES-AFTER 71, DEFINITION 33, DIFFERS 13, FACT 11, FALSE 10, ILL-TYPED 1, MALFORMED 5, STATED 2, TRUE 102, TRUE-POSITIVE 2, UNREADABLE 1
+
+==============================================================================================================
+DEFECTS OF THE SOURCE
+==============================================================================================================
+
+Missing brackets (2)
+   [p50.46.2] 4 closing brackets missing before this word; the entry opened at p50.39.2 is left open
+        authors' text: the entry of 56_Fe is closed in the text (page 18)  [encoding]
+   [p70.25.5] 4 closing brackets missing before this word; the entry opened at p70.18.5 is left open
+        authors' text: the entry of 56_Fe is closed in the text (page 18)  [encoding]
+
+Digits that do not exist in base 4 (1)
+   [p46.30.5, p46.33.3, p46.36.1, p46.38.6, p46.44.2, p57.9.6, ...] digits outside 0-3 in a base-4 message: 20000005 (4 times), 20000006 (6 times)
+        authors' text: the text is in decimal: these exponents, -5 and -6, were not converted  [encoding]
+
+Irregular forms accepted by the tolerant grammar (6)
+   [p39.14.3, p43.17.5, p56.18.5] operator written between its operands
+        authors' text, page 11: * ( x , z ) - * ( y , w ): the minus sign is written between its operands  [text]
+   [p45.8.7, p53.35.4, p65.39.1] fraction word 22233133 carries the class digit of negative numbers
+        authors' text, page 14: 7 . 68513  [encoding]
+   [p47.9.4, p66.29.5] proton: the word for the imaginary unit stands where the radix point is expected
+        authors' text, page 15: r = * ( * ( 5 . 4138 , ^ ( 10 , 19 ) ) , l_pl )  [encoding]
+   [p60.11.1, p73.19.1] Earth / atmosphere: relation word used as a prefix (at least / at most)
+        authors' text, page 23: '>= 3 . 83' for CO2 and '>= 1 . 745' for CH4: at least  [design]
+   [p60.19.3, p73.27.3] Earth / atmosphere: relation word used as a prefix (at least / at most)
+        authors' text, page 23: '>= 3 . 83' for CO2 and '>= 1 . 745' for CH4: at least  [design]
+   [p63.6.7, p76.14.7] Saturn: a name stands where the fraction digits are expected
+        authors' text, page 25: ecc = 0 . 05415  [encoding]
+
+Statements that cannot be parsed (5)
+   [p39.26.4, p43.29.6, p64.29.6] ( v222222 := 0 ) ( v333333 = div ( add ( mul ( -1 , v232323 ) , pow ( sub ( mul ( v232323 , v232323 ) , mul ( 10 , mul ( v121212 , v303030 ) ) , 0 . 2 -- MALFORMED: sub with 3 arguments at p39.29.5 | repair: closing bracket moved from p39.33.1 to before p39.32.2; closing bracket moved from p39.40.5 to before p39.39.6
+        authors' text, page 11: the exponent 0 . 5 stands inside the brackets of the subtraction in both roots  [text]
+   [p47.45.4, p67.24.7] H-2: mass = mul ( mul ( 1 . 2020321 ) , pow ( 22 , -103 ) ) , m_Pl -- MALFORMED: mul with 1 argument at p47.46.2 | repair: closing bracket moved from p47.46.7 to before p47.48.4
+        authors' text, page 15: m = * ( * ( 1 . 5347 ) , ^ ( 10 , -19 ) ) , m_pl )  [text]
+   [p47.48.5, p67.28.1] H-2: binding-energy = mul ( mul ( 1 . 3102000 ) , pow ( 22 , -112 ) ) , E_Pl -- MALFORMED: mul with 1 argument at p48.1.3 | repair: closing bracket moved from p48.2.1 to before p48.3.5
+        authors' text, page 15: n_binding = * ( * ( 1 . 82034 ) , ^ ( 10 , -22 ) ) , e_pl )  [text]
+   [p48.7.4, p67.34.7] He-3: mass = mul ( mul ( 2 . 1031011 ) , pow ( 22 , -103 ) ) , m_Pl -- MALFORMED: mul with 1 argument at p48.8.2 | repair: closing bracket moved from p48.8.7 to before p48.10.4
+        authors' text, page 15: m = * ( * ( 2 . 3011 ) , ^ ( 10 , -19 ) ) , m_pl )  [text]
+   [p48.15.1, p67.42.4] He-4: mass = mul ( mul ( 3 . 0031301 ) , pow ( 22 , -103 ) ) , m_Pl -- MALFORMED: mul with 1 argument at p48.15.6 | repair: closing bracket moved from p48.16.4 to before p48.18.1
+        authors' text, page 16: m = * ( * ( 3 . 0538 ) , ^ ( 10 , -19 ) ) , m_pl )  [text]
+
+False statements (10)
+   [p37.45.7, p41.27.6, p54.35.6] div(add(x, y), y) = x -- FALSE (e.g. x = 1, y = 1) | repair: sub for div at p37.46.1 / mul for add at p37.46.3
+        authors' text, page 10: / ( * ( x , y ) , y ) = x  [encoding]
+   [p37.48.1, p41.29.7, p54.37.7] div(add(x, y), x) = y -- FALSE (e.g. x = 1, y = 1) | repair: sub for div at p37.48.2 / mul for add at p37.48.4
+        authors' text, page 10: / ( * ( x , y ) , x ) = y  [encoding]
+   [p38.2.2, p41.32.1, p54.40.1] div(div(x, y), a) = div(x, add(y, a)) -- FALSE (e.g. x = 1, y = 1, a = 1) | repair: mul for add at p38.4.5
+        authors' text, page 10: ... = / ( x , * ( y , z ) )  [encoding]
+   [p38.5.6, p41.35.5, p54.43.5] div(div(x, y), div(a, b)) = div(add(x, b), add(y, a)) -- FALSE (e.g. x = 1, y = 1, a = 1, b = 2) | repair: mul for every add (2 places) / add for every div (4 places) / sub for every div (4 places)
+        authors' text, page 10: ... = / ( * ( x , w ) , * ( y , z ) )  [encoding]
+   [p38.23.7, p42.5.6, p42.27.2, p55.21.1] add(2.1111111, 11.2222222) = 120 -- FALSE: left side 131071/16384 (7.999939), right side 24 | repair: 10000102 for 10000002 at p38.24.3 / 10000111 for 10000011 at p38.24.7 / 10000020 for 10000120 at p38.25.5
+        authors' text, page 10: + ( 2 . 3333 , 5 . 6667 ) = 8; the digits have 120 (twenty-four) for 20 (eight)  [encoding]
+   [p40.11.4, p44.32.5, p65.14.6] pow(e, im(div(pi, 2))) = im(-1) -- FALSE: left side 1i, right side -1i | repair: 20000002 for 10000002 at p40.13.1 / 10000001 for 20000001 at p40.14.1
+        authors' text, page 11: ^ ( e , i ( / ( pi , 2 ) ) ) = i ( -1 )  [text]
+   [p44.43.2, p53.21.6, p65.25.3] mp/me = 130101.0213011 -- FALSE: left side 1836.153, right side 29641157/16384 (1809.153)
+        authors' text, page 14: mu = 1836 . 15267  [encoding]
+   [p45.2.4, p53.29.1, p65.32.5] m_p = mul(130101.0213011, m_e) -- FALSE: left side 1.672622e-27, right side 1.648027e-27
+        authors' text, page 14: m_p = * ( 1836 . 15267 , m_e )  [encoding]
+   [p45.4.2, p53.30.6, p65.34.3] m_n = mul(130233.2233001, m_e) -- FALSE: left side 1.674927e-27, right side 1.675838e-27
+        authors' text, page 14: m_n = * ( 1838 . 68366 , m_e )  [encoding]
+   [p45.22.6, p54.1.3, p66.4.7] l_Pl = div(mul(2, mul(G, m_Pl)), pow(c, 2)) -- FALSE: left side 1.616255e-35, right side 3.23251e-35
+        authors' text, page 14: l_pl = / ( * ( 2 , * ( G , m_pl ) ) , ^ ( c , 2 ) )  [text]
+
+Identities that hold for positive numbers only (2)
+   [p38.33.1, p42.36.3, p55.37.3] pow(mul(x, x), 0.2000000) = x -- TRUE for positive values only (3 of 10 cases fail, e.g. x = -1)
+        authors' text, page 10: ^ ( * ( x , x ) , 0. 5 ) = x  [text]
+   [p38.40.4, p42.43.6, p55.44.6] pow(pow(x, y), a) = pow(x, mul(y, a)) -- TRUE for positive values only (45 of 950 cases fail, e.g. x = -1, y = 2, a = 1/2)
+        authors' text, page 10: ^ ( ^ ( x , y ) , z ) = ^ ( x , * ( y , z ) )  [text]
+
+Statements whose two sides cannot be compared (1)
+   [p45.26.3, p54.4.7, p66.8.4] q_Pl = mul(m_Pl, mul(2, mul(pi, pow(mul(G, eps0), 0.0000011)))) -- ILL-TYPED: the two sides have different dimensions
+        authors' text, page 14: the exponent is 0 . 5 in the text (the digits have 5 / 4^7); the text has 2 pi where 2 sqrt(pi) is needed  [both]
+
+Statements without a value (1)
+   [p63.6.2, p76.14.2] Saturn: eccentricity = 0.<name> -- UNREADABLE: a number has no fraction digits
+        authors' text, page 25: ecc = 0 . 05415  [encoding]
+
+'add' written where 'mul' is required (10)
+   [p47.6.7, p66.27.1] proton: 'add' where 'mul' is required in 2 lines (3 words in each copy): charge, radius; lines from p47.6.7 to p47.8.3 and from p66.27.1 to p66.28.4
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p57.26.1, p70.34.1] Mercury*: 'add' where 'mul' is required in 9 lines (21 words in each copy): mass, temperature <=, temperature >=, radius, semi-major-axis, orbital-period, rotation-period, atmosphere mass, atmosphere mass; lines from p57.26.1 to p58.5.5 and from p70.34.1 to p71.13.5
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p58.14.1, p71.22.1] Venus: 'add' where 'mul' is required in 8 lines (27 words in each copy): mass, temperature, radius, semi-major-axis, orbital-period, rotation-period, atmosphere mass, atmosphere mass; lines from p58.14.1 to p58.38.4 and from p71.22.1 to p71.46.4
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p59.8.6, p72.16.6] Earth: 'add' where 'mul' is required in 12 lines (41 words in each copy): mass, temperature <=, temperature >=, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period, mass, atmosphere mass <=, atmosphere mass >=, atmosphere mass; lines from p59.8.6 to p60.4.1 and from p72.16.6 to p73.12.1
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p60.26.5, p73.34.5] Moon: 'add' where 'mul' is required in 9 lines (18 words in each copy): mass, temperature <=, temperature >=, radius >=, radius <=, semi-major-axis, orbital-period, rotation-period, atmosphere mass; lines from p60.26.5 to p61.6.2 and from p73.34.5 to p74.14.2
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p61.10.4, p74.18.4] Mars: 'add' where 'mul' is required in 10 lines (29 words in each copy): mass, temperature <=, temperature >=, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period, atmosphere mass, atmosphere mass; lines from p61.10.4 to p61.41.2 and from p74.18.4 to p75.1.2
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p62.9.1, p75.17.1] Jupiter: 'add' where 'mul' is required in 8 lines (17 words in each copy): mass, temperature, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period, mass; lines from p62.9.1 to p62.32.7 and from p75.17.1 to p75.40.7
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p62.38.4, p75.46.4] Saturn: 'add' where 'mul' is required in 7 lines (14 words in each copy): mass, temperature, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period; lines from p62.38.4 to p63.10.3 and from p75.46.4 to p76.18.3
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p63.15.2, p76.23.2] Uranus: 'add' where 'mul' is required in 7 lines (14 words in each copy): mass, temperature, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period; lines from p63.15.2 to p63.35.1 and from p76.23.2 to p76.43.1
+        authors' text: the text has '*' in every one of these places  [encoding]
+   [p63.39.7, p76.47.7] Neptune: 'add' where 'mul' is required in 7 lines (14 words in each copy): mass, temperature, radius <=, radius >=, semi-major-axis, orbital-period, rotation-period; lines from p63.39.7 to p64.11.6 and from p76.47.7 to p77.19.6
+        authors' text: the text has '*' in every one of these places  [encoding]
+
+Exponents of ten with the wrong sign (6)
+   [p45.44.2, p56.23.3] Sun: mass = mul(mul(21.0203130, pow(22, -211)), m_Pl) -- AGREES-AFTER: 1.9889e+30 kg | reference value 1.9884e+30 kg, ratio 1.0003 | read with: sign of the exponent of ten reversed
+        authors' text, page 14: ^ ( 10 , 37 )  [encoding]
+   [p57.42.6, p71.2.6] Mercury*: orbital-period = add(add(1.1220322, pow(22, -302)), T_Pl) -- AGREES-AFTER: 7.6005e+06 s | reference value 7.6005e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T_Pl read as t_Pl
+        authors' text, page 22: 1 . 40979 x 10^50 t_pl  [encoding]
+   [p57.45.7, p71.5.7] Mercury*: rotation-period = add(add(21.1212003, pow(22, -301)), T_Pl) -- AGREES-AFTER: 5.067e+06 s | reference value 5.0674e+06 s, ratio 0.99993 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T_Pl read as t_Pl
+        authors' text, page 22: 9 . 39861 x 10^49 t_pl  [encoding]
+   [p58.20.3, p71.28.3] Venus: radius = add(add(3.2332203, pow(22, -221)), l_Pl) -- AGREES-AFTER: 6.0518e+06 m | reference value 6.0518e+06 m, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+        authors' text, page 23: 3 . 7443 x 10^41 l_pl  [encoding]
+   [p58.23.4, p71.31.4] Venus: semi-major-axis = add(add(12.2301330, pow(22, -231)), l_Pl) -- AGREES-AFTER: 1.0821e+11 m | reference value 1.0821e+11 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+        authors' text, page 23: 6 . 69505 x 10^45 l_pl  [encoding]
+   [p60.29.6, p73.37.6] Moon: temperature <= add(add(2.3000231, pow(22, 132)), T_Pl) -- AGREES-AFTER: 390 K | reference bound 390 K, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
+        authors' text, page 24: 2 . 75271 x 10^-30 T_pl  [encoding]
+
+Wrong unit (9)
+   [p57.42.6, p71.2.6] Mercury*: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p57.42.6 to p57.45.7 and from p71.2.6 to p71.5.7
+        authors' text: the text has t_pl  [encoding]
+   [p58.27.5, p71.35.5] Venus: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p58.27.5 to p58.30.6 and from p71.35.5 to p71.38.6
+        authors' text: the text has t_pl  [encoding]
+   [p59.28.5, p72.36.5] Earth: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p59.28.5 to p59.31.6 and from p72.36.5 to p72.39.6
+        authors' text: the text has t_pl  [encoding]
+   [p60.46.4, p74.6.4] Moon: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p60.46.4 to p61.1.5 and from p74.6.4 to p74.9.5
+        authors' text: the text has t_pl  [encoding]
+   [p61.30.3, p74.38.3] Mars: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p61.30.3 to p61.33.4 and from p74.38.3 to p74.41.4
+        authors' text: the text has t_pl  [encoding]
+   [p62.25.6, p75.33.6] Jupiter: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p62.25.6 to p62.28.7 and from p75.33.6 to p75.36.7
+        authors' text: the text has t_pl  [encoding]
+   [p63.7.2, p76.15.2] Saturn: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p63.7.2 to p63.10.3 and from p76.15.2 to p76.18.3
+        authors' text: the text has t_pl  [encoding]
+   [p63.31.7, p76.39.7] Uranus: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p63.31.7 to p63.35.1 and from p76.39.7 to p76.43.1
+        authors' text: the text has t_pl  [encoding]
+   [p64.8.5, p77.16.5] Neptune: T_Pl (Planck temperature) where t_Pl (Planck time) is required in 2 lines: orbital-period, rotation-period; lines from p64.8.5 to p64.11.6 and from p77.16.5 to p77.19.6
+        authors' text: the text has t_pl  [encoding]
+
+Figures left in SI units (2)
+   [p59.45.6, p73.5.6] Earth / atmosphere: mass <= add(add(11.0211231, pow(22, 102)), m_Pl) -- AGREES-AFTER: 5.1473e+18 kg | reference typical value 5.1e+18 kg, ratio 1.0093 | read with: 'add' read as 'mul' (2 places); figure taken as SI units, not as a multiple of m_Pl
+        authors' text, page 23: m <= 5 . 14725 x 10^18 m_pl  [text]
+   [p59.48.7, p73.8.7] Earth / atmosphere: mass >= add(add(11.0212011, pow(22, 102)), m_Pl) -- AGREES-AFTER: 5.1487e+18 kg | reference typical value 5.1e+18 kg, ratio 1.0096 | read with: 'add' read as 'mul' (2 places); figure taken as SI units, not as a multiple of m_Pl
+        authors' text, page 23: m >= 5 . 14875 x 10^18 m_pl  [text]
+
+Bounds that exclude each other (1)
+   [p59.45.6, p59.48.7] Earth / atmosphere: mass is at most 5.14728e+18 and at least 5.14874e+18: the two bounds exclude each other
+        authors' text: the text has the same two figures  [text]
+
+Names (1)
+   [p46.11.7] Sun is said to be orbited by Mercury (31130100): no entry under this word
+        authors' text: the key has one word for Mercury, 31130100  [encoding]
+
+Nuclides (1)
+   [p50.1.7] Na-23: written as 10 protons, 13 neutrons, 10 electrons; mass 22.99049 u; the mass is that of Na-23
+        authors' text, page 17: 11 protons, 12 neutrons, 11 electrons  [encoding]
+
+Periods that contradict the third law of Kepler (2)
+   [p57.38.5, p57.42.6] Mercury*: stated period 7.6005e+06 s, but 7.5997e-114 s follows from the stated semi-major axis and masses (ratio 1e+120); the stated period would need a semi-major axis of 5.7914e+10 m
+        authors' text, page 22: the semi-major axis is 3 . 58293 x 10^-35 l_pl in the text too; its period, 1 . 40979 x 10^50 t_pl, is right  [text]
+   [p58.23.4, p58.27.5] Venus: stated period 1.6719e+07 s, but 1.9412e+07 s follows from the stated semi-major axis and masses (ratio 0.8613); the stated period would need a semi-major axis of 9.7954e+10 m
+        authors' text, page 23: 3 . 6011 x 10^50 t_pl, which satisfies the third law  [encoding]
+
+Copies that differ (1)
+   [p47.32.6, p67.12.2] H-1: the copies of the entry differ: 10000010 in the first, 10000001 in the second
+        authors' text, page 15: 4 . 06063 x 10^28 l_pl in both copies of the text  [encoding]
+
+Values that differ from the reference (13)
+   [p45.47.3, p56.26.4] Sun: temperature = mul(mul(3.3233322, pow(22, -131)), T_Pl) -- DIFFERS: 5578.1 K | reference value 5772 K, ratio 0.9664 | the reference would be written 10.0102330 where the message has 3.3233322 | one digit would restore agreement: 13333322 for 13233322 at p45.48.5 (ratio to the reference then 0.9817)
+        authors' text, page 14: 3 . 9371 x 10^-29 T_pl, which is 5578 K; the prose of the paper says 5778 K  [text]
+   [p47.18.6, p66.46.2] H-1: mass = mul(mul(13.2232132, pow(22, -110)), m_Pl) -- DIFFERS: 1.6718e-27 kg | reference value 1.6735e-27 kg, ratio 0.99898 | the reference would be written 13.2300132 where the message has 13.2232132
+        authors' text, page 15: 7 . 6815 x 10^-20 m_pl, less than the 7 . 68513 x 10^-20 given for the proton  [text]
+   [p49.15.5, p68.43.1] O-17: mass = mul(mul(1.1320003, pow(22, -102)), m_Pl) -- DIFFERS: 3.197e-26 kg | reference value 2.8228e-26 kg, ratio 1.1326 | the reference would be written 1.1030001 where the message has 1.1320003
+        authors' text, page 16: 1 . 29703 x 10^-18 m_pl  [encoding]
+   [p57.38.5, p70.46.5] Mercury*: semi-major-axis = add(add(3.2111033, pow(22, -203)), l_Pl) -- DIFFERS: 5.791e-70 m | reference value 5.7909e+10 m, ratio 1e-80 | read with: 'add' read as 'mul' (2 places) | the digits agree with the reference; the power of ten is off by -80
+        authors' text, page 22: 3 . 58293 x 10^-35 l_pl  [text]
+   [p58.27.5, p71.35.5] Venus: orbital-period = add(add(3.0121320, pow(22, 302)), T_Pl) -- DIFFERS: 1.6719e+07 s | reference value 1.9414e+07 s, ratio 0.86116 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl | the reference would be written 3.2121313 where the message has 3.0121320 | one digit would restore agreement: 12121320 for 10121320 at p58.28.7 (ratio to the reference then 1)
+        authors' text, page 23: 3 . 6011 x 10^50 t_pl  [encoding]
+   [p59.18.2, p72.26.2] Earth: radius <= add(add(3.3302033, pow(22, 230)), l_Pl) -- DIFFERS: 6.3781e+09 m | reference bound 6.3781e+06 m, ratio 1000 | read with: 'add' read as 'mul' (2 places) | the digits agree with the reference; the power of ten is off by +3
+        authors' text, page 23: 3 . 94623 x 10^44 l_pl  [text]
+   [p59.21.3, p72.29.3] Earth: radius >= add(add(3.3232313, pow(22, 230)), l_Pl) -- DIFFERS: 6.3568e+09 m | reference bound 6.3568e+06 m, ratio 1000 | read with: 'add' read as 'mul' (2 places) | the digits agree with the reference; the power of ten is off by +3
+        authors' text, page 23: 3 . 93305 x 10^44 l_pl  [text]
+   [p59.36.5, p72.44.5] Earth: mass = add(mass, add(add(0.1023122, Fe-56), add(0.1030303, O-16), add(0.0203311, Si-28), add(0.0130022, Mg-24), add(0.0013023, S-32), 0.0211220)) -- DIFFERS: fractions add up to 1.0195 | read with: 'add' read as 'mul' (6 places)
+        authors' text, page 23: 0.29453 + 0.300 + 0.139 + 0.110 + 0.028 + 0.147 = 1.0185  [text]
+   [p60.4.1, p73.12.1] Earth / atmosphere: mass = add(mass, add(add(0.2013012, N2), add(0.0311120, O2), add(0.0002103, Ar-40), add(0.0001001, H2O), add(add(at least 3.3110133, pow(22, -10)), CO -- DIFFERS: fractions add up to 0.7496 | read with: 'add' read as 'mul' (15 places) | one digit would restore agreement: 13013012 for 12013012 at p60.5.7 (fractions then add up to 0.9996)
+        authors' text, page 23: 0 . 77771 for N2; the digits have 0.52771  [encoding]
+   [p61.6.2, p74.14.2] Moon / atmosphere: mass = add(add(3.1010012, pow(22, 23)), m_Pl) -- DIFFERS: 7108.2 kg | reference value 25000 kg, ratio 0.28433 | read with: 'add' read as 'mul' (2 places) | the reference would be written 23.1330211 where the message has 3.1010012 | one digit would restore agreement: 10000023 for 10000003 at p61.7.2 (ratio to the reference then 0.9808)
+        authors' text, page 24: 3 . 26601 x 10^11 m_pl  [text]
+   [p61.41.2, p75.1.2] Mars / atmosphere: mass = add(mass, add(add(0.3310001, CO2), add(0.0010013, N2), add(0.0010012, Ar-40), add(0.0000111, O2), add(0.0000023, CO), add(0.0000011, H2O), add( -- DIFFERS: fractions add up to 0.9876 | read with: 'add' read as 'mul' (11 places) | one digit would restore agreement: 10013013 for 10010013 at p61.44.3 (fractions then add up to 0.9993)
+        authors' text, page 24: 0 . 017 for N2 (the digits have 0.01605); the fractions of the text add up to 0.9886  [both]
+   [p63.15.2, p76.23.2] Uranus: mass = add(add(3.3331203, pow(2, 201)), m_Pl) -- DIFFERS: 746.03 kg | reference value 8.6811e+25 kg, ratio 8.5937e-24 | read with: 'add' read as 'mul' (2 places) | one digit would restore agreement: 10000022 for 10000002 at p63.17.1 (ratio to the reference then 1)
+        authors' text, page 25: ^ ( 10 , 33 )  [encoding]
+   [p67.8.3] H-1: spectral-lines = (mul(mul(1.1032103, pow(22, 202)), l_Pl), mul(mul(1.0033210, pow(22, 130)), l_Pl), mul(mul(3.0001330, pow(22, 130)), l_Pl), mul(mul(2 -- DIFFERS: 0.21106 m; 1.7145e-07 m; 4.861e-07 m; 4.341e-07 m; 4.102e-07 m | reference values 0.21106 m; 6.5628e-07 m; 4.8614e-07 m; 4.3405e-07 m; 4.1017e-07 m | ratios 0.99999, 0.26125, 0.99993, 1.0001, 1.0001
+        authors' text, page 15: 4 . 06063 x 10^28 l_pl in both copies of the text  [encoding]
+
+origin of the 74 defects listed: both 2, design 2, encoding 49, text 21
+(encoding: the authors' decoded text is right or different; text: it has the same defect; both: it has
+ one defect and the digits add another; design: the form is the authors' intention)
+
+==============================================================================================================
+THE THIRD LAW OF KEPLER, FROM THE FIGURES OF THE MESSAGE ALONE
+==============================================================================================================
+   Mercury*  around Sun      a = 5.791e-70 m, period 7.6005e+06 s, third law 7.5997e-114 s, ratio 1.0001e+120   <- contradiction
+   Venus     around Sun      a = 1.0821e+11 m, period 1.6719e+07 s, third law 1.9412e+07 s, ratio 0.86126   <- contradiction
+   Earth     around Sun      a = 1.496e+11 m, period 3.1558e+07 s, third law 3.1554e+07 s, ratio 1.0001
+   Moon      around Earth    a = 3.8439e+08 m, period 2.3606e+06 s, third law 2.3569e+06 s, ratio 1.0016
+   Mars      around Sun      a = 2.2794e+11 m, period 5.9355e+07 s, third law 5.9346e+07 s, ratio 1.0002
+   Jupiter   around Sun      a = 7.7855e+11 m, period 3.7425e+08 s, third law 3.7445e+08 s, ratio 0.99946
+   Saturn    around Sun      a = 1.4334e+12 m, period 9.359e+08 s, third law 9.3579e+08 s, ratio 1.0001
+   Uranus    around Sun      a = 2.8767e+12 m, period 2.661e+09 s, third law 2.6608e+09 s, ratio 1.0001
+   Neptune   around Sun      a = 4.5035e+12 m, period 5.2004e+09 s, third law 5.2117e+09 s, ratio 0.99783
+
+==============================================================================================================
+COMPARISON WITH THE AUTHORS' KEY (arXiv:0911.3976, Supplementary Material 2)
+==============================================================================================================
+words in the key: 103; key words never used in the message: none
+words of the message that the key does not list: 31330100
+word       authors' key                     reading from the digits alone
+00000000   (                                (
+00010000   )                                )
+00020000   ,                                ,
+01000001   =                                =
+01000100   not equal                        !=
+01001001   >=                               >=
+01001010   <=                               <=
+01111110   <= (arrow: is given the value)   :=
+01222210   ||                               or
+01001000   +                                add
+01010000   *                                mul
+01100000   -                                sub
+01000002   ^                                pow
+01000200   /                                div
+01020000   .                                radix point
+01000030   i                                im
+31000001   e                                e (base of the natural logarithms)
+31000002   pi                               pi (ratio of circumference to diameter)
+31002000   alpha                            alpha (fine-structure constant)
+31002001   mu                               mp/me (proton-to-electron mass ratio)
+31002002   alpha_g                          alpha_G (gravitational coupling constant G me^2 / (hbar c))
+31002003   m_e                              m_e (mass of the electron)
+31002010   m_p                              m_p (mass of the proton)
+31002011   m_n                              m_n (mass of the neutron)
+31002012   m_pl                             m_Pl (Planck mass)
+31002013   h                                hbar (reduced Planck constant)   <- differs: the key says h; the two statements that use the word are true for h-bar and false, by a factor of the square root of 2 pi, for h
+31002020   c                                c (speed of light)
+31002021   G                                G (constant of gravitation)
+31002022   q                                q_e (charge of the electron (taken as the positive unit))
+31002023   h_b                              hbar' (reduced Planck constant, under a second name)
+31002030   e_0                              eps0 (electric constant)
+31002031   l_pl                             l_Pl (Planck length)
+31002032   q_pl                             q_Pl (Planck charge)
+31002033   e_pl                             E_Pl (Planck energy)
+31002100   T_pl                             T_Pl (Planck temperature)
+31002101   k                                k_B (Boltzmann constant)
+31002102   P_pl                             P_Pl (Planck power)
+31002103   t_pl                             t_Pl (Planck time)
+31003001   proton                           proton (proton)
+31003002   neutron                          neutron (neutron)
+31003003   electron                         electron (electron)
+31003010   m                                mass (mass)
+31003011   charge                           charge (electric charge)
+31003012   r                                radius (radius)
+31003013   r_ground                         atomic-radius (radius of the atom (Bohr radius for hydrogen))
+31003020   e_binding                        ionisation-energy (ionisation energy)
+31003021   n_binding                        binding-energy (binding energy of the nucleus)
+31003022   Lines                            spectral-lines (wavelengths of spectral lines)
+31003023   T                                temperature (temperature)
+31003030   P                                luminosity (luminosity)
+31003031   age                              age (age)
+31003032   Orbited_by                       orbited-by (bodies in orbit around it)
+31003033   semimaj_a                        semi-major-axis (semi-major axis of the orbit)
+31003100   ecc                              eccentricity (eccentricity of the orbit)
+31003101   year                             orbital-period (orbital period)
+31003102   day                              rotation-period (rotation period)
+31003103   Orbits                           orbits (body around which it orbits)
+31003110   atmosphere                       atmosphere (atmosphere)
+31003111   Life                             none   <- taken from the key: stated of Earth only and never used again: nothing in the digits says what it means
+31003112   Humanity                         none   <- taken from the key: stated of Earth only and never used again: nothing in the digits says what it means
+31020000   1_H                              H-1 (nuclide H-1)
+31020001   2_H                              H-2 (nuclide H-2)
+31020002   3_He                             He-3 (nuclide He-3)
+31020003   4_He                             He-4 (nuclide He-4)
+31020010   12_C                             C-12 (nuclide C-12)
+31020011   13_C                             C-13 (nuclide C-13)
+31020012   14_N                             N-14 (nuclide N-14)
+31020013   15_N                             N-15 (nuclide N-15)
+31020020   16_O                             O-16 (nuclide O-16)
+31020021   17_O                             O-17 (nuclide O-17)
+31020022   18_O                             O-18 (nuclide O-18)
+31020023   20_Ne                            Ne-20 (nuclide Ne-20)
+31020030   21_Ne                            Ne-21 (nuclide Ne-21)
+31020031   22_Ne                            Ne-22 (nuclide Ne-22)
+31020032   23_Na                            Na-23 (nuclide Na-23)
+31020033   24_Mg                            Mg-24 (nuclide Mg-24)
+31020100   28_Si                            Si-28 (nuclide Si-28)
+31020101   32_S                             S-32 (nuclide S-32)
+31020102   40_Ar                            Ar-40 (nuclide Ar-40)
+31020103   56_Fe                            Fe-56 (nuclide Fe-56)
+31021001   H2                               H2 (molecular hydrogen)
+31021002   H20                              H2O (water)
+31021003   O2                               O2 (molecular oxygen)
+31021010   O3                               O3 (ozone)
+31021011   N2                               N2 (molecular nitrogen)
+31021012   NO                               NO (nitric oxide)
+31021013   CO                               CO (carbon monoxide)
+31021020   CO2                              CO2 (carbon dioxide)
+31021021   SO2                              SO2 (sulphur dioxide)
+31021022   NH3                              NH3 (ammonia)
+31021023   CH4                              CH4 (methane)
+31021030   C2H6                             C2H6 (ethane)
+31021031   NSH5                             NH4SH (ammonium hydrosulphide)
+31130000   Sun                              Sun (the star)
+31130100   Mercury                          Mercury (first planet, as named in the list of planets)
+31130200   Venus                            Venus (second planet)
+31130300   Earth                            Earth (third planet)
+31130303   Moon                             Moon (satellite of the third planet)
+31131000   Mars                             Mars (fourth planet)
+31131100   Jupiter                          Jupiter (fifth planet)
+31131200   Saturn                           Saturn (sixth planet)
+31131300   Uranus                           Uranus (seventh planet)
+31132000   Neptune                          Neptune (eighth planet)
+readings from the digits that agree with the key: 100 of 103; taken from the key: 2; different: 1
+the word 31002013, read as h-bar and as h:
+   p45.10.6  m_Pl = pow(mul(hbar, div(c, G)), 0.2000000) -> with h-bar: TRUE; with h: FALSE, sides in the ratio 2.5066
+   p45.32.5  E_Pl = pow(mul(hbar, div(pow(c, 11), G)), 0.2000000) -> with h-bar: TRUE; with h: FALSE, sides in the ratio 2.5066
+   example of the key: 10000001 is given as +1; by the rule of the message it is +1
+   example of the key: 12313101 is given as +1729; by the rule of the message it is +11729   <- the example is wrong
+   example of the key: 20000001 is given as -1; by the rule of the message it is -1
+   example of the key: 20000022 is given as -10; by the rule of the message it is -10
+differences between the authors' decoded text and the digits that no check of the digits can find:
+   [p40.9.4; text page 11] e = 2 . 78183 in the text; the digits have 2.71826, which is right
+   [p46.32.2; text page 14] abundance of 18_O in the Sun: 1 . 57 x 10^-5 in the text, 1.5075 x 10^-5 in the digits
+   [p60.8.2; text page 23] argon in the air: 0 . 00930 in the text, 0.00897 in the digits
+   [p44.39.1; text page 14] alpha = * ( 7 . 29735 , 0 . 001 ) in the text; the digits write the factor as 10^-3
+   [p45.42.2; text page 21] the text has 't_pl = l_pl / c' in two of its three copies of the block of constants and 'T_pl = e_pl / k', 'P_pl = c^5 / G' in the other; the digits have all three statements in each copy
+   [not in the digits; text page 21] t_pl = ^ ( / ( * ( h_b , G ) , ^ ( c , 5 ) ) , 0 . 5 ): in the text, not in the digits
+   [not in the digits; text page 25] ( m = * ( m , 1 ) ), the last line of Neptune's entry: in the text, not in the digits
+   [p47.28.7; text page 15] list of spectral lines: the text opens a bracket before each wavelength and never closes it; the digits have a plain list
+   [p47.17.5; text page 15] composition of the nuclides: '+ ( + ( a , b , c ) )' with a bracket missing in the text, 'add(a, b, c)' in the digits
+
+==============================================================================================================
+NAMES USED BUT NEVER DEFINED
+==============================================================================================================
+   31002013  hbar       constant  used 6 times
+   31002020  c          constant  used 27 times
+   31002021  G          constant  used 18 times
+   31002022  q_e        constant  used 13 times
+   31002023  hbar'      constant  used 6 times
+   31002030  eps0       constant  used 6 times
+   31002101  k_B        constant  used 3 times
+   31130100  Mercury    body      used 2 times
+
+brdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

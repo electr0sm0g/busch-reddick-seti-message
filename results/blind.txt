@@ -1,0 +1,142 @@
+==============================================================================================================
+PART 1: THE WORD LENGTH
+==============================================================================================================
+stream: 113960 digits; digits used: 0 x 87509, 1 x 14879, 2 x 7104, 3 x 4458, 5 x 4, 6 x 6
+  length   offset     blocks   distinct   code, bits
+       1        0     113960          6       126490
+       2        0      56980         18       119231
+       3        0      37986         70       123549
+       4        0      28490        210       106810
+       5        1      22791        536       122823
+       6        0      18993        677       114045
+       7        0      16280       1002       122568
+       8        0      14245        394        75015   <- shortest
+       9        3      12661       1585       128774
+      10        5      11395       1310       116555
+      11        2      10359       2029       137009
+      12        0       9496       1160       101370
+      13        9       8765       2415       147274
+      14       12       8139       1752       123612
+      15        0       7597       2656       156746
+      16        0       7122        832        80165
+      17        9       6703       2860       167779
+      18        8       6330       2233       143502
+      19        3       5997       2929       175644
+      20       16       5697       1828       127183
+      21       12       5426       3037       186998
+      22       16       5179       2500       164041
+      23        2       4954       3034       194393
+      24        0       4748       1380       109206
+      25       18       4557       2925       196909
+      26       14       4382       2620       183469
+      27        8       4220       3068       213228
+      28       24       4069       1848       144933
+      29       14       3929       2838       208721
+      30       20       3798       2564       195442
+      31       16       3675       2862       218871
+      32       16       3560       1427       126002
+shortest code: words of 8 digits at offset 0 (14245 words, 394 distinct); next best: 16 digits, 5150 bits more
+first digit of the words: 0: 10299 words, 16 distinct; 1: 2095 words, 237 distinct; 2: 215 words, 33 distinct; 3: 1636 words, 108 distinct
+
+==============================================================================================================
+PART 2: THE BRACKETS
+==============================================================================================================
+pairs of frequent words whose depth never goes below zero (37 of 132 pairs):
+   00000000 ... 00010000   returns to depth zero:  256   depth at the end: 8
+   00000000 ... 01000001   returns to depth zero:    6   depth at the end: 2089
+   10000001 ... 10000002   returns to depth zero:    1   depth at the end: 69
+   10000000 ... 10000002   returns to depth zero:    1   depth at the end: 47
+   00010000 ... 10000002   returns to depth zero:    1   depth at the end: 2566
+   00000000 ... 10000001   returns to depth zero:    1   depth at the end: 2505
+brackets: 00000000 and 00010000; 2753 openings, 2745 closings; last word at depth zero: p50.39.1
+
+==============================================================================================================
+PART 3: THE KINDS OF WORDS
+==============================================================================================================
+word         count before bracket  between numbers  inside a prefix's   kind
+01000001       664            104               42                  0   infix
+01000100        26              0               18                  0   infix
+01001001        48              0               20                  4   infix
+01001010        48              0               24                  0   infix
+01001000       613            613                0                307   prefix
+00020000      1782             30              390               1752   separator
+01111110        27              0                0                  0   infix
+01010000       532            532                0                357   prefix
+01100000        33             30                0                 15   prefix
+01000200        90             90                0                 21   prefix
+01020000       473              0              471                418   point
+01000002       364            364                0                293   prefix
+01000030        38             36                2                 29   prefix
+01222210        63              7                0                  0   infix
+the kinds are those of brdecode.language: yes
+
+==============================================================================================================
+PART 4: THE NUMERALS AND THE RELATIONS
+==============================================================================================================
+statements without names and variables: 62 distinct; 21 of them are two numbers and one word
+readings of a number word tried: 24; readings under which every relation word has one strongest role: 8
+   01000001  in  7 statements, first at p36.1.1
+   01000100  in  3 statements, first at p36.5.3
+   01001001  in  5 statements, first at p36.8.2
+   01001010  in  6 statements, first at p36.11.6
+
+==============================================================================================================
+PART 5: THE OPERATORS
+==============================================================================================================
+ 61 of 62 true   base 4, most significant digit first, sign digit
+ 58 of 62 true   base 4, most significant digit first, complement
+ 49 of 62 true   base 8, most significant digit first, complement
+ 49 of 62 true   base 10, most significant digit first, complement
+ 48 of 62 true   base 5, most significant digit first, complement
+ 39 of 62 true   base 5, most significant digit first, sign digit
+ 39 of 62 true   base 8, most significant digit first, sign digit
+ 39 of 62 true   base 10, most significant digit first, sign digit
+
+best reading: base 4, most significant digit first, sign digit; unique: yes
+relations:
+   01000001  =    <- brdecode.language: =
+   01000100  !=   <- brdecode.language: !=
+   01001001  >=   <- brdecode.language: >=
+   01001010  <=   <- brdecode.language: <=
+operators (true statements / statements that use the word, for each role):
+   01001000
+       12 / 13   x + y          <- brdecode.language
+        4 / 13   max         
+        3 / 13   y - x       
+        3 / 13   x * y       
+      best: x + y; unique: yes; it is the meaning in brdecode.language: yes
+   01010000
+        7 / 7    x * y          <- brdecode.language
+        3 / 7    y ^ x       
+        2 / 7    x + y       
+        2 / 7    y / x       
+      best: x * y; unique: yes; it is the meaning in brdecode.language: yes
+   01100000
+        3 / 3    x - y          <- brdecode.language
+        1 / 3    x mod y     
+        0 / 3    x + y       
+        0 / 3    y - x       
+      best: x - y; unique: yes; it is the meaning in brdecode.language: yes
+   01000200
+        8 / 8    x / y          <- brdecode.language
+        1 / 8    x - y       
+        1 / 8    y / x       
+        1 / 8    min         
+      best: x / y; unique: yes; it is the meaning in brdecode.language: yes
+   01000002
+        6 / 6    x ^ y          <- brdecode.language
+        1 / 6    x * y       
+        0 / 6    x + y       
+        0 / 6    x - y       
+      best: x ^ y; unique: yes; it is the meaning in brdecode.language: yes
+   01000030
+        4 / 4    times i        <- brdecode.language
+        2 / 4    times -i    
+        0 / 4    identity    
+        0 / 4    negative    
+      best: times i; unique: yes; it is the meaning in brdecode.language: yes
+statements that stay false under the best key: 1, at p38.23.7
+
+Not settled by these tests: the words 01111110, 01222210 (they never stand between two numbers).
+
+brdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

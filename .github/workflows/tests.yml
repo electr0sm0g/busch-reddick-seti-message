@@ -1,0 +1,34 @@
+# Author and contact: Etienne Lacoche <etienne.lacoche@pm.me>
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unittest:
+    name: unittest (${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.9 is the oldest supported version. Hosted runners newer than
+          # Ubuntu 24.04 no longer provide it, so that job is pinned to 24.04.
+          - os: ubuntu-24.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.15"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      # The digits of the message are not in the repository, and this workflow does not
+      # download the paper from arXiv on every push. The tests that need the digits are
+      # therefore skipped here; the full suite is run locally after
+      # "python -m brdecode extract".
+      - name: Run the test suite without the digits (standard library only, no dependencies)
+        run: python -m unittest discover -s tests -v
