@@ -25,24 +25,26 @@ applied to the "extraterrestrial" practice messages of the *NSA Technical Journa
 The authors published the message three times over: as digits, as a key, and as the
 decoded text in ordinary notation. Their paper reports that the second author decoded the
 message by hand in about twelve hours, and that of five students who tried for an hour,
-three identified the delimiters and two of those also `=`, `≠` and the integers. Nothing
-below "solves" the message for the first time.
+three identified the delimiters and two of those also `=`, `≠` and the integers. The copy
+she worked from lacked the first 10–20% of the message and about 2% of the rest, to
+imitate a signal found late and received with gaps; the programs here read all of it.
+Nothing below "solves" the message for the first time.
 
 What we did not find in any earlier publication (the search and its limits are in
 [prior-work.md](prior-work.md)):
 
-- a check of the message by program: every one of its 738 statements parsed, evaluated
-  and given a verdict;
+- a check of the message by program: every one of its 738 statements read and given a
+  verdict;
 - a list of what is wrong in it, with positions: 74 entries, from four missing brackets
   to a planet whose year contradicts its own orbit;
 - the observation that the published digits and the published decoded text are **not the
   same message**. Most of the defects of the digits (49 of the 74 entries) are absent from
-  the authors' text: they were made when the text was turned into digits. Twenty-one are in
-  the text as well;
+  the authors' text: they were presumably made when the text was turned into digits.
+  Twenty-one are in the text as well;
 - a set of mechanical tests showing that the word length, the brackets, the notation of
   numbers, the four relations and the six operators follow from the digits without any key;
-- two corrections to the authors' key (the word they call *h* is used as *ħ*; the key's own
-  example of a number is wrong).
+- corrections to the authors' key: the word they call *h* is used as *ħ*, one of its
+  examples of numbers is wrong and another has no figure, and one word is not listed.
 
 ## 1. Transcription
 
@@ -65,21 +67,24 @@ layer, so the digits were not typed or read by OCR.
   Nothing in the file is corrected.
 - A position is written `p46.30.5`: page 46 of the PDF, line 30, group 5.
 
-SHA-256 of the PDF files used: v1 `46319369c0d086524c59ec23db9ea73b60c2c6447652c90ffc497b53be251ce1`,
-v2 and v3 `0c462605022ee8d9246a42c74046b4760f08d69bdd16189ac85aee57f5f73a5f`. The PDF is not
+SHA-256 of the PDF files used: v1
+`46319369c0d086524c59ec23db9ea73b60c2c6447652c90ffc497b53be251ce1`, v2 and v3
+`0c462605022ee8d9246a42c74046b4760f08d69bdd16189ac85aee57f5f73a5f`. The PDF is not
 redistributed here.
 
 **Checksum-like structure.** The message has no checksum, but it has redundancy, which
-serves the same purpose for a transcription. It consists of 486 top-level items, of which
-163 are distinct: every item is sent two, three, four or six times. All copies of an item
+serves the same purpose for a transcription. It consists of 486 top-level items, which are
+copies of 162: every item is sent two, three, four or six times. All copies of an item
 are identical word for word, with one exception: in the two copies of the entry for
-hydrogen, one word differs (`10000010` at p47.32.6, `10000001` at p67.12.2). Since both
+hydrogen, one word differs (`10000010` at p47.32.6, `10000001` at p67.12.2), so the
+programs count 163 distinct items. Since both
 extractions of both versions show the same difference, it is in the source.
 
-Without the repetitions the message has 6252 words, that is 100,032 bits; each item is
-sent 2.28 times on average. The paper says that the content is repeated three times on
-average and gives a "true length" of about 75 kilobits, which is the total divided by
-three.
+An item is sent three times on average (486 / 162), as the paper says. The long items are
+sent less often than the short ones, however, so the message is not three times as long as
+it would be without repetitions, but 2.28 times: the 163 distinct items have 6252 words,
+that is 100,032 bits (6067 words and 97,072 bits with one version of hydrogen). The "true
+length" of about 75 kilobits in the paper is the total divided by three.
 
 Ten groups contain the digits 5 or 6, which do not exist in base 4 (pages 46 and 57).
 They are in the PDF and they are a defect of the source (E2 in [errata.md](errata.md)).
@@ -95,7 +100,7 @@ A word is eight base-4 digits. Its first digit is its class.
 | `01020000` | radix point: `A . B` is A + B/4⁷, and B always has seven digits |
 | `01000001`, `01000100`, `01001001`, `01001010` | `=`, `≠`, `≥`, `≤`, written between their operands |
 | `01111110` | "is given the value": `( x := 5 )` opens a block of statements about x |
-| `01222210` | "or", between two bracketed statements |
+| `01222210` | "or", between two bracketed statements, or between the isotopes that a molecule may contain |
 | `01001000`, `01010000`, `01100000`, `01000200`, `01000002` | add, mul, sub, div, pow, written before a bracketed list of arguments |
 | `01000030` | multiplication by the imaginary unit, one argument |
 | `1ddddddd` | the non-negative integer ddddddd in base 4 |
@@ -106,7 +111,8 @@ A word is eight base-4 digits. Its first digit is its class.
 Every statement is enclosed in brackets: `( add ( 2 , 2 ) = 10 )` says 2 + 2 = 4.
 Large and small numbers are written as a product with a power of ten, and ten is `22`:
 `mul ( mul ( 3.3233322 , pow ( 22 , -131 ) ) , T_Pl )` is 3.9371 × 10⁻²⁹ Planck temperatures.
-All physical quantities are multiples of Planck units.
+Physical quantities are multiples of Planck units, except the charges and masses of the
+three particles, which are given by the constants named after them (`q_e`, `m_p`, …).
 
 The 88 names are 2 numbers (e, π), 20 physical constants and units, 3 particles,
 20 nuclides, 13 molecules, 19 properties (mass, radius, orbital period, …) and 11 words
@@ -184,8 +190,9 @@ physical dimension:
 
 - e and π by their stated values and by `pow ( e , im ( pi ) ) = -1`;
 - α by its value and its reciprocal; the mass ratio, the masses and the Planck units by
-  the 21 relations of pages 44–45, of which 16 hold to the precision of the figures (the
-  other five are defects E14 to E18 of [errata.md](errata.md));
+  the 21 relations of pages 44–45, of which 16 hold, 14 of them to the precision of their
+  figures and two (α, p44.41.4, and the proton mass, p45.7.5) within the 5 parts in 10⁴
+  allowed in section 6; the other five are defects E14 to E18 of [errata.md](errata.md);
 - the eight names that the message uses without defining them (ħ under two words, c, G,
   the elementary charge, ε₀, the Boltzmann constant, and one planet word) by their place
   in those relations;
@@ -206,7 +213,7 @@ message has one word that the key does not list (`31330100`, see E9 in
 
 | | Words |
 |---|---|
-| Reading found from the digits agrees with the key | 100 |
+| Reading found from the digits agrees with the key (14 by the command `blind`, 86 by hand) | 100 |
 | Taken from the key: `31003111` "Life", `31003112` "Humanity" | 2 |
 | Differs from the key: `31002013` | 1 |
 
@@ -254,9 +261,18 @@ radius of the proton, the mass of an atmosphere), with 20 per cent for the eccen
 which change between editions of the fact sheets; they are listed in
 `brdecode/reference.py`. A bound ("temperature ≤ …") is compared with the
 extreme value where the fact sheet gives one and otherwise must be consistent with the
-typical value. A line that does
-not have the dimension its property requires, or is off by orders of magnitude, is read
-again under four hypotheses, alone and combined:
+typical value: on the right side of it, and within a factor of ten (nine of the bounds are
+judged in this way); so is the mass of the atmosphere of Mercury, for which the fact sheet
+gives only an upper limit. These are weak tests: a wrong figure can pass them.
+
+The fractions of a composition must add up to 1 to within 0.002. In the atmospheres of
+Venus, the Earth and Mars, each gas above one per cent must also agree with the fact sheet
+to within 20 per cent. The other four compositions (the Sun, the atmosphere of Mercury, the
+Earth itself, Jupiter) are not compared with any reference: "agrees" then means only that
+the sum is right.
+
+A line that does not have the dimension its property requires, or does not agree with its
+reference, is read again under four hypotheses, alone and combined:
 
 | Hypothesis | Meaning |
 |---|---|
@@ -270,10 +286,11 @@ The smallest set of hypotheses that restores agreement is reported, and the line
 not used to make the message look better than it is.
 
 **Repairs.** For a false or unparsable statement the program searches for the smallest
-change that makes it true: another operator in one place or in all places, one digit,
-or one closing bracket moved. For a record line that differs from its reference it
-searches for a single digit that would bring the line within its tolerance. Such a repair
-is a possibility, not a diagnosis (section 7).
+change that makes it true: another operator in one place or in all places, one digit, or
+one closing bracket moved. (Digits are not tried in the relations between physical
+constants: at a tolerance of 5 parts in 10⁴ several digits would do.) For a record line
+that differs from its reference it searches for a single digit that would bring the line
+within its tolerance. Such a repair is a possibility, not a diagnosis (section 7).
 
 **Audits** over the whole message: balance of brackets; digits outside the base; copies of
 an entry that differ; names used but never defined; pairs of bounds that exclude each
@@ -313,13 +330,18 @@ computed from the stated masses, semi-major axes and periods.
 | UNREADABLE | 2 | 1 |
 
 Of the 289 distinct statements, 186 are accepted as written (TRUE, DEFINITION, FACT,
-STATED, AGREES; four of them in an irregular form that the tolerant grammar records),
-2 hold for positive numbers only, 71 agree with the reference only after a correction that
-the program names, and 30 are false, different from the reference, ill-typed, unparsable
-or unreadable. The five unparsable ones become readable when closing brackets are moved
-(two in the quadratic formula, one in each of four record lines): the formula is then
-true, three of the lines then agree with the reference, and the fourth, the mass of ²H,
-is then 0.13 per cent too small.
+STATED, AGREES; four of them in an irregular form that the program records), 2 hold for
+positive numbers and fail for negative ones, 71 agree with the reference only after a
+correction that the program names, and 30 are false, different from the reference,
+ill-typed, unparsable or unreadable. The five unparsable ones become readable when closing
+brackets are moved (two in the quadratic formula, one in each of four record lines): the
+formula is then true, three of the lines then agree with the reference, and the fourth,
+the mass of ²H, is then 0.13 per cent too small.
+
+"Accepted" means that nothing is wrong with the statement taken alone. Two of the 186 are
+on the list of defects because of what another statement says: the composition of ²³Na,
+which does not fit the mass given in the next line (E25), and the list of the planets,
+which names Mercury by a word that has no entry (E9).
 
 The reading and the verdict of each of the 289 statements are printed in the
 [README](../README.md#the-plain-text), in a section that the programs write
@@ -338,7 +360,13 @@ have this defect.
 
 **The third law of Kepler.** The paper says that the distances and periods of the planets
 follow Kepler's third law. The program computes the period from the stated semi-major axis
-and the stated masses and compares it with the stated period:
+and the stated masses and compares it with the stated period. Read literally, no planet has
+a period at all (it is given in Planck temperatures), so the figures compared are those
+obtained after the corrections of section 6: `add` read as `mul`, Planck time for Planck
+temperature, and the sign of the exponent reversed for the mass of the Sun, the axis of
+Venus and the period of Mercury. Those signs were chosen because the values then agree
+with the fact sheets, so for these lines the test is not independent of them. What remains
+is this:
 
 | Body | Stated period / period from the third law |
 |---|---|
@@ -348,7 +376,7 @@ and the stated masses and compares it with the stated period:
 
 For Venus the period is wrong (one digit; the authors' text has the right figure). For
 Mercury the semi-major axis is wrong (its power of ten; the authors' text has the same
-figure), and the stated period is right: it corresponds to 5.791 × 10¹⁰ m.
+figure), and the stated period, once corrected, is right: it corresponds to 5.791 × 10¹⁰ m.
 
 **One-digit repairs.** The program proposes a one-digit repair for six record lines. The
 authors' text decides three of them in favour of the repair (the period of Venus, the
@@ -376,7 +404,11 @@ page, and the report prints it. Four cases are distinguished:
 Examples of *encoding*: the four identities about division are right in the text, with
 `*` where the digits have the word for addition; the text is in decimal and ten exponents
 (−5 and −6) were copied into the digits unconverted, which is where the digits 5 and 6
-come from; the entry for ⁵⁶Fe is closed in the text and four brackets short in the digits.
+come from; the four brackets missing at the end of the entry for ⁵⁶Fe in the digits are in
+the text.
+
+That these defects arose in the encoding is an inference. The printed text is not exactly
+what was encoded: it gives e as 2.78183 and √5 as 2.2, and the digits have better values.
 
 Examples of *text*: `e^(iπ/2) = i(−1)` (it is i); the Planck length given as 2Gm/c² (it
 is Gm/c²); the brackets of the quadratic formula, which put the exponent 1/2 inside the
@@ -416,7 +448,9 @@ verified by opening the PDF at the page given.
 - Statements with variables are tested on a finite domain (section 6).
 - The identification of the names is not the result of a search (section 4).
 - The blind tests use finite menus: 24 readings of a number, six relation roles, a fixed
-  list of operator roles. A reading outside the menus is not excluded.
+  list of operator roles. A reading outside the menus is not excluded. They also take for
+  granted that words are classed by their first digit (0 for signs, 1 and 2 for numbers, 3
+  for names and variables) and that a fraction word has seven digits.
 - The comparison with the decoded text was made once, with the help of a script and by
   eye. It is recorded as data and is not covered by the test suite beyond its consistency
   with the defects found.
@@ -429,14 +463,16 @@ verified by opening the PDF at the page given.
 
 ## 10. Reproducibility
 
-Every figure quoted in the README and in these documents is produced by the programs and
-asserted in `tests/test_brdecode.py`. The one exception is marked where it occurs: the
-comparison of the digits with the authors' decoded text (section 8), which is recorded as
-data because that text is not redistributed. The programs use the Python standard library
-only and run in about ten seconds in total, once `python -m brdecode extract` has written
-the digits (section 1). The files in `results/` are their unedited output. The section
-"The key and the plain text" of the README is written by `brdecode/solutions.py`, and
-`tests/test_readme.py` fails if the two ever differ.
+The figures quoted in the README and in these documents are produced by the programs. The
+tests assert the main ones, compare the sentences of the README with the results, and
+compare the files in `results/` with the output, character by character. The one exception
+is marked where it occurs: the comparison of the digits with the authors' decoded text
+(section 8), which is recorded as data because that text is not redistributed. The
+programs use the Python standard library only and run in about ten seconds in total, once
+`python -m brdecode extract` has written the digits (section 1). The files in `results/`
+are their unedited output. The section "The key and the plain text" of the README is
+written by `brdecode/solutions.py`, and `tests/test_readme.py` fails if the two ever
+differ.
 
 ---
 

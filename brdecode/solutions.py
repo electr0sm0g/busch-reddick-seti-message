@@ -134,6 +134,9 @@ def section_lines():
                   len(rows), sum(1 for word in facts["vocabulary"] if word[:2] == "30")), ""]
     lines += folded("The %d names" % len(rows), table(("Word", "Shown as", "Kind", "Meaning"), rows))
 
+    # two accepted statements are defects all the same: only another part of the message shows it
+    listed = dict((lang.where(place), text) for kind, places, text, _ in check.errata(facts)
+                  if kind in ("nuclide", "names") for place in places)
     rows, defects = [], 0
     for number, (result, group) in enumerate(facts["distinct"], 1):
         first, order = group[0], []
@@ -151,6 +154,8 @@ def section_lines():
             verdict += "; true with %s" % prose(", or ".join(result["repairs"][:3]))
         verdict += "".join(" — *%s at %s*" % (prose(note), lang.where(index))
                            for index, note in result.get("notes", []))
+        if lang.where(first.start) in listed:
+            verdict += " — *listed as a defect: %s*" % prose(listed[lang.where(first.start)])
         defects += result["verdict"] not in ("TRUE", "DEFINITION", "FACT", "STATED", "AGREES")
         rows.append((str(number), lang.where(first.start), str(len(group)),
                      prose(check.thing_label(first.context)) if first.context else "", reading, verdict))
@@ -180,7 +185,8 @@ def embedded(readme_text):
     return readme_text.split(BEGIN, 1)[1].split(END, 1)[0].strip("\n")
 
 
-def write(path=README):
+def write(path=None):
+    path = path or README
     with io.open(path, encoding="utf-8") as handle:
         text = handle.read()
     if embedded(text) is None:
@@ -192,11 +198,10 @@ def write(path=README):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if not corpus.available():
-        try:
-            corpus.lines()
-        except corpus.MissingMessage as error:
-            print(error)
+    try:
+        corpus.lines()
+    except corpus.MissingMessage as error:
+        print(error)
         return 1
     if "--write" in argv:
         write()

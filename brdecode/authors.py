@@ -68,6 +68,30 @@ KEY = OrderedDict([
 KEY_NUMBER_EXAMPLES = (("10000001", "+1"), ("10000003", "+"), ("12313101", "+1729"), ("20000001", "-1"),
                        ("20000022", "-10"))
 
+# The authors' symbols whose spelling differs from the short names of `brdecode.language`:
+# symbol -> the short name that means the same. Every other symbol must be spelt alike, except
+# that nuclides are turned round ("1_H" is "H-1"). "h" is not in the table: no word of
+# `brdecode.language` means the Planck constant.
+SAME_MEANING = {
+    "not equal": "!=", "<= (arrow: is given the value)": ":=", "||": "or", "+": "add", "*": "mul", "-": "sub",
+    "^": "pow", "/": "div", ".": "radix point", "i": "im", "mu": "mp/me", "q": "q_e", "h_b": "hbar'", "e_0": "eps0",
+    "k": "k_B", "alpha_g": "alpha_G", "m_pl": "m_Pl", "l_pl": "l_Pl", "q_pl": "q_Pl", "e_pl": "E_Pl", "T_pl": "T_Pl",
+    "P_pl": "P_Pl", "t_pl": "t_Pl", "Orbits": "orbits", "m": "mass", "r": "radius", "r_ground": "atomic-radius", "e_binding": "ionisation-energy",
+    "n_binding": "binding-energy", "Lines": "spectral-lines", "T": "temperature", "P": "luminosity",
+    "Orbited_by": "orbited-by", "semimaj_a": "semi-major-axis", "ecc": "eccentricity", "year": "orbital-period",
+    "day": "rotation-period", "H20": "H2O", "NSH5": "NH4SH",
+}
+
+
+def agrees(word, reading):
+    """Is ``reading``, a short name of `brdecode.language`, what the key says of ``word``?"""
+    symbol = KEY[word]
+    mass, _, element = symbol.partition("_")
+    if mass.isdigit():
+        symbol = "%s-%s" % (element, mass)
+    return reading == SAME_MEANING.get(symbol, symbol)
+
+
 # Words whose reading in `brdecode.language` did not come from the digits alone.
 FROM_THE_KEY = {
     "31003111": "stated of Earth only and never used again: nothing in the digits says what it means",
@@ -146,7 +170,7 @@ ORIGIN = {
 }
 # For a whole class of defects: kind used by `check.errata` -> (origin, what the text has)
 ORIGIN_OF_KIND = {
-    "brackets": ("encoding", "the entry of 56_Fe is closed in the text (page 18)"),
+    "brackets": ("encoding", "the four brackets are there at the end of the entry of 56_Fe in the text (page 18)"),
     "digits": ("encoding", "the text is in decimal: these exponents, -5 and -6, were not converted"),
     "plus": ("encoding", "the text has '*' in every one of these places"),
     "unit": ("encoding", "the text has t_pl"),
@@ -166,7 +190,7 @@ ONLY_BY_COMPARISON = (
     ("p47.32.6", 15, "red line of hydrogen: 4 . 06063 in the text, 4.06079 in the digits"),
     ("p59.40.6", 23, "silicon in the Earth: 0 . 139 in the text, 0.13995 in the digits"),
     ("p60.6.7", 23, "oxygen in the air: 0 . 20862 in the text, 0.20850 in the digits"),
-    ("p62.34.4", 24, "hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits"),
+    ("p62.34.4", 25, "hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits"),
     ("p38.15.3", 10, "1/3, and the square roots of 2 and 5: 0 . 333, 1 . 414 and 2 . 2 in the text; the digits "
                      "are closer, 0.33331, 1.41418 and 2.23602"),
     # statements
@@ -183,6 +207,6 @@ ONLY_BY_COMPARISON = (
                      "it does for 2_H, 3_He and 4_He; the digits are right for 1_H"),
     ("p47.28.7", 15, "list of spectral lines: the text opens a bracket before each wavelength and never "
                      "closes it; the digits have a plain list"),
-    ("p47.17.5", 15, "composition of the nuclides: '+ ( + ( a , b , c ) )' with a bracket missing in the "
-                     "text, 'add(a, b, c)' in the digits"),
+    ("p48.11.4", 16, "composition of the nuclides from 4_He on: '+ ( + ( a , b , c ) )' with a bracket missing "
+                     "in the text, 'add(a, b, c)' in the digits"),
 )

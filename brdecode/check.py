@@ -1,15 +1,16 @@
 """The Busch-Reddick SETI test message (arXiv:0911.3976, 2009), checked in full.
 
-The message has 14,245 words: 486 top-level items, 163 of them distinct, each
-sent two to six times. They divide into 738 statements. This module gives
-every one of them a verdict and prints the complete reading.
+The message has 14,245 words: 486 top-level items, 162 of them distinct (one,
+the entry of hydrogen, in two versions), each sent two to six times. They
+divide into 738 statements. This module gives every one of them a verdict and
+prints the complete reading.
 
 * Arithmetic, identities and assumptions are judged by the language module.
-* The second half of the message is a set of records: a name followed by a
+* More than half of the message is a set of records: a name followed by a
   list of statements about it (a particle, a nuclide, a molecule, the Sun, a
   planet, an atmosphere). Each line of a record is evaluated with its
   dimension and compared with a reference value. When a line does not have
-  the dimension its property requires, or is off by many orders of magnitude,
+  the dimension its property requires, or does not agree with the reference,
   it is read again under four hypotheses, alone and combined, and the
   smallest set that restores agreement is reported as a defect of the source:
 
@@ -45,16 +46,15 @@ from .language import (Evaluator, Formal, IllTyped, Mixture, Quantity, Undefined
                                      label, where)
 
 SI = "SI"                      # pseudo-name: one SI unit of the expected dimension
-GOOD = ("TRUE", "AGREES", "CONSISTENT", "DEFINITION", "STATED", "NO-REFERENCE")
 MASS_WORD, ORBITED_BY, ORBITS = "31003010", "31003032", "31003103"
 AXIS_WORD, PERIOD_WORD = "31003033", "31003101"
 KEPLER_TOLERANCE = 0.01
-HYPOTHESES = OrderedDict([
-    ("plus", "'add' read as 'mul'"),
-    ("sign", "sign of the exponent of ten reversed"),
-    ("unit", "another Planck unit"),
-    ("si", "figure taken as SI units"),
-])
+
+
+def short_name(word):
+    """What `brdecode.language` calls a word of the message."""
+    return (lang.STRUCTURE.get(word) or lang.RELATIONS.get(word) or lang.OPERATORS.get(word)
+            or lang.NAMES[word][0])
 
 
 def thing_of(context):
@@ -230,7 +230,9 @@ def diagnose(result, tree, spec):
 
 def judge_mixture(tree, values, thing):
     """property = op(property, sum of fraction x species): the fractions must
-    add up to one."""
+    add up to one, and in an atmosphere whose composition the fact sheet gives,
+    the gases above one per cent must also agree with it. The four other
+    compositions have no reference here: only their sum is judged."""
     for plus in (False, True):
         try:
             value = Evaluator(values, {}, {}, plus).ev(tree)
@@ -244,10 +246,12 @@ def judge_mixture(tree, values, thing):
                       "change_kinds": ["plus"] if plus else []}
             if result["verdict"] == "AGREES" and plus:
                 result["verdict"] = "AGREES-AFTER"
-            body = thing.split("/")[0]
-            expected = ref.ATMOSPHERES.get(body) if "/" in thing else None
+            expected = ref.ATMOSPHERES.get(thing.split("/")[0]) if "/" in thing else None
             if expected:
                 result["compared"] = [(k, terms[k], expected[k]) for k in terms if k in expected]
+                if any(abs(float(terms.get(k, 0)) / share - 1.0) > ref.GAS_TOLERANCE
+                       for k, share in expected.items() if share >= ref.MAIN_GAS):
+                    result["verdict"] = "DIFFERS"
             return result
     return {"verdict": "ILL-TYPED", "why": "not a property times a sum of fractions"}
 
@@ -429,8 +433,10 @@ def audit_kepler(members):
     """The third law, inside the message: the stated period of each body
     against 2 pi sqrt(a^3 / (G (M + m))) from its stated semi-major axis, its
     stated mass and the stated mass of the body it orbits. The values are
-    those read under the hypotheses of `readings` (a wrong unit or 'add' for
-    'mul' does not hide the figure)."""
+    those read under the hypotheses of `readings`, so a wrong unit, 'add' for
+    'mul' or a wrong sign of an exponent does not hide the figure. (The signs
+    concerned are those of the mass of the Sun, the axis of Venus and the
+    period of Mercury.)"""
     table = OrderedDict()
     for statement in members:
         if len(statement.context) != 1:
@@ -908,7 +914,7 @@ def report(facts=None):
     print("(encoding: the authors' decoded text is right or different; text: it has the same defect; both: it has")
     print(" one defect and the digits add another; design: the form is the authors' intention)")
 
-    print("\n" + line + "\nTHE THIRD LAW OF KEPLER, FROM THE FIGURES OF THE MESSAGE ALONE\n" + line)
+    print("\n" + line + "\nTHE THIRD LAW OF KEPLER, FROM THE FIGURES OF THE MESSAGE AFTER THE CORRECTIONS ABOVE\n" + line)
     for entry in facts["kepler"]:
         print("   %-9s around %-8s a = %.5g m, period %.5g s, third law %.5g s, ratio %.5g%s"
               % (label(entry["body"]), label(entry["primary"]), entry["axis"], entry["period"], entry["expected"],
@@ -922,18 +928,22 @@ def report(facts=None):
           % (len(authors.KEY), ", ".join(unused) or "none"))
     print("words of the message that the key does not list: %s" % (", ".join(absent) or "none"))
     print("%-10s %-32s %s" % ("word", "authors' key", "reading from the digits alone"))
+    agree = 0
     for word, symbol in authors.KEY.items():
-        mine = (lang.STRUCTURE.get(word) or lang.RELATIONS.get(word) or lang.OPERATORS.get(word)
-                or "%s (%s)" % (lang.NAMES[word][0], lang.NAMES[word][1]))
-        mark = ""
+        mine = short_name(word)
+        same = authors.agrees(word, mine)
+        if word in lang.NAMES:
+            mine += " (%s)" % lang.NAMES[word][1]
+        mark = "" if same else "   <- DIFFERS"
         if word in authors.FROM_THE_KEY:
             mine, mark = "none", "   <- taken from the key: " + authors.FROM_THE_KEY[word]
         elif word in authors.DIFFERS_FROM_THE_KEY:
             mark = "   <- differs: " + authors.DIFFERS_FROM_THE_KEY[word]
+        else:
+            agree += same
         print("%-10s %-32s %s%s" % (word, symbol, mine, mark))
     print("readings from the digits that agree with the key: %d of %d; taken from the key: %d; different: %d"
-          % (len(authors.KEY) - len(authors.FROM_THE_KEY) - len(authors.DIFFERS_FROM_THE_KEY), len(authors.KEY),
-             len(authors.FROM_THE_KEY), len(authors.DIFFERS_FROM_THE_KEY)))
+          % (agree, len(authors.KEY), len(authors.FROM_THE_KEY), len(authors.DIFFERS_FROM_THE_KEY)))
     print("the word 31002013, read as h-bar and as h:")
     for statement, as_hbar, as_h in facts["planck_constant"]:
         ratio = ""

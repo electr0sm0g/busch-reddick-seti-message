@@ -8,11 +8,14 @@ duplicates its content. Lines starting with ``#`` are comments.
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
+import hashlib
 import io
 import os
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 MESSAGE = "busch_reddick_message.txt"
+# SHA-256 of the 14,245 groups joined by single blanks
+MESSAGE_SHA256 = "c6050b9f23881b55a6fe61ce0f547ea67bac0fb19f1afe432be367c17b81dd28"
 
 # Printed layout of the message (arXiv:0911.3976, PDF pages 36-78).
 FIRST_PAGE = 36
@@ -22,7 +25,7 @@ GROUPS_PER_LINE = 7
 
 
 class MissingMessage(IOError):
-    """The file of digits has not been written yet."""
+    """The file of digits has not been written yet, or is not the one that was written."""
 
 
 def path():
@@ -41,8 +44,18 @@ def lines():
             "Write the file from the PDF of the paper:\n"
             "    python -m brdecode extract --download     (one request to arxiv.org)\n"
             "    python -m brdecode extract PAPER.pdf      (a copy that you downloaded)" % path())
-    with io.open(path(), encoding="utf-8") as handle:
-        return [line.rstrip("\n") for line in handle if line.strip() and not line.startswith("#")]
+    with io.open(path(), encoding="utf-8", errors="replace") as handle:
+        out = [line.rstrip("\n") for line in handle if line.strip() and not line.startswith("#")]
+    if digest(" ".join(out).split()) != MESSAGE_SHA256:
+        raise MissingMessage(
+            "%s has been changed: its digits are not those of the paper.\n"
+            "Delete it and write it again with python -m brdecode extract." % path())
+    return out
+
+
+def digest(groups):
+    """SHA-256 of a list of groups, as compared with MESSAGE_SHA256."""
+    return hashlib.sha256(" ".join(groups).encode("utf-8")).hexdigest()
 
 
 def words():

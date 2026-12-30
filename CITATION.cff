@@ -6,9 +6,10 @@ title: "The Busch-Reddick SETI test message, machine-checked"
 abstract: >-
   Machine check of the test message published by M. W. Busch and
   R. M. Reddick in "Testing SETI Message Designs" (arXiv:0911.3976, 2009):
-  the 14,245 words of the message parsed, every one of its 738 statements
-  evaluated, a list of the defects of the source with their positions, and
-  tests showing that the key follows from the digits alone.
+  the 14,245 words of the message read, a verdict on every one of its 738
+  statements, a list of the defects of the source with their positions, and
+  tests that find the word length, the brackets, the numerals and the
+  operators from the digits alone.
 authors:
   - family-names: "Lacoche"
     given-names: "Etienne"

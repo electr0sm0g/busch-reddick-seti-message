@@ -15,8 +15,9 @@ what is wrong in the source. It contains:
 
 - a program that takes the digits of the message out of the PDF of the paper; the digits
   themselves are the authors' work and are **not redistributed here** ([`data/`](data/)),
-- programs that parse the whole message, give every statement a verdict, and find the key
-  again without being given one ([`brdecode/`](brdecode/), Python standard library only),
+- programs that read the whole message, give every statement a verdict, and find its
+  structure, numerals and operators again without being given the key
+  ([`brdecode/`](brdecode/), Python standard library only),
 - the full output of those programs ([`results/`](results/)),
 - the method and the results in detail ([docs/method.md](docs/method.md)), the defects of
   the source with their positions ([docs/errata.md](docs/errata.md)), and what was already
@@ -28,11 +29,11 @@ what is wrong in the source. It contains:
 |---|---|
 | The message | 14,245 words of eight base-4 digits; 738 statements, of which 289 are distinct |
 | Accepted as written | 186 of the 289 |
-| True for positive numbers only | 2 |
+| True for positive numbers, false for negative ones | 2 |
 | In agreement with reference values only after a named correction | 71 |
 | False, unparsable, ill-typed, unreadable or different from the reference | 30 |
-| Defects of the source, with positions | a listing of 74 entries, summed up in 43 numbered points |
-| The key, found from the digits | agrees with the authors' key on 100 of its 103 words |
+| Defects of the message, with positions | a listing of 74 entries, summed up in 35 numbered points; 9 more points are about the key, the decoded text and the paper |
+| The key, worked out from the digits (14 words by program, the others by hand) | agrees with the authors' key on 100 of its 103 words |
 
 ## Quick start
 
@@ -67,33 +68,34 @@ were computed. Then:
 | `python3 -m brdecode blind` | finds the word length, the brackets, the numerals and the operators, with no key given |
 | `python3 -m brdecode all` | both |
 | `python3 -m brdecode.solutions` | prints the section "The key and the plain text" of this README |
-| `python3 -m unittest discover -s tests` | runs the 35 tests, which assert the results quoted in this README |
+| `python3 -m unittest discover -s tests` | runs the 45 tests, which assert the results quoted in this README |
 
 On Windows the command is `python` or `py` instead of `python3`. The rest of the
 documentation writes `python`.
 
-Without the digits, 25 of the 35 tests are skipped and say so. The automatic tests run on
+Without the digits, 29 of the 45 tests are skipped and say so. The automatic tests run on
 GitHub do not download the paper, so they are run in that reduced form.
 
 ## What the message says
 
 The message is a stream of 14,245 words of eight digits. It builds arithmetic from
 `0 = 0` up to Euler's identity, defines the Planck units, and then describes particles,
-20 nuclides, 13 molecules, the Sun, the eight planets and the Moon, all in Planck units.
-Every item is sent between two and six times.
+20 nuclides, 13 molecules, the Sun, the eight planets and the Moon, almost all in Planck
+units. Every item is sent between two and six times.
 
-A word is one of four things, and its first digit says which: a sign (a bracket, a
+A word is one of four things, and its first two digits say which: a sign (a bracket, a
 relation, an operator), a number, a variable or a name. An operator comes before its
 operands: `add ( 2 , 2 ) = 10` is 2 + 2 = 4, the numerals being in base 4. A large or a
-small number is a product with a power of ten, and a physical quantity is a multiple of a
-Planck unit: the temperature of the Sun is written as 3.9371 × 10⁻²⁹ Planck temperatures.
+small number is a product with a power of ten, and nearly every physical quantity is a
+multiple of a Planck unit: the temperature of the Sun is written as 3.9371 × 10⁻²⁹ Planck
+temperatures.
 
 ## Results
 
 Of the 289 distinct statements, 186 are accepted as written: they are true, they agree
-with a reference value, or they are definitions and plain facts (which body orbits
-which). Two identities hold for positive numbers only. For the other 101 the program names
-what is wrong:
+with a reference value, or they are definitions and plain facts (which body orbits which).
+Two identities hold for positive numbers and fail for negative ones. For the other 101 the
+program names what is wrong:
 
 - **71 agree with the reference only after a correction.** The corrections are of four
   kinds, and each is a defect of the source. The largest: in the entries of the proton,
@@ -106,22 +108,27 @@ what is wrong:
 
 Other defects leave their statement readable and are listed all the same: four closing
 brackets are missing in both copies of the entry for ⁵⁶Fe, and ten words contain the
-digits 5 and 6, which base 4 does not have.
+digits 5 and 6, which base 4 does not have. Two of the 186 accepted statements are defects
+in the light of another one: the composition of ²³Na does not fit its mass, and the list
+of the planets names Mercury by a word that has no entry.
 
-The paper says that the planets' distances and periods follow Kepler's third law. As
-encoded, Mercury and Venus do not: the period of Venus is 0.8613 of what its orbit
-requires, and the semi-major axis of Mercury is wrong by 80 orders of magnitude.
+The paper says that the planets' distances and periods follow Kepler's third law. Even
+after the corrections above, Mercury and Venus do not: the period of Venus is 0.8613 of
+what its orbit requires, and the semi-major axis of Mercury is wrong by 80 orders of
+magnitude.
 
 **The digits and the authors' decoded text are not the same message.** The program's
 listing of defects has 74 entries. Compared with the decoded text that the authors
-printed, 49 of them are absent from it and were made in the encoding, and 21 are in the
-text too. In 2 cases the text has one defect and the digits add another, and 2 are forms
-that the authors intended.
+printed, 49 of them are absent from it, so they were presumably made in the encoding, and
+21 are in the text too. In 2 cases the text has one defect and the digits add another, and
+2 are forms that the authors intended.
 
-**The key follows from the digits.** A program that is given no key finds the word length
-(8 digits), the two brackets, the notation of numbers, the four relations and the six
-operators: 61 of the 62 statements without names or variables are true under that
-reading, and the next best reading gives 58. The key found in this way agrees with the
+**The structure and the arithmetic follow from the digits.** A program that is given no
+key finds the word length (8 digits), the two brackets, the separator, the radix point,
+the notation of numbers, the four relations and the six operators: 61 of the 62 statements
+without names or variables are true under that reading, and the next best reading gives
+58. The other words, which are the names, "or" and the sign of assignment, were read by
+hand from the statements that use them, and then tested. The whole key agrees with the
 authors' key on 100 of its 103 words. Two words ("Life", "Humanity") cannot be read from
 the digits. One differs: the word the key calls *h* is used as *ħ*.
 
@@ -135,31 +142,34 @@ We searched for anything further in December 2026. The search was limited (see
 publication", not "certainly first".
 
 - **Published by the authors:** the message as digits, its key, its decoded text; that it
-  can be decoded without the key by a person, in about twelve hours.
+  can be decoded without the key by a person, in about twelve hours, and from a copy with
+  the first 10–20% and about 2% of the rest missing. (Our program reads the whole message.)
 - **Not found in any earlier publication:** a check of the message by program; any list of
   errors in the message, in the key or in the decoded text; the comparison of the digits
-  with the decoded text; mechanical tests that give the key from the digits; the
-  corrections to the key (*h* for *ħ*, two of its examples of numbers, and a word that it
-  does not list); the contradiction with Kepler's third law.
+  with the decoded text; mechanical tests that give the structure, the numerals and the
+  operators from the digits; the corrections to the key (*h* for *ħ*, two of its examples
+  of numbers, and a word that it does not list); the contradiction with Kepler's third
+  law.
 
 ## Errors in the source
 
-All are listed with positions in [docs/errata.md](docs/errata.md): 43 numbered points in
-the message, the key, the decoded text and the paper. For each point of the message the
+All are listed with positions in [docs/errata.md](docs/errata.md): 44 numbered points in the
+message, the key, the decoded text and the paper. For each point of the message the
 list says whether the authors' decoded text has the same defect.
 
 ## How the checking works
 
 The stream is cut into words and the words into statements by their brackets. Each
-statement is parsed under the key and evaluated: with exact rational arithmetic for
-closed formulas, and by substituting every combination of values from a small domain for
-formulas with variables. Every physical value carries its dimension, and a relation
-between two different dimensions is rejected. Statements about particles, nuclides, the
-Sun and the planets are compared with published reference values, each with its own
-tolerance. A line that fails is read again under four named hypotheses about the slip
-that produced it; a line that agrees only under a hypothesis is counted apart, and the
-hypothesis is listed as a defect. Finite checking is evidence, not proof; the domains and
-tolerances are stated in [docs/method.md](docs/method.md).
+statement is parsed under the key and evaluated: with exact rational arithmetic for closed
+formulas (floating point for roots, e, π and *i*), and by substituting every combination
+of values from a small domain for formulas with variables. Every physical value carries
+its dimension, and a relation between two different dimensions is rejected. Statements
+about particles, nuclides, the Sun and the planets are compared with published reference
+values, each with its own tolerance; for four of the seven compositions only the sum of
+the fractions is judged. A line that fails is read again under four named hypotheses about
+the slip that produced it; a line that agrees only under a hypothesis is counted apart,
+and the hypothesis is listed as a defect. Finite checking is evidence, not proof; the
+domains and tolerances are stated in [docs/method.md](docs/method.md).
 
 ## Limitations
 
@@ -171,6 +181,8 @@ tolerances are stated in [docs/method.md](docs/method.md).
 - The key was worked out from the digits before the authors' key was read. A reader
   cannot verify that order of work; what can be rerun is the command `blind`, which uses
   no key.
+- That command does assume that the first digit of a word gives its class (a sign, a
+  number, a name) and that the fraction part of a number has seven digits.
 - Statements with variables are tested on a finite domain.
 - Only the arXiv version of the paper was read, not the printed chapter of 2011.
 
@@ -430,7 +442,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 117 | p46.2.4 | 2 | Sun | luminosity = 1.06 × 10^-26 × P\_Pl | agrees: 3.8459e+26 W; reference value 3.828e+26 W, ratio 1.0047 |
 | 118 | p46.5.5 | 2 | Sun | radius = 4.30316 × 10^43 × l\_Pl | agrees: 6.955e+08 m; reference value 6.957e+08 m, ratio 0.99971 |
 | 119 | p46.8.6 | 2 | Sun | age = 2.67499 × 10^60 × t\_Pl | agrees: 1.4422e+17 s; reference value 1.4422e+17 s, ratio 0.99998 |
-| 120 | p46.11.7 | 2 | Sun | orbited-by: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune | fact |
+| 120 | p46.11.7 | 2 | Sun | orbited-by: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune | fact — *listed as a defect: Sun is said to be orbited by Mercury (31130100): no entry under this word* |
 | 121 | p46.14.6 | 2 | Sun | mass = mass × (0.734497 × H-1 + 0.248474 × He-4 + 0.00769043 × O-16 + 0.00292969 × C-12 + 0.00152588 × Fe-56 + 0.00109863 × S-32 + 0.000915527 × N-14 + 0.000671387 × Si-28 + 0.00012207 × H-2 + 0.00115967 × Ne-20 + 3.25995 × 10^-5 × C-13 + 1.50751 × 10^-5 × O-18 + 2.85999 × 10^-6 × O-17 + 3.29999 × 10^-6 × N-15 + 1.20001 × 10^-4 × Ne-21 + 3.5 × 10^-6 × Ne-22 + 0.000793457) | agrees: fractions add up to 1.0001 — *digit outside 0-3 in 20000005 at p46.30.5* — *digit outside 0-3 in 20000005 at p46.33.3* — *digit outside 0-3 in 20000006 at p46.36.1* — *digit outside 0-3 in 20000006 at p46.38.6* — *digit outside 0-3 in 20000006 at p46.44.2* |
 | 122 | p46.46.3 | 3 |  | x + y + a = (x + y) + a | true (1000 cases) |
 | 123 | p47.1.4 | 3 |  | x + y + a + b = (x + y) + (a + b) | true (10000 cases) |
@@ -445,7 +457,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 132 | p47.17.5 | 2 | H-1 | proton + electron | definition |
 | 133 | p47.18.6 | 2 | H-1 | mass = 7.68152 × 10^-20 × m\_Pl | **differs**: 1.6718e-27 kg; reference value 1.6735e-27 kg, ratio 0.99898 |
 | 134 | p47.21.7 | 2 | H-1 | atomic-radius = 3.27441 × 10^24 × l\_Pl | agrees: 5.2923e-11 m; reference value 5.2918e-11 m, ratio 1.0001 |
-| 135 | p47.25.1 | 2 | H-1 | ionisation-energy = 1.11389 × 10^-27 × E\_Pl | agrees: 2.1789e-18 J; reference value 2.1799e-18 J, ratio 0.99954 |
+| 135 | p47.25.1 | 2 | H-1 | ionisation-energy = 1.11389 × 10^-27 × E\_Pl | agrees: 2.1789e-18 J; reference value 2.1787e-18 J, ratio 1.0001 |
 | 136 | p47.28.2 | 2 | H-1 | binding-energy = 0 | agrees: 0 J; reference value 0 J, ratio 1 |
 | 137 | p47.28.7 | 1 | H-1 | spectral-lines = (1.30585 × 10^34 × l\_Pl, 4.06079 × 10^28 × l\_Pl, 3.00757 × 10^28 × l\_Pl, 2.68585 × 10^28 × l\_Pl, 2.53796 × 10^28 × l\_Pl) | agrees: 0.21106 m; 6.5633e-07 m; 4.861e-07 m; 4.341e-07 m; 4.102e-07 m; reference values 0.21106 m; 6.5628e-07 m; 4.8614e-07 m; 4.3405e-07 m; 4.1017e-07 m; ratios 0.99999, 1.0001, 0.99993, 1.0001, 1.0001 |
 | 138 | p47.44.1 | 2 | H-2 | proton + neutron + electron | definition |
@@ -476,7 +488,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 163 | p49.38.3 | 2 | Ne-21 | mass = 1.60175 × 10^-18 × m\_Pl | agrees: 3.4861e-26 kg; reference value 3.4861e-26 kg, ratio 1 |
 | 164 | p49.42.3 | 2 | Ne-22 | 10 × proton + 12 × neutron + 10 × electron | definition |
 | 165 | p49.45.7 | 2 | Ne-22 | mass = 1.67786 × 10^-18 × m\_Pl | agrees: 3.6517e-26 kg; reference value 3.6518e-26 kg, ratio 1 |
-| 166 | p50.1.7 | 2 | Na-23 | 10 × proton + 13 × neutron + 10 × electron | definition |
+| 166 | p50.1.7 | 2 | Na-23 | 10 × proton + 13 × neutron + 10 × electron | definition — *listed as a defect: Na-23: written as 10 protons, 13 neutrons, 10 electrons; mass 22.99049 u; the mass is that of Na-23* |
 | 167 | p50.5.4 | 2 | Na-23 | mass = 1.75409 × 10^-18 × m\_Pl | agrees: 3.8177e-26 kg; reference value 3.8175e-26 kg, ratio 1 |
 | 168 | p50.9.4 | 2 | Mg-24 | 12 × proton + 12 × neutron + 12 × electron | definition |
 | 169 | p50.13.1 | 2 | Mg-24 | mass = 1.82996 × 10^-18 × m\_Pl | agrees: 3.9828e-26 kg; reference value 3.9828e-26 kg, ratio 0.99999 |
@@ -625,8 +637,8 @@ That repository also lists other messages of the same kind.
 ## Rights
 
 The message is the work of the authors of the paper, which is on arXiv under arXiv's
-non-exclusive distribution licence. Nothing of theirs is redistributed here: not the PDF,
-not the digits, not their decoded text. The digits are written on the reader's own
+non-exclusive distribution licence. Neither the PDF, nor the file of digits, nor their
+decoded text is redistributed here. The digits are written on the reader's own
 computer by `python -m brdecode extract`; see [data/README.md](data/README.md). The
 report in `results/` and the section above quote each statement of the message once, as
 the programs read it, because that is what is checked.

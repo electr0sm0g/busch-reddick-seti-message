@@ -431,7 +431,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  134  p47.21.7  x2  atomic-radius = mul(mul(3.1012100, pow(22, 120)), l_Pl)
         -> AGREES: 5.2923e-11 m | reference value 5.2918e-11 m, ratio 1.0001
  135  p47.25.1  x2  ionisation-energy = mul(mul(1.0131022, pow(22, -123)), E_Pl)
-        -> AGREES: 2.1789e-18 J | reference value 2.1799e-18 J, ratio 0.99954
+        -> AGREES: 2.1789e-18 J | reference value 2.1787e-18 J, ratio 1.0001
  136  p47.28.2  x2  binding-energy = 0
         -> AGREES: 0 J | reference value 0 J, ratio 1
  137  p47.28.7  x1  spectral-lines = (mul(mul(1.1032103, pow(22, 202)), l_Pl), mul(mul(10.0033210, pow(22, 130)), l_Pl), mul(mul(3.0001330, pow(22, 130)), l_Pl), mul(mul(2.2233211, pow(22, 130)), l_Pl), mul(mul(2.2021232, pow(22, 130)), l_Pl))
@@ -900,9 +900,9 @@ DEFECTS OF THE SOURCE
 
 Missing brackets (2)
    [p50.46.2] 4 closing brackets missing before this word; the entry opened at p50.39.2 is left open
-        authors' text: the entry of 56_Fe is closed in the text (page 18)  [encoding]
+        authors' text: the four brackets are there at the end of the entry of 56_Fe in the text (page 18)  [encoding]
    [p70.25.5] 4 closing brackets missing before this word; the entry opened at p70.18.5 is left open
-        authors' text: the entry of 56_Fe is closed in the text (page 18)  [encoding]
+        authors' text: the four brackets are there at the end of the entry of 56_Fe in the text (page 18)  [encoding]
 
 Digits that do not exist in base 4 (1)
    [p46.30.5, p46.33.3, p46.36.1, p46.38.6, p46.44.2, p57.9.6, ...] digits outside 0-3 in a base-4 message: 20000005 (4 times), 20000006 (6 times)
@@ -1087,7 +1087,7 @@ origin of the 74 defects listed: both 2, design 2, encoding 49, text 21
  one defect and the digits add another; design: the form is the authors' intention)
 
 ==============================================================================================================
-THE THIRD LAW OF KEPLER, FROM THE FIGURES OF THE MESSAGE ALONE
+THE THIRD LAW OF KEPLER, FROM THE FIGURES OF THE MESSAGE AFTER THE CORRECTIONS ABOVE
 ==============================================================================================================
    Mercury*  around Sun      a = 5.791e-70 m, period 7.6005e+06 s, third law 7.5997e-114 s, ratio 1.0001e+120   <- contradiction
    Venus     around Sun      a = 1.0821e+11 m, period 1.6719e+07 s, third law 1.9412e+07 s, ratio 0.86126   <- contradiction
@@ -1226,7 +1226,7 @@ differences between the authors' decoded text and the digits that no check of th
    [p47.32.6; text page 15] red line of hydrogen: 4 . 06063 in the text, 4.06079 in the digits
    [p59.40.6; text page 23] silicon in the Earth: 0 . 139 in the text, 0.13995 in the digits
    [p60.6.7; text page 23] oxygen in the air: 0 . 20862 in the text, 0.20850 in the digits
-   [p62.34.4; text page 24] hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits
+   [p62.34.4; text page 25] hydrogen in Jupiter: 0 . 71 in the text, 0.71027 in the digits
    [p38.15.3; text page 10] 1/3, and the square roots of 2 and 5: 0 . 333, 1 . 414 and 2 . 2 in the text; the digits are closer, 0.33331, 1.41418 and 2.23602
    [p44.39.1; text page 14] alpha = * ( 7 . 29735 , 0 . 001 ) in the text; the digits write the factor as 10^-3
    [p45.42.2; text page 21] the text has 't_pl = l_pl / c' in two of its three copies of the block of constants and 'T_pl = e_pl / k', 'P_pl = c^5 / G' in the other; the digits have all three statements in each copy
@@ -1235,7 +1235,7 @@ differences between the authors' decoded text and the digits that no check of th
    [p37.32.3; text page 10] eleven statements of the text lack a closing bracket in at least one copy, and the relation between alpha and the electric charge has one too many; the digits are balanced there
    [p47.18.6; text page 15] mass, radius and binding energy of 1_H: in the text a bracket closes after the mantissa, as it does for 2_H, 3_He and 4_He; the digits are right for 1_H
    [p47.28.7; text page 15] list of spectral lines: the text opens a bracket before each wavelength and never closes it; the digits have a plain list
-   [p47.17.5; text page 15] composition of the nuclides: '+ ( + ( a , b , c ) )' with a bracket missing in the text, 'add(a, b, c)' in the digits
+   [p48.11.4; text page 16] composition of the nuclides from 4_He on: '+ ( + ( a , b , c ) )' with a bracket missing in the text, 'add(a, b, c)' in the digits
 
 ==============================================================================================================
 NAMES USED BUT NEVER DEFINED

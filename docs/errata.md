@@ -12,14 +12,16 @@ text has it too. That column is a comparison made by reading the PDF; the rest i
 reproduced by the programs. We found no earlier list of errors in this message (see
 [prior-work.md](prior-work.md)). The method is in [method.md](method.md).
 
-The 43 points below are numbered for reference. The programs' own listing has 74 entries,
-because it counts one slip under each check that finds it.
+The 44 points below are numbered for reference. E1 to E35 are defects of the message; the
+programs' own listing has 74 entries for them, because it lists a slip once for each body
+or statement that has it (E19 is ten entries) and under each check that finds it. E36 to
+E44 are about the key, the decoded text and the paper.
 
 ## I. Structure and notation of the encoded message
 
 | # | Where | Problem | Authors' text |
 |---|---|---|---|
-| E1 | p50.46.2 and p70.25.5 | four closing brackets are missing at the end of the entry for ⁵⁶Fe, in both copies; the stream has 2753 opening and 2745 closing brackets | right: the entry is closed |
+| E1 | p50.46.2 and p70.25.5 | four closing brackets are missing at the end of the entry for ⁵⁶Fe, in both copies; the stream has 2753 opening and 2745 closing brackets | right: the four brackets are there (another one is missing, in the line of the composition) |
 | E2 | p46.30.5, p46.33.3, p46.36.1, p46.38.6, p46.44.2 and the second copy on p57 | ten words contain the digits 5 or 6, which do not exist in base 4 (`20000005`, `20000006`): exponents of ten in the composition of the Sun, left in decimal | the text is decimal |
 | E3 | p39.14.3 | in the product of two complex numbers the subtraction is written between its operands, against the grammar of the message | same |
 | E4 | p45.8.7 | the fraction word of the proton mass has the class digit of negative numbers: `22233133` for `12233133` | right |
@@ -36,7 +38,7 @@ because it counts one slip under each check that finds it.
 | E10 | p37.45.7, p37.48.1, p38.2.2, p38.5.6 | four identities about division have the word for addition where multiplication is needed: (x + y)/y = x, (x + y)/x = y, (x/y)/a = x/(y + a), (x/y)/(a/b) = (x + b)/(y + a) | right: `*` |
 | E11 | p38.23.7 | 2.3333 + 5.6667 = 24: the right side is `120` for `20` (one digit, at p38.25.5) | right: 8 |
 | E12 | p40.11.4 | e^(iπ/2) = i·(−1); it is i | same |
-| E13 | p38.33.1, p38.40.4 | √(x·x) = x and (x^y)^a = x^(y·a) are stated for all numbers and hold for positive x only | same |
+| E13 | p38.33.1, p38.40.4 | √(x·x) = x and (x^y)^a = x^(y·a) are stated for all numbers and fail for negative x | same |
 
 ## III. Constants and units
 
@@ -44,7 +46,7 @@ because it counts one slip under each check that finds it.
 |---|---|---|---|
 | E14 | p44.43.2 | proton–electron mass ratio written as 1809.153; it is 1836.153 | right |
 | E15 | p45.2.4 | m_p = 1809.153 m_e: the same wrong figure | right |
-| E16 | p45.4.2 | m_n = 1839.684 m_e; it is 1838.684 | right |
+| E16 | p45.4.2 | m_n = 1839.684 m_e; it is 1838.684 (one digit, `10130233` for `10130232` at p45.4.7) | right |
 | E17 | p45.22.6 | Planck length given as 2·G·m_Pl/c², twice its value | same |
 | E18 | p45.26.3 | Planck charge given as m_Pl·2π·(G·ε₀) to the power `0.0000011` (5/4⁷, for 0.5): the two sides do not have the same dimension | has 0.5; and 2π where 2·√π is needed |
 
@@ -89,8 +91,9 @@ consistently into digits.
 | E39 | decoded text (PDF page 11) | e is given as 2.78183; the digits have 2.71826 (p40.9.4) |
 | E40 | paper (PDF page 3) | the example `( 10031242 01000100 10031243 )` contains the digit 4; the message has `10031212`, `10031213` (p36.7.4) |
 | E41 | paper (PDF page 5) | the blocks that define =, ≠ and + are said to be given five times; in the digits the first ten statements are sent six times and the statements about addition three times |
-| E42 | paper | the periods and distances of the planets are said to follow Kepler's third law; as encoded, Mercury and Venus do not (E26, E27) |
-| E43 | paper | the "true length" of about 75 kilobits is the total divided by three; without its repetitions the message has 6252 words, 100,032 bits |
+| E42 | paper (PDF page 6) | the periods and distances of the planets are said to follow Kepler's third law; even with E19, E20 and E21 corrected, Mercury and Venus do not (E26, E27) |
+| E43 | paper (PDF pages 2 and 5) | the message is said to be three times as long as its content, which gives a "true length" of about 75 kilobits. An item is sent three times on average, but the long ones less often: without repetitions the message has 6252 words, 100,032 bits |
+| E44 | paper (PDF page 5) | the composition of the Sun is said to include magnesium, and more than one isotope of helium; neither the digits (p46.14.6) nor the decoded text has magnesium or ³He there |
 
 ---
 

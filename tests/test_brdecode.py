@@ -18,15 +18,31 @@ import sys
 import tempfile
 import unittest
 import zlib
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from collections import Counter  # noqa: E402
+from fractions import Fraction  # noqa: E402
 
+from brdecode import __main__ as command_line  # noqa: E402
 from brdecode import authors, blind, check, corpus, extract, language, solutions  # noqa: E402
 
 needs_message = unittest.skipUnless(corpus.available(),
                                     "the digits are not in data/: run python -m brdecode extract")
+RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
+
+
+def printed(function, *args):
+    """What a function prints."""
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        function(*args)
+    return out.getvalue()
+
+
+def published(name):
+    with io.open(os.path.join(RESULTS, name), encoding="utf-8") as handle:
+        return handle.read()
 
 
 def make_pdf(contents):
@@ -77,6 +93,23 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(extract.lines_of(pdf.content(pages[1])),
                          [["Supplement", "(3)"], first.split(), second.split()])
         self.assertEqual(extract.digit_lines(pdf.content(pages[1])), [first.split(), second.split()])
+
+    def test_product_of_matrices(self):
+        """First m, then n, on a point: tried with matrices that turn and shear, which the pages do not use."""
+        def move(m, x, y):
+            return m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]
+        m, n = (1.0, 2.0, 3.0, 5.0, 7.0, 11.0), (2.0, -1.0, 4.0, 3.0, -5.0, 6.0)
+        self.assertEqual(move(extract.multiply(m, n), 13.0, 17.0), move(n, *move(m, 13.0, 17.0)))
+
+    def test_values(self):
+        """The forms of a PDF value, those that the paper does not use included."""
+        text = (b"<< /A [ 1 -2.5 (a\\(b\\)\\101\\7 (c) \\\r\nd) ] % a comment ] >>\n"
+                b" /B <48 65 6> /C 12 0 R /D true >> 7")
+        value, end = extract.read_value(text, 0)
+        self.assertEqual(text[end:], b" 7")
+        self.assertEqual(value["A"], [1, -2.5, b"a(b)A\x07 (c) d"])
+        self.assertEqual(value["B"], b"He\x60")
+        self.assertEqual((sorted(value), value["C"].number), (["A", "B", "C", "D"], 12))
 
     def test_layout_and_digest_are_checked(self):
         counter, contents = [0], []
@@ -141,6 +174,25 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(len(words), extract.GROUPS)
         self.assertEqual(hashlib.sha256(" ".join(words).encode("ascii")).hexdigest(), extract.MESSAGE_SHA256)
 
+    def test_a_changed_file_is_refused(self):
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        with io.open(corpus.path(), encoding="utf-8") as handle:
+            text = handle.read()
+        for changed in ("", text.replace(" 01000001 ", " 01000100 ", 1), text + "00000000\n"):
+            with io.open(os.path.join(folder, corpus.MESSAGE), "w", encoding="utf-8") as handle:
+                handle.write(changed)
+            # the analysis is kept for the life of the process: start without it
+            with mock.patch.object(corpus, "DATA_DIR", folder), mock.patch.dict(check._CACHE, clear=True):
+                self.assertRaises(corpus.MissingMessage, corpus.words)
+                for command in (["check"], ["blind"], ["all"]):
+                    with contextlib.redirect_stdout(io.StringIO()) as out:
+                        self.assertEqual(command_line.main(command), 1)
+                    self.assertIn("has been changed", out.getvalue())
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(solutions.main(["--check"]), 1)
+                self.assertIn("has been changed", out.getvalue())
+
     def test_transcription(self):
         lines, words = corpus.lines(), corpus.words()
         self.assertEqual(len(lines), 2035)                      # 46 + 41 * 48 + 21
@@ -181,6 +233,8 @@ class LanguageTest(unittest.TestCase):
         self.assertIsNone(error)
         self.assertEqual(tree[1][1], -7.5)                      # 13 in base 4 is 7; .2 is one half
         self.assertEqual(language.base4(tree[1][1]), "-13.2000000")
+        self.assertEqual([language.base4_float(x) for x in (16.0, -7.5, 0.0)],
+                         ["100.0000000", "-13.2000000", "0.0000000"])
 
     def test_plain_notation(self):
         """The readings of the README: infix, decimal numerals, brackets only where they are needed."""
@@ -210,6 +264,22 @@ class LanguageTest(unittest.TestCase):
         self.assertEqual(language.check_identity(good, values)["verdict"], "TRUE")
         self.assertEqual(language.check_identity(bad, values)["verdict"], "FALSE")
         self.assertEqual(language.check_identity(root, values)["verdict"], "TRUE-POSITIVE")
+        apart = [t.word for t in self.statement("( 10000000 . 12000000 != 20000000 . 12000000 )")]
+        self.assertEqual(language._judge_words(apart, 0, language.name_values())["verdict"], "TRUE")   # 0.5 and -0.5
+
+    def test_false_blocks(self):
+        """Every readable block of the message is true, so the false ones are made here."""
+        values, x = language.name_values(), "30111111"
+        square = "( pow ( %s , 10000002 ) := 10000010 ) " % x                      # x squared is 4
+        for block, expected in (
+                ("( %s := 10000011 ) ( %s = 10000011 )" % (x, x), "TRUE"),
+                ("( %s := 10000011 ) ( %s = 10000012 )" % (x, x), "FALSE"),
+                ("( %s := 10000011 ) ( %s = 10000011 ) ( %s != 10000011 )" % (x, x, x), "FALSE"),
+                (square + "( %s = 10000002 ) or ( %s = 20000002 )" % (x, x), "TRUE"),
+                (square + "( %s = 10000002 ) or ( %s = 20000003 )" % (x, x), "FALSE"),       # not a solution
+                (square + "( %s = 10000002 )" % x, "FALSE")):                                # one is not listed
+            words = [token.word for token in self.statement("( " + block + " )")]
+            self.assertEqual(language._judge_words(words, 0, values)["verdict"], expected, block)
 
     def test_tolerant_grammar_records_what_it_accepts(self):
         tree, notes, error = language.parse(self.statement("10000001 sub 10000001 = 10000000"))
@@ -218,12 +288,45 @@ class LanguageTest(unittest.TestCase):
         self.assertIsNotNone(language.parse(self.statement("sub ( 10000001 , 10000001 , 10000001 ) = 20000001"))[2])
 
 
+class MenuTest(unittest.TestCase):
+    """The rivals of the search: a reading or a role that did not work would lose for the wrong reason."""
+
+    def test_readings_of_a_number(self):
+        most, least = "most significant digit first", "least significant digit first"
+        node = ("num", "20000012", "13000000")                  # base 4: 12 is six, 21 is nine, .3 is 3/4
+        for reading, expected in (((4, most, "sign digit"), Fraction(-27, 4)),
+                                  ((4, most, "complement"), 6 - 4 ** 7 + Fraction(3, 4)),
+                                  ((4, most, "no sign"), 2 * 4 ** 7 + 6 + Fraction(3, 4)),
+                                  ((4, least, "sign digit"), -(9 * 4 ** 5 + Fraction(3, 4 ** 7))),
+                                  ((10, most, "sign digit"), Fraction(-123, 10))):
+            self.assertEqual(blind.number(node, reading), (expected, False), reading)
+        self.assertEqual(blind.number(("num", "10000012", None), (5, most, "sign digit")), (7, True))
+        self.assertRaises(ArithmeticError, blind.number, ("num", "10000005", None), (4, most, "sign digit"))
+
+    def test_roles_of_an_operator(self):
+        seven, two = Fraction(7), Fraction(2)
+        for role, expected in (("add", 9), ("sub", 5), ("rsub", -5), ("mul", 14), ("div", Fraction(7, 2)),
+                               ("rdiv", Fraction(2, 7)), ("pow", 49), ("rpow", 128), ("max", 7), ("min", 2),
+                               ("mod", 1)):
+            self.assertEqual(blind.binary(role, seven, two), expected, role)
+        for role, expected in (("identity", 7), ("negative", -7), ("reciprocal", Fraction(1, 7)), ("square", 49),
+                               ("times i", 7j), ("times -i", -7j)):
+            self.assertEqual(blind.unary(role, seven), expected, role)
+        self.assertAlmostEqual(blind.unary("square root", Fraction(-4)), 2j)
+
+
 @needs_message
 class CheckTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.facts = check.analyse()
         cls.where = dict((language.where(group[0].start), result) for result, group in cls.facts["distinct"])
+
+    def test_the_published_report(self):
+        """results/check.txt is what the program prints, to the character."""
+        self.maxDiff = 2000
+        self.assertEqual(printed(check.report, self.facts) + "\n" + command_line.SIGNATURE + "\n",
+                         published("check.txt"))
 
     def places(self, verdict):
         return [language.where(group[0].start) for result, group in self.facts["distinct"]
@@ -237,7 +340,11 @@ class CheckTest(unittest.TestCase):
                          {1: 2, 2: 47, 3: 86, 4: 18, 6: 10})
         self.assertEqual(sum(len(key) for key in facts["distinct_items"]), 6252)
         self.assertEqual(6252 * 16, 100032)                     # bits without the repetitions
-        self.assertEqual(round(14245 / 6252.0, 2), 2.28)        # average number of copies
+        self.assertEqual(round(14245 / 6252.0, 2), 2.28)        # the whole against one copy of each item
+        hydrogen = [key for key in facts["distinct_items"] if key[1] == "31020000" and len(key) > 100]
+        self.assertEqual([len(key) for key in hydrogen], [185, 185])
+        self.assertEqual((6252 - 185, (6252 - 185) * 16), (6067, 97072))
+        self.assertEqual((len(facts["distinct_items"]), 486 // 162, 486 % 162), (163, 3, 0))
         balance = facts["balance"]
         self.assertEqual((balance["open"], balance["close"], balance["final_depth"]), (2753, 2745, 8))
         self.assertEqual(language.where(balance["last_balanced"]), "p50.39.1")
@@ -354,6 +461,16 @@ class CheckTest(unittest.TestCase):
                          ["p46.12.3", "p56.39.4"])
         self.assertEqual(language.base4(1729), "123001")
 
+    def test_compositions(self):
+        """A sum of one is not enough where the fact sheet gives the gases."""
+        venus = self.where["p58.38.4"]
+        self.assertEqual((venus["verdict"], round(venus["total"], 4)), ("AGREES-AFTER", 1.0003))
+        statement = [group[0] for result, group in self.facts["distinct"] if result is venus][0]
+        swap = {"31021020": "31021011", "31021011": "31021020"}                    # CO2 and N2
+        toks = [language.Token(t.index, swap.get(t.word, t.word)) for t in self.facts["tokens"]]
+        wrong = check.judge_member(toks, statement, language.name_values())
+        self.assertEqual((wrong["verdict"], round(wrong["total"], 4)), ("DIFFERS", 1.0003))
+
     def test_third_law(self):
         table = dict((language.label(row["body"]), row) for row in self.facts["kepler"])
         self.assertEqual(len(table), 9)
@@ -374,6 +491,11 @@ class CheckTest(unittest.TestCase):
                             or word in language.OPERATORS or word in language.NAMES, word)
         self.assertEqual(sorted(authors.FROM_THE_KEY), ["31003111", "31003112"])
         self.assertEqual(sorted(authors.DIFFERS_FROM_THE_KEY), ["31002013"])
+        self.assertEqual([word for word in key if word not in authors.FROM_THE_KEY
+                          and not authors.agrees(word, check.short_name(word))], ["31002013"])
+        names = [check.short_name(word) for word in key]
+        for word in key:                                        # and no other name of the language would agree
+            self.assertLessEqual(sum(authors.agrees(word, name) for name in names), 1, word)
         self.assertEqual([(language.where(s.start), a["verdict"], b["verdict"])
                           for s, a, b in self.facts["planck_constant"]],
                          [("p45.10.6", "TRUE", "FALSE"), ("p45.32.5", "TRUE", "FALSE")])
@@ -410,6 +532,32 @@ class CheckTest(unittest.TestCase):
             self.assertLess(abs(number(place, 0) / text - 1), 0.01)
 
 
+class SolutionsCommandTest(unittest.TestCase):
+    """The command that writes the section of the README, on a copy made here."""
+
+    def test_check_and_write(self):
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        path = os.path.join(folder, "README.md")
+        with io.open(path, "w", encoding="utf-8") as handle:
+            handle.write("before\n" + solutions.BEGIN + "\nold\n" + solutions.END + "\nafter\n")
+
+        def run(*argv):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                return solutions.main(list(argv)), out.getvalue()
+
+        with mock.patch.object(solutions, "README", path), \
+                mock.patch.object(solutions, "section", lambda: "new ħ"), \
+                mock.patch.object(corpus, "lines", lambda: []):
+            self.assertEqual(run("--check")[0], 1)
+            self.assertEqual(run(), (0, "new ħ\n"))            # printing changes nothing
+            self.assertEqual(run("--check")[0], 1)
+            self.assertEqual(run("--write")[0], 0)
+            self.assertEqual(run("--check")[0], 0)
+        with io.open(path, encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), "before\n" + solutions.BEGIN + "\nnew ħ\n" + solutions.END + "\nafter\n")
+
+
 @needs_message
 class SolutionsTest(unittest.TestCase):
     def test_section_of_the_readme(self):
@@ -433,6 +581,11 @@ class BlindTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.facts = blind.analyse()
+
+    def test_the_published_report(self):
+        """results/blind.txt is what the command prints, to the character."""
+        self.maxDiff = 2000
+        self.assertEqual(printed(command_line.main, ["blind"]), published("blind.txt"))
 
     def test_word_length(self):
         ranked = sorted(self.facts["lengths"], key=lambda row: row[2])

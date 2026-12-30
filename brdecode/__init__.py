@@ -7,7 +7,7 @@ corpus      the digits read from data/, and positions in the printed layout
 language    the words, the grammar, the evaluator and the model checker
 reference   the physical and astronomical values the message is checked against
 check       every statement judged, every defect listed
-blind       five tests showing that the key is forced by the digits
+blind       five tests that find the structure, the numerals and the operators without the key
 authors     the authors' key and decoded text, for comparison only
 solutions   the key and every reading as Markdown (embedded in the README)
 

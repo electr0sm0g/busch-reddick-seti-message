@@ -36,7 +36,6 @@ Contact: etienne.lacoche@pm.me
 """
 import hashlib
 import io
-import os
 import re
 import sys
 import zlib
@@ -53,8 +52,7 @@ KNOWN_PDF = {
 }
 FIRST_PAGE, LAST_PAGE = corpus.FIRST_PAGE, 78
 GROUPS = 14245
-# SHA-256 of the 14,245 groups joined by single blanks
-MESSAGE_SHA256 = "c6050b9f23881b55a6fe61ce0f547ea67bac0fb19f1afe432be367c17b81dd28"
+MESSAGE_SHA256 = corpus.MESSAGE_SHA256
 LINE_TOLERANCE = 2.0           # pieces whose heights differ by less are on one line (lines are 13 points apart)
 GROUP = re.compile(r"^[0-9]{8}$")           # 0-9, not 0-3: the source has ten groups with a 5 or a 6
 
@@ -375,7 +373,7 @@ def message(data):
 
 def digest(by_page):
     words = [word for page in sorted(by_page) for line in by_page[page] for word in line]
-    return len(words), hashlib.sha256(" ".join(words).encode("ascii")).hexdigest()
+    return len(words), corpus.digest(words)
 
 
 # ----------------------------------------------------------------------------

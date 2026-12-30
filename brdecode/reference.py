@@ -1,17 +1,18 @@
 """Reference values against which the Busch-Reddick message is checked.
 
-Nothing here comes from the message or from its authors' key. The sources are
+No value here comes from the message or from its authors' key; the words that
+the values are attached to are those of the message. The sources are
 
 * CODATA 2018 recommended values of the fundamental constants;
 * the Atomic Mass Evaluation 2020 (atomic masses, binding energies);
-* NIST Atomic Spectra Database (hydrogen lines, wavelengths in air);
+* NIST Atomic Spectra Database (hydrogen lines, wavelengths in air; ionisation energy of ¹H);
 * the NASA NSSDCA planetary fact sheets, read on 30 December 2026
   (https://nssdc.gsfc.nasa.gov/planetary/factsheet/, pages last updated
   between January 2024 and May 2025).
 
 The message dates from 2009. Where its figures differ from these by a small
 amount, the cause may be the age of its sources; the tolerances below are set
-with that in mind and are part of what the program reports.
+with that in mind.
 
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
@@ -29,8 +30,6 @@ def dim(mass=0, length=0, time=0, charge=0, temperature=0):
 PLAIN = dim()
 MASS, LENGTH, TIME, CHARGE, TEMPERATURE = dim(1), dim(0, 1), dim(0, 0, 1), dim(0, 0, 0, 1), dim(0, 0, 0, 0, 1)
 ENERGY, POWER = dim(1, 2, -2), dim(1, 2, -3)
-DIMENSION_NAMES = {PLAIN: "pure number", MASS: "mass", LENGTH: "length", TIME: "time", CHARGE: "charge",
-                   TEMPERATURE: "temperature", ENERGY: "energy", POWER: "power"}
 
 # CODATA 2018 (SI). c, h, e and k are exact by definition.
 C = 299792458.0
@@ -45,8 +44,8 @@ M_P = 1.67262192369e-27
 M_N = 1.67492749804e-27
 ATOMIC_MASS_UNIT = 1.66053906660e-27
 BOHR_RADIUS = 5.29177210903e-11
-RYDBERG_ENERGY = 2.1798723611035e-18
 MEV = 1.602176634e-13
+IONISATION_ENERGY_H = 13.598433 * ELEMENTARY_CHARGE     # of ¹H (NIST), not hcR for an infinitely heavy nucleus
 PROTON_RADIUS = 0.8414e-15          # rms charge radius; CODATA 2006 gave 0.8768e-15
 
 M_PLANCK = math.sqrt(HBAR * C / G)
@@ -114,12 +113,12 @@ ATOMIC_MASS_U = {
     (1, 0): 1.00782503190, (1, 1): 2.01410177784, (2, 1): 3.01602932197, (2, 2): 4.00260325413,
     (6, 6): 12.0, (6, 7): 13.00335483534, (7, 7): 14.00307400425, (7, 8): 15.00010889827,
     (8, 8): 15.99491461926, (8, 9): 16.99913175595, (8, 10): 17.99915961214, (10, 10): 19.99244017525,
-    (10, 11): 20.99384669, (10, 12): 21.991385114, (10, 13): 22.99446691, (11, 12): 22.98976928195,
+    (10, 11): 20.99384669, (10, 12): 21.991385113, (10, 13): 22.99446691, (11, 12): 22.98976928195,
     (12, 12): 23.985041689, (14, 14): 27.97692653442, (16, 16): 31.97207117354, (18, 22): 39.96238312204,
     (26, 30): 55.934935537,
 }
 # Total nuclear binding energies in MeV (AME 2020).
-BINDING_ENERGY_MEV = {(1, 0): 0.0, (1, 1): 2.224566, (6, 6): 92.161728}
+BINDING_ENERGY_MEV = {(1, 0): 0.0, (1, 1): 2.224566, (6, 6): 92.161735}
 # Hydrogen: the 21 cm line and the first four Balmer lines (in air), in metres.
 HYDROGEN_LINES = (0.2110611405, 656.279e-9, 486.135e-9, 434.0472e-9, 410.1734e-9)
 
@@ -185,7 +184,7 @@ for _word, (_symbol, _z, _n) in NUCLIDE_WORDS.items():
     if (_z, _n) in BINDING_ENERGY_MEV:
         _put(_word, "31003021", AME, value=BINDING_ENERGY_MEV[(_z, _n)] * MEV, tolerance=1e-3)
 _put("31020000", "31003013", CODATA, value=BOHR_RADIUS, tolerance=1e-3)
-_put("31020000", "31003020", CODATA, value=RYDBERG_ENERGY, tolerance=1e-3)
+_put("31020000", "31003020", "NIST ASD", value=IONISATION_ENERGY_H, tolerance=1e-3)
 _put("31020000", "31003022", "NIST ASD; 21 cm line", values=HYDROGEN_LINES, tolerance=1e-3)
 
 NASA = "NASA fact sheet"
@@ -238,6 +237,9 @@ REFERENCE[("31330100/31003110", "31003010")] = {"at_most": 1.0e4}
 
 # Composition of atmospheres by volume (NASA fact sheets), for the species the
 # message can name. Earth: dry air.
+# A gas is compared when its share is at least MAIN_GAS. GAS_TOLERANCE is wide because the
+# figures for Mars have changed between editions of the fact sheet.
+MAIN_GAS, GAS_TOLERANCE = 0.01, 0.2
 ATMOSPHERES = {
     "31130200": {"31021020": 0.965, "31021011": 0.035, "31021021": 150e-6, "31020102": 70e-6,
                  "31021013": 17e-6, "31020003": 12e-6, "31020023": 7e-6, "31021002": 20e-6},
@@ -245,5 +247,4 @@ ATMOSPHERES = {
                  "31020023": 18.18e-6, "31020003": 5.24e-6, "31021023": 1.94e-6, "31021001": 0.55e-6},
     "31131000": {"31021020": 0.951, "31021011": 0.0259, "31020102": 0.0194, "31021003": 0.0016,
                  "31021013": 0.0006, "31021002": 210e-6, "31021012": 100e-6, "31020023": 2.5e-6},
-    "31131100": {"31021001": 0.898, "31020003": 0.102},
 }

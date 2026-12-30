@@ -40,20 +40,24 @@ class ReadmeTest(unittest.TestCase):
         for kind, _, _, key in listed:
             origin[check.origin_of(kind, key)[1]] += 1
         kinds = [kind for _, _, kind in language.NAMES.values()]
-        agreed = len(authors.KEY) - len(authors.FROM_THE_KEY) - len(authors.DIFFERS_FROM_THE_KEY)
+        agreed = sum(authors.agrees(word, check.short_name(word)) for word in authors.KEY
+                     if word not in authors.FROM_THE_KEY)
         true = [row[0] for row in search["search"]]
         venus = [row["ratio"] for row in facts["kepler"] if language.label(row["body"]) == "Venus"][0]
         words = len(facts["tokens"])
+        best_relations = max(search["search"], key=lambda row: row[0])[2]
         for sentence in (
                 "prints the message as {:,} base-4 digits".format(8 * words),
                 "| {:,} words of eight base-4 digits; {} statements, of which {} are distinct |".format(
                     words, len(facts["statements"]), distinct),
                 "| Accepted as written | {} of the {} |".format(accepted, distinct),
-                "| True for positive numbers only | {} |".format(positive),
+                "| True for positive numbers, false for negative ones | {} |".format(positive),
                 "only after a named correction | {} |".format(corrected),
                 "or different from the reference | {} |".format(failing),
-                "| a listing of {} entries, summed up in 43 numbered points |".format(len(listed)),
-                "agrees with the authors' key on {} of its {} words |".format(agreed, len(authors.KEY)),
+                "| a listing of {} entries, summed up in 35 numbered points; 9 more points are about".format(len(listed)),
+                "({} words by program, the others by hand) | agrees with the authors' key on {} of its {} words |".format(
+                    2 + sum(1 for kind in search["kinds"].values() if kind in ("prefix", "separator", "point"))
+                    + len(best_relations), agreed, len(authors.KEY)),
                 "The message is a stream of {:,} words of eight digits".format(words),
                 "{} nuclides, {} molecules".format(kinds.count("nuclide"), kinds.count("molecule")),
                 "Of the {} distinct statements, {} are accepted as written".format(distinct, accepted),
@@ -64,13 +68,13 @@ class ReadmeTest(unittest.TestCase):
                 "a solar temperature of {:.0f} K where the paper says 5778 K".format(where["p45.47.3"]["values"][0]),
                 "the period of Venus is {:.4f} of what".format(venus),
                 "listing of defects has {} entries".format(len(listed)),
-                "{encoding} of them are absent from it and were made in the encoding, and {text} are in the text "
-                "too. In {both} cases the text has one defect and the digits add another, and {design} are "
+                "{encoding} of them are absent from it, so they were presumably made in the encoding, and {text} are in "
+                "the text too. In {both} cases the text has one defect and the digits add another, and {design} are "
                 "forms".format(**origin),
                 "{} of the {} statements without names or variables are true under that reading, and the next best "
                 "reading gives {}.".format(sorted(true)[-1], len(search["statements"]), sorted(true)[-2]),
                 "agrees with the authors' key on {} of its {} words. Two words".format(agreed, len(authors.KEY))):
-            self.assertIn(sentence, self.text())
+            self.assertTrue(sentence in self.text(), "not in the README: " + sentence)
 
     def test_number_of_tests(self):
         def cases(suite):
@@ -82,7 +86,7 @@ class ReadmeTest(unittest.TestCase):
                     yield item
 
         found = list(cases(unittest.TestLoader().discover(TESTS)))
-        self.assertIn("runs the %d tests," % len(found), self.text())
+        self.assertTrue("runs the %d tests," % len(found) in self.text(), "the README must say %d tests" % len(found))
         skipped = re.search(r"Without the digits, (\d+) of the (\d+) tests are skipped", self.text())
         self.assertEqual(int(skipped.group(2)), len(found))
         if not corpus.available():
@@ -101,7 +105,7 @@ class ReadmeTest(unittest.TestCase):
         errata = os.path.join(os.path.dirname(solutions.README), "docs", "errata.md")
         with io.open(errata, encoding="utf-8") as handle:
             points = re.findall(r"^\| E(\d+) \|", handle.read(), flags=re.M)
-        self.assertEqual([int(n) for n in points], list(range(1, 44)))       # "43 numbered points"
+        self.assertEqual([int(n) for n in points], list(range(1, 45)))       # "44 numbered points", 35 + 9
 
 
 if __name__ == "__main__":

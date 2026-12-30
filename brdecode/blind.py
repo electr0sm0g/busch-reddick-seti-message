@@ -1,5 +1,9 @@
-"""Is the key of the Busch-Reddick message forced by its digits? Five tests
-that use the stream of digits and nothing else.
+"""How much of the key of the Busch-Reddick message is forced by its digits?
+Five tests that use the stream of digits and two assumptions: words are classed
+by their first digit (0 for signs, 1 and 2 for numbers, 3 for names and
+variables), and the fraction part of a number has seven digits. They settle
+fourteen words: the brackets, the separator, the radix point, four relations
+and six operators. The names are outside their reach.
 
 Part 1: the word length
 -----------------------
