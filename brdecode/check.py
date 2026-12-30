@@ -646,12 +646,15 @@ def verdict_text(result, order=None):
         if "mixture" in result:
             text = "fractions add up to %.4f" % result["total"]
         else:
-            text = "; ".join("%.5g %s" % (x, unit) for x in result["values"]).strip()
+            def quantity(x):
+                return ("%.5g %s" % (x, unit)).strip()
+
+            text = "; ".join(quantity(x) for x in result["values"])
             detail = result.get("detail", [])
             if len(detail) == 1:
-                text += " | reference %s %.5g %s, ratio %.5g" % (detail[0][2], detail[0][0], unit, detail[0][1])
+                text += " | reference %s %s, ratio %.5g" % (detail[0][2], quantity(detail[0][0]), detail[0][1])
             elif detail:
-                text += " | reference values " + "; ".join("%.5g %s" % (d[0], unit) for d in detail).strip()
+                text += " | reference values " + "; ".join(quantity(d[0]) for d in detail)
                 text += " | ratios " + ", ".join("%.5g" % d[1] for d in detail)
         if result.get("changes"):
             text += " | read with: " + "; ".join(result["changes"])

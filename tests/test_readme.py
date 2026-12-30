@@ -1,4 +1,5 @@
-"""The README must embed the key and the plain text exactly as the programs produce them.
+"""The README must embed the key and the plain text exactly as the programs produce them,
+and the figures in its text must be those of the programs.
 
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
@@ -11,7 +12,9 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
-from brdecode import corpus, solutions  # noqa: E402
+from brdecode import authors, blind, check, corpus, language, solutions  # noqa: E402
+
+TESTS = os.path.dirname(os.path.abspath(__file__))
 
 
 class ReadmeTest(unittest.TestCase):
@@ -22,6 +25,77 @@ class ReadmeTest(unittest.TestCase):
         self.assertIsNotNone(embedded, "the markers are missing from README.md")
         self.assertEqual(embedded, solutions.section(),
                          "README.md is stale: run python -m brdecode.solutions --write")
+
+    @unittest.skipUnless(corpus.available(), "the digits are not in data/: run python -m brdecode extract")
+    def test_figures_in_the_text(self):
+        """Each sentence of the README that quotes a result, rebuilt from the results."""
+        facts, search = check.analyse(), blind.analyse()
+        where = dict((language.where(group[0].start), result) for result, group in facts["distinct"])
+        count, distinct = facts["distinct_verdicts"], len(facts["distinct"])
+        accepted = sum(count[v] for v in ("TRUE", "DEFINITION", "FACT", "STATED", "AGREES"))
+        positive, corrected = count["TRUE-POSITIVE"], count["AGREES-AFTER"]
+        failing = distinct - accepted - positive - corrected
+        listed = check.errata(facts)
+        origin = dict((name, 0) for name in ("encoding", "text", "both", "design"))
+        for kind, _, _, key in listed:
+            origin[check.origin_of(kind, key)[1]] += 1
+        kinds = [kind for _, _, kind in language.NAMES.values()]
+        agreed = len(authors.KEY) - len(authors.FROM_THE_KEY) - len(authors.DIFFERS_FROM_THE_KEY)
+        true = [row[0] for row in search["search"]]
+        venus = [row["ratio"] for row in facts["kepler"] if language.label(row["body"]) == "Venus"][0]
+        words = len(facts["tokens"])
+        for sentence in (
+                "prints the message as {:,} base-4 digits".format(8 * words),
+                "| {:,} words of eight base-4 digits; {} statements, of which {} are distinct |".format(
+                    words, len(facts["statements"]), distinct),
+                "| Accepted as written | {} of the {} |".format(accepted, distinct),
+                "| True for positive numbers only | {} |".format(positive),
+                "only after a named correction | {} |".format(corrected),
+                "or different from the reference | {} |".format(failing),
+                "| a listing of {} entries, summed up in 43 numbered points |".format(len(listed)),
+                "agrees with the authors' key on {} of its {} words |".format(agreed, len(authors.KEY)),
+                "The message is a stream of {:,} words of eight digits".format(words),
+                "{} nuclides, {} molecules".format(kinds.count("nuclide"), kinds.count("molecule")),
+                "Of the {} distinct statements, {} are accepted as written".format(distinct, accepted),
+                "For the other {} the program".format(corrected + failing),
+                "**{} agree with the reference only after a correction.**".format(corrected),
+                "**{} are false, unparsable, ill-typed, unreadable or different".format(failing),
+                "mass ratio of {:.0f} for 1836".format(float(where["p44.43.2"]["right"])),
+                "a solar temperature of {:.0f} K where the paper says 5778 K".format(where["p45.47.3"]["values"][0]),
+                "the period of Venus is {:.4f} of what".format(venus),
+                "listing of defects has {} entries".format(len(listed)),
+                "{encoding} of them are absent from it and were made in the encoding, and {text} are in the text "
+                "too. In {both} cases the text has one defect and the digits add another, and {design} are "
+                "forms".format(**origin),
+                "{} of the {} statements without names or variables are true under that reading, and the next best "
+                "reading gives {}.".format(sorted(true)[-1], len(search["statements"]), sorted(true)[-2]),
+                "agrees with the authors' key on {} of its {} words. Two words".format(agreed, len(authors.KEY))):
+            self.assertIn(sentence, self.text())
+
+    def test_number_of_tests(self):
+        def cases(suite):
+            for item in suite:
+                if isinstance(item, unittest.TestSuite):
+                    for case in cases(item):
+                        yield case
+                else:
+                    yield item
+
+        found = list(cases(unittest.TestLoader().discover(TESTS)))
+        self.assertIn("runs the %d tests," % len(found), self.text())
+        skipped = re.search(r"Without the digits, (\d+) of the (\d+) tests are skipped", self.text())
+        self.assertEqual(int(skipped.group(2)), len(found))
+        if not corpus.available():
+            marked = [case for case in found if getattr(case, "__unittest_skip__", False)
+                      or getattr(getattr(case, case._testMethodName), "__unittest_skip__", False)]
+            self.assertEqual(int(skipped.group(1)), len(marked))
+
+    @staticmethod
+    def text():
+        """The part of the README written by hand, on one line."""
+        with io.open(solutions.README, encoding="utf-8") as handle:
+            readme = handle.read()
+        return " ".join(readme.replace(solutions.embedded(readme), "").split())
 
     def test_numbered_points_of_the_errata(self):
         errata = os.path.join(os.path.dirname(solutions.README), "docs", "errata.md")

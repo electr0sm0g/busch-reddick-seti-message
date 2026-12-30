@@ -878,10 +878,12 @@ def decimal(value):
     return "%d" % int(value) if value == int(value) else "%.6g" % float(value)
 
 
-def plain(node, order=None, need=0, exponent=False):
+def plain(node, order=None, need=0, exponent=False, grouped=False):
     """A tree in ordinary infix notation with decimal numerals, for readers:
     add(2, mul(x, 10)) with base-4 numerals becomes 2 + x × 4. ``need`` is the
-    binding strength below which a sub-expression gets brackets."""
+    binding strength below which a sub-expression gets brackets. ``grouped``
+    keeps the brackets of a sum inside a sum and of a product inside a product;
+    it is used for the statements that are about those brackets."""
     order = [] if order is None else order
     kind = node[0]
     if kind == "num":
@@ -907,13 +909,17 @@ def plain(node, order=None, need=0, exponent=False):
         elif name == "pow" and len(args) == 2:
             text = plain(args[0], order, 4) + "^" + plain(args[1], order, 4, True)
         elif name in PLAIN_SIGN and len(args) >= 2:
-            tighter = level + (1 if name in ("sub", "div") else 0)
-            text = PLAIN_SIGN[name].join([plain(args[0], order, level)] + [plain(a, order, tighter) for a in args[1:]])
+            tighter = level + (1 if grouped or name in ("sub", "div") else 0)
+            text = PLAIN_SIGN[name].join([plain(args[0], order, tighter if grouped else level, False, grouped)]
+                                         + [plain(a, order, tighter, False, grouped) for a in args[1:]])
         else:                                                   # an operator with the wrong number of arguments
             text, level = "%s(%s)" % (name, ", ".join(plain(a, order) for a in args)), 9
         return "(%s)" % text if level < need else text
     if kind == "rel":
-        return "%s %s %s" % (plain(node[2], order), PLAIN_RELATION[node[1]], plain(node[3], order))
+        left, right = plain(node[2], order), plain(node[3], order)
+        if left == right:                                       # x + y + z = (x + y) + z must not read as x = x
+            left, right = plain(node[2], order, grouped=True), plain(node[3], order, grouped=True)
+        return "%s %s %s" % (left, PLAIN_RELATION[node[1]], right)
     if kind == "fact":
         return "%s: %s" % (label(node[1]), ", ".join(plain(a, order) for a in node[2]))
     if kind == "flag":

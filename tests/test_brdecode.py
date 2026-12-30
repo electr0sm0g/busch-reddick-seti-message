@@ -1,4 +1,4 @@
-"""Regression tests: every number quoted in the README and in docs/ is asserted here.
+"""Regression tests: the results quoted in the README and in docs/ are asserted here.
 
 Run from the repository root:  python -m unittest discover -s tests -v
 
@@ -191,7 +191,10 @@ class LanguageTest(unittest.TestCase):
                 ("pow ( div ( 30111111 , 10000002 ) , 20000000 . 12000000 ) >= im ( pow ( 10000022 , 20000003 ) )",
                  "(x / 2)^-0.5 ≥ i·10^-3"),
                 ("div ( div ( 30111111 , 30222222 ) , div ( 10000001 , 30222222 ) ) = 30111111",
-                 "x / y / (1 / y) = x")):
+                 "x / y / (1 / y) = x"),
+                ("add ( 30111111 , 30222222 , 30333333 ) = add ( add ( 30111111 , 30222222 ) , 30333333 )",
+                 "x + y + a = (x + y) + a"),                    # not "x + y + a = x + y + a"
+                ("add ( 10000001 , 10000002 ) = add ( 10000001 , 10000002 )", "1 + 2 = 1 + 2")):
             tree, notes, error = language.parse(self.statement(words))
             self.assertIsNone(error, words)
             self.assertEqual(language.plain(tree), expected)

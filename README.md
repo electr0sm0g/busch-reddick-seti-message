@@ -36,29 +36,43 @@ what is wrong in the source. It contains:
 
 ## Quick start
 
-No installation and no dependencies. Python 3.9 or later.
-
-The programs need the digits of the message, which are not in the repository. One command
-writes them to `data/` from the PDF of the paper, and has to be run once:
+No installation and no dependencies: a copy of this repository and Python 3.9 or later.
 
 ```bash
-python -m brdecode extract --download   # one request to arxiv.org; only the digits are kept
-python -m brdecode extract PAPER.pdf    # or: from a copy of the PDF that you downloaded
+git clone https://github.com/electr0sm0g/busch-reddick-seti-message.git
+cd busch-reddick-seti-message
+```
+
+The programs need the digits of the message, which are not in the repository. One command,
+run once, writes them to `data/` from the PDF of the paper. It makes one request to
+arxiv.org and keeps only the digits:
+
+```bash
+python3 -m brdecode extract --download
+```
+
+or, from a copy of the PDF that you downloaded yourself:
+
+```bash
+python3 -m brdecode extract PAPER.pdf
 ```
 
 It reads the PDF with the standard library, checks the layout of the 43 pages of digits,
 and compares their SHA-256 with that of the transcription from which the results here
 were computed. Then:
 
-```bash
-python -m brdecode check              # every statement, every defect (about 10 s)
-python -m brdecode blind              # word length, brackets, numerals, operators: no key given
-python -m brdecode all                # both
-python -m brdecode.solutions          # the section "The key and the plain text" of this README
-python -m unittest discover -s tests  # 33 tests; every number in this README is asserted
-```
+| Command | What it does |
+|---|---|
+| `python3 -m brdecode check` | evaluates every statement and lists every defect (about 10 seconds) |
+| `python3 -m brdecode blind` | finds the word length, the brackets, the numerals and the operators, with no key given |
+| `python3 -m brdecode all` | both |
+| `python3 -m brdecode.solutions` | prints the section "The key and the plain text" of this README |
+| `python3 -m unittest discover -s tests` | runs the 35 tests, which assert the results quoted in this README |
 
-Without the digits, 24 of the 33 tests are skipped and say so. The automatic tests run on
+On Windows the command is `python` or `py` instead of `python3`. The rest of the
+documentation writes `python`.
+
+Without the digits, 25 of the 35 tests are skipped and say so. The automatic tests run on
 GitHub do not download the paper, so they are run in that reduced form.
 
 ## What the message says
@@ -124,9 +138,9 @@ publication", not "certainly first".
   can be decoded without the key by a person, in about twelve hours.
 - **Not found in any earlier publication:** a check of the message by program; any list of
   errors in the message, in the key or in the decoded text; the comparison of the digits
-  with the decoded text; mechanical tests that give the key from the digits; the two
-  corrections to the key (*h* for *ħ*, and its example of a number); the contradiction
-  with Kepler's third law.
+  with the decoded text; mechanical tests that give the key from the digits; the
+  corrections to the key (*h* for *ħ*, two of its examples of numbers, and a word that it
+  does not list); the contradiction with Kepler's third law.
 
 ## Errors in the source
 
@@ -418,8 +432,8 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 119 | p46.8.6 | 2 | Sun | age = 2.67499 × 10^60 × t\_Pl | agrees: 1.4422e+17 s; reference value 1.4422e+17 s, ratio 0.99998 |
 | 120 | p46.11.7 | 2 | Sun | orbited-by: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune | fact |
 | 121 | p46.14.6 | 2 | Sun | mass = mass × (0.734497 × H-1 + 0.248474 × He-4 + 0.00769043 × O-16 + 0.00292969 × C-12 + 0.00152588 × Fe-56 + 0.00109863 × S-32 + 0.000915527 × N-14 + 0.000671387 × Si-28 + 0.00012207 × H-2 + 0.00115967 × Ne-20 + 3.25995 × 10^-5 × C-13 + 1.50751 × 10^-5 × O-18 + 2.85999 × 10^-6 × O-17 + 3.29999 × 10^-6 × N-15 + 1.20001 × 10^-4 × Ne-21 + 3.5 × 10^-6 × Ne-22 + 0.000793457) | agrees: fractions add up to 1.0001 — *digit outside 0-3 in 20000005 at p46.30.5* — *digit outside 0-3 in 20000005 at p46.33.3* — *digit outside 0-3 in 20000006 at p46.36.1* — *digit outside 0-3 in 20000006 at p46.38.6* — *digit outside 0-3 in 20000006 at p46.44.2* |
-| 122 | p46.46.3 | 3 |  | x + y + a = x + y + a | true (1000 cases) |
-| 123 | p47.1.4 | 3 |  | x + y + a + b = x + y + a + b | true (10000 cases) |
+| 122 | p46.46.3 | 3 |  | x + y + a = (x + y) + a | true (1000 cases) |
+| 123 | p47.1.4 | 3 |  | x + y + a + b = (x + y) + (a + b) | true (10000 cases) |
 | 124 | p47.6.2 | 2 | proton | mass = m\_p | agrees: 1.6726e-27 kg; reference value 1.6726e-27 kg, ratio 1 |
 | 125 | p47.6.7 | 2 | proton | charge = (-1) + q\_e | agrees only after a correction: -1.6022e-19 C; reference value -1.6022e-19 C, ratio 1; read with: 'add' read as 'mul' (1 place) |
 | 126 | p47.8.3 | 2 | proton | radius = 5.41382 + 10^19 + l\_Pl | agrees only after a correction: 8.7501e-16 m; reference value 8.414e-16 m, ratio 1.0399; read with: 'add' read as 'mul' (2 places) — *the word for the imaginary unit stands where the radix point is expected at p47.9.4* |
@@ -492,7 +506,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 193 | p57.32.3 | 2 | Mercury\* | temperature ≥ 5.64661 + 10^-31 + T\_Pl | agrees only after a correction: 80 K; reference typical value 440 K, ratio 0.18182; read with: 'add' read as 'mul' (2 places) |
 | 194 | p57.35.4 | 2 | Mercury\* | radius = 1.50946 + 10^41 + l\_Pl | agrees only after a correction: 2.4397e+06 m; reference value 2.4397e+06 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places) |
 | 195 | p57.38.5 | 2 | Mercury\* | semi-major-axis = 3.58295 + 10^-35 + l\_Pl | **differs**: 5.791e-70 m; reference value 5.7909e+10 m, ratio 1e-80; read with: 'add' read as 'mul' (2 places) |
-| 196 | p57.41.6 | 2 | Mercury\* | eccentricity = 0.205627 | agrees: 0.20563; reference value 0.2056 , ratio 1.0001 |
+| 196 | p57.41.6 | 2 | Mercury\* | eccentricity = 0.205627 | agrees: 0.20563; reference value 0.2056, ratio 1.0001 |
 | 197 | p57.42.6 | 2 | Mercury\* | orbital-period = 1.40979 + 10^-50 + T\_Pl | agrees only after a correction: 7.6005e+06 s; reference value 7.6005e+06 s, ratio 1; read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T\_Pl read as t\_Pl |
 | 198 | p57.45.7 | 2 | Mercury\* | rotation-period = 9.39862 + 10^-49 + T\_Pl | agrees only after a correction: 5.067e+06 s; reference value 5.0674e+06 s, ratio 0.99993; read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T\_Pl read as t\_Pl |
 | 199 | p58.1.1 | 2 | Mercury\* | orbits: Sun | fact |
@@ -502,7 +516,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 203 | p58.17.2 | 2 | Venus | temperature = 5.18781 + 10^-30 + T\_Pl | agrees only after a correction: 735 K; reference value 737 K, ratio 0.99729; read with: 'add' read as 'mul' (2 places) |
 | 204 | p58.20.3 | 2 | Venus | radius = 3.74432 + 10^-41 + l\_Pl | agrees only after a correction: 6.0518e+06 m; reference value 6.0518e+06 m, ratio 1; read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed |
 | 205 | p58.23.4 | 2 | Venus | semi-major-axis = 6.69507 + 10^-45 + l\_Pl | agrees only after a correction: 1.0821e+11 m; reference value 1.0821e+11 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed |
-| 206 | p58.26.5 | 2 | Venus | eccentricity = 0.0067749 | agrees: 0.0067749; reference value 0.0068 , ratio 0.99631 |
+| 206 | p58.26.5 | 2 | Venus | eccentricity = 0.0067749 | agrees: 0.0067749; reference value 0.0068, ratio 0.99631 |
 | 207 | p58.27.5 | 2 | Venus | orbital-period = 3.10107 + 10^50 + T\_Pl | **differs**: 1.6719e+07 s; reference value 1.9414e+07 s, ratio 0.86116; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 208 | p58.30.6 | 2 | Venus | rotation-period = 3.89459 + 10^50 + T\_Pl | agrees only after a correction: 2.0997e+07 s; reference value 2.0997e+07 s, ratio 0.99997; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 209 | p58.33.7 | 2 | Venus | orbits: Sun | fact |
@@ -514,7 +528,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 215 | p59.18.2 | 2 | Earth | radius ≤ 3.94623 + 10^44 + l\_Pl | **differs**: 6.3781e+09 m; reference bound 6.3781e+06 m, ratio 1000; read with: 'add' read as 'mul' (2 places) |
 | 216 | p59.21.3 | 2 | Earth | radius ≥ 3.93304 + 10^44 + l\_Pl | **differs**: 6.3568e+09 m; reference bound 6.3568e+06 m, ratio 1000; read with: 'add' read as 'mul' (2 places) |
 | 217 | p59.24.4 | 2 | Earth | semi-major-axis = 9.25586 + 10^45 + l\_Pl | agrees only after a correction: 1.496e+11 m; reference value 1.496e+11 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
-| 218 | p59.27.5 | 2 | Earth | eccentricity = 0.0167236 | agrees: 0.016724; reference value 0.0167 , ratio 1.0014 |
+| 218 | p59.27.5 | 2 | Earth | eccentricity = 0.0167236 | agrees: 0.016724; reference value 0.0167, ratio 1.0014 |
 | 219 | p59.28.5 | 2 | Earth | orbital-period = 5.85358 + 10^50 + T\_Pl | agrees only after a correction: 3.1558e+07 s; reference value 3.1558e+07 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 220 | p59.31.6 | 2 | Earth | rotation-period = 1.59821 + 10^48 + T\_Pl | agrees only after a correction: 86163 s; reference value 86164 s, ratio 0.99999; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 221 | p59.34.7 | 2 | Earth | orbits: Sun | fact |
@@ -531,7 +545,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 232 | p60.36.1 | 2 | Moon | radius ≥ 1.0741 + 10^41 + l\_Pl | agrees only after a correction: 1.736e+06 m; reference bound 1.736e+06 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 233 | p60.39.2 | 2 | Moon | radius ≤ 1.07544 + 10^41 + l\_Pl | agrees only after a correction: 1.7382e+06 m; reference bound 1.7381e+06 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 234 | p60.42.3 | 2 | Moon | semi-major-axis = 2.3783 + 10^43 + l\_Pl | agrees only after a correction: 3.8439e+08 m; reference value 3.844e+08 m, ratio 0.99998; read with: 'add' read as 'mul' (2 places) |
-| 235 | p60.45.4 | 2 | Moon | eccentricity = 0.0548706 | agrees: 0.054871; reference value 0.0549 , ratio 0.99946 |
+| 235 | p60.45.4 | 2 | Moon | eccentricity = 0.0548706 | agrees: 0.054871; reference value 0.0549, ratio 0.99946 |
 | 236 | p60.46.4 | 2 | Moon | orbital-period = 4.3786 + 10^49 + T\_Pl | agrees only after a correction: 2.3606e+06 s; reference value 2.3606e+06 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 237 | p61.1.5 | 2 | Moon | rotation-period = 4.3786 + 10^49 + T\_Pl | agrees only after a correction: 2.3606e+06 s; reference value 2.3606e+06 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 238 | p61.4.6 | 2 | Moon | orbits: Earth | fact |
@@ -542,7 +556,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 243 | p61.19.7 | 2 | Mars | radius ≤ 2.10126 + 10^41 + l\_Pl | agrees only after a correction: 3.3962e+06 m; reference bound 3.3962e+06 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places) |
 | 244 | p61.23.1 | 2 | Mars | radius ≥ 2.08893 + 10^41 + l\_Pl | agrees only after a correction: 3.3762e+06 m; reference bound 3.3762e+06 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 245 | p61.26.2 | 2 | Mars | semi-major-axis = 1.41028 + 10^46 + l\_Pl | agrees only after a correction: 2.2794e+11 m; reference value 2.2796e+11 m, ratio 0.99992; read with: 'add' read as 'mul' (2 places) |
-| 246 | p61.29.3 | 2 | Mars | eccentricity = 0.0933838 | agrees: 0.093384; reference value 0.0935 , ratio 0.99876 |
+| 246 | p61.29.3 | 2 | Mars | eccentricity = 0.0933838 | agrees: 0.093384; reference value 0.0935, ratio 0.99876 |
 | 247 | p61.30.3 | 2 | Mars | orbital-period = 1.10095 + 10^51 + T\_Pl | agrees only after a correction: 5.9355e+07 s; reference value 5.9355e+07 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 248 | p61.33.4 | 2 | Mars | rotation-period = 1.64423 + 10^48 + T\_Pl | agrees only after a correction: 88644 s; reference value 88642 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 249 | p61.36.5 | 2 | Mars | orbits: Sun | fact |
@@ -553,7 +567,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 254 | p62.15.3 | 2 | Jupiter | radius ≤ 4.42334 + 10^42 + l\_Pl | agrees only after a correction: 7.1492e+07 m; reference bound 7.1492e+07 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 255 | p62.18.4 | 2 | Jupiter | radius ≥ 4.13635 + 10^42 + l\_Pl | agrees only after a correction: 6.6854e+07 m; reference bound 6.6854e+07 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 256 | p62.21.5 | 2 | Jupiter | semi-major-axis = 4.81702 + 10^46 + l\_Pl | agrees only after a correction: 7.7855e+11 m; reference value 7.7848e+11 m, ratio 1.0001; read with: 'add' read as 'mul' (2 places) |
-| 257 | p62.24.6 | 2 | Jupiter | eccentricity = 0.0484009 | agrees: 0.048401; reference value 0.0487 , ratio 0.99386 |
+| 257 | p62.24.6 | 2 | Jupiter | eccentricity = 0.0484009 | agrees: 0.048401; reference value 0.0487, ratio 0.99386 |
 | 258 | p62.25.6 | 2 | Jupiter | orbital-period = 6.94177 + 10^51 + T\_Pl | agrees only after a correction: 3.7425e+08 s; reference value 3.7434e+08 s, ratio 0.99977; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 259 | p62.28.7 | 2 | Jupiter | rotation-period = 6.62744 + 10^47 + T\_Pl | agrees only after a correction: 35730 s; reference value 35730 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 260 | p62.32.1 | 2 | Jupiter | orbits: Sun | fact |
@@ -572,7 +586,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 273 | p63.21.4 | 2 | Uranus | radius ≤ 1.58136 + 10^42 + l\_Pl | agrees only after a correction: 2.5559e+07 m; reference bound 2.5559e+07 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places) |
 | 274 | p63.24.5 | 2 | Uranus | radius ≥ 1.5451 + 10^42 + l\_Pl | agrees only after a correction: 2.4973e+07 m; reference bound 2.4973e+07 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places) |
 | 275 | p63.27.6 | 2 | Uranus | semi-major-axis = 1.77985 + 10^47 + l\_Pl | agrees only after a correction: 2.8767e+12 m; reference value 2.867e+12 m, ratio 1.0034; read with: 'add' read as 'mul' (2 places) |
-| 276 | p63.30.7 | 2 | Uranus | eccentricity = 0.0471802 | agrees: 0.04718; reference value 0.0469 , ratio 1.006 |
+| 276 | p63.30.7 | 2 | Uranus | eccentricity = 0.0471802 | agrees: 0.04718; reference value 0.0469, ratio 1.006 |
 | 277 | p63.31.7 | 2 | Uranus | orbital-period = 4.93585 + 10^52 + T\_Pl | agrees only after a correction: 2.661e+09 s; reference value 2.6512e+09 s, ratio 1.0037; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 278 | p63.35.1 | 2 | Uranus | rotation-period = 1.15118 + 10^48 + T\_Pl | agrees only after a correction: 62063 s; reference value 62064 s, ratio 0.99999; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 279 | p63.38.2 | 2 | Uranus | orbits: Sun | fact |
@@ -581,7 +595,7 @@ The 289 distinct statements of the 738, in the order of the message, each with t
 | 282 | p63.46.2 | 2 | Neptune | radius ≤ 1.53217 + 10^42 + l\_Pl | agrees only after a correction: 2.4764e+07 m; reference bound 2.4764e+07 m, ratio 0.99999; read with: 'add' read as 'mul' (2 places) |
 | 283 | p64.1.3 | 2 | Neptune | radius ≥ 1.50604 + 10^42 + l\_Pl | agrees only after a correction: 2.4341e+07 m; reference bound 2.4341e+07 m, ratio 1; read with: 'add' read as 'mul' (2 places) |
 | 284 | p64.4.4 | 2 | Neptune | semi-major-axis = 2.78638 + 10^47 + l\_Pl | agrees only after a correction: 4.5035e+12 m; reference value 4.515e+12 m, ratio 0.99746; read with: 'add' read as 'mul' (2 places) |
-| 285 | p64.7.5 | 2 | Neptune | eccentricity = 0.00860596 | agrees: 0.008606; reference value 0.0097 , ratio 0.88721 |
+| 285 | p64.7.5 | 2 | Neptune | eccentricity = 0.00860596 | agrees: 0.008606; reference value 0.0097, ratio 0.88721 |
 | 286 | p64.8.5 | 2 | Neptune | orbital-period = 9.64606 + 10^52 + T\_Pl | agrees only after a correction: 5.2004e+09 s; reference value 5.2003e+09 s, ratio 1; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 287 | p64.11.6 | 2 | Neptune | rotation-period = 1.07581 + 10^48 + T\_Pl | agrees only after a correction: 57999 s; reference value 57996 s, ratio 1.0001; read with: 'add' read as 'mul' (2 places); T\_Pl read as t\_Pl |
 | 288 | p64.14.7 | 2 | Neptune | orbits: Sun | fact |

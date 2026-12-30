@@ -44,7 +44,7 @@ robot check. Print literature and forums were not searched.
 | Any list of errors in the message, the key or the decoded text | none |
 | The published digits and the published decoded text differ; which defects belong to which | none |
 | The word length, brackets, numerals, relations and operators follow from the digits by mechanical tests | none; the paper describes the order in which a human reader found them |
-| The key's *h* is used as ħ; the key's example of a number is wrong | none |
+| The key's *h* is used as ħ; one of its examples of numbers is wrong, another has no figure; one word is not listed | none |
 | Mercury and Venus, as encoded, contradict the third law of Kepler | none; the paper says the planets follow it |
 
 As everywhere on this page, "none" means that the search described above found nothing.

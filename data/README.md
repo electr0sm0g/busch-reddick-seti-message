@@ -4,8 +4,14 @@ In the repository this directory holds only this note. The programs read one fil
 it, `busch_reddick_message.txt`, which every reader writes on their own computer:
 
 ```bash
-python -m brdecode extract --download   # one request to arxiv.org; only the digits are kept
-python -m brdecode extract PAPER.pdf    # or: from a copy of the PDF that you downloaded
+python3 -m brdecode extract --download
+```
+
+makes one request to arxiv.org and keeps only the digits. From a copy of the PDF that you
+downloaded yourself (on Windows, `python` instead of `python3`):
+
+```bash
+python3 -m brdecode extract PAPER.pdf
 ```
 
 The PDF is that of M. W. Busch and R. M. Reddick, "Testing SETI Message Designs",

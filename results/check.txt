@@ -630,7 +630,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
         -> DIFFERS: 5.791e-70 m | reference value 5.7909e+10 m, ratio 1e-80 | read with: 'add' read as 'mul' (2 places)
            the digits agree with the reference; the power of ten is off by -80
  196  p57.41.6  x2  eccentricity = 0.0310221
-        -> AGREES: 0.20563 | reference value 0.2056 , ratio 1.0001
+        -> AGREES: 0.20563 | reference value 0.2056, ratio 1.0001
  197  p57.42.6  x2  orbital-period = add(add(1.1220322, pow(22, -302)), T_Pl)
         -> AGREES-AFTER: 7.6005e+06 s | reference value 7.6005e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed; T_Pl read as t_Pl
  198  p57.45.7  x2  rotation-period = add(add(21.1212003, pow(22, -301)), T_Pl)
@@ -655,7 +655,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  205  p58.23.4  x2  semi-major-axis = add(add(12.2301330, pow(22, -231)), l_Pl)
         -> AGREES-AFTER: 1.0821e+11 m | reference value 1.0821e+11 m, ratio 0.99999 | read with: 'add' read as 'mul' (2 places); sign of the exponent of ten reversed
  206  p58.26.5  x2  eccentricity = 0.0001233
-        -> AGREES: 0.0067749 | reference value 0.0068 , ratio 0.99631
+        -> AGREES: 0.0067749 | reference value 0.0068, ratio 0.99631
  207  p58.27.5  x2  orbital-period = add(add(3.0121320, pow(22, 302)), T_Pl)
         -> DIFFERS: 1.6719e+07 s | reference value 1.9414e+07 s, ratio 0.86116 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
            the reference would be written 3.2121313 where the message has 3.0121320
@@ -695,7 +695,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  217  p59.24.4  x2  semi-major-axis = add(add(21.1001200, pow(22, 231)), l_Pl)
         -> AGREES-AFTER: 1.496e+11 m | reference value 1.496e+11 m, ratio 1 | read with: 'add' read as 'mul' (2 places)
  218  p59.27.5  x2  eccentricity = 0.0010102
-        -> AGREES: 0.016724 | reference value 0.0167 , ratio 1.0014
+        -> AGREES: 0.016724 | reference value 0.0167, ratio 1.0014
  219  p59.28.5  x2  orbital-period = add(add(11.3122201, pow(22, 302)), T_Pl)
         -> AGREES-AFTER: 3.1558e+07 s | reference value 3.1558e+07 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  220  p59.31.6  x2  rotation-period = add(add(1.2121021, pow(22, 300)), T_Pl)
@@ -747,7 +747,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  234  p60.42.3  x2  semi-major-axis = add(add(2.1200312, pow(22, 223)), l_Pl)
         -> AGREES-AFTER: 3.8439e+08 m | reference value 3.844e+08 m, ratio 0.99998 | read with: 'add' read as 'mul' (2 places)
  235  p60.45.4  x2  eccentricity = 0.0032003
-        -> AGREES: 0.054871 | reference value 0.0549 , ratio 0.99946
+        -> AGREES: 0.054871 | reference value 0.0549, ratio 0.99946
  236  p60.46.4  x2  orbital-period = add(add(10.1200323, pow(22, 301)), T_Pl)
         -> AGREES-AFTER: 2.3606e+06 s | reference value 2.3606e+06 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  237  p61.1.5  x2  rotation-period = add(add(10.1200323, pow(22, 301)), T_Pl)
@@ -775,7 +775,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  245  p61.26.2  x2  semi-major-axis = add(add(1.1221002, pow(22, 232)), l_Pl)
         -> AGREES-AFTER: 2.2794e+11 m | reference value 2.2796e+11 m, ratio 0.99992 | read with: 'add' read as 'mul' (2 places)
  246  p61.29.3  x2  eccentricity = 0.0113322
-        -> AGREES: 0.093384 | reference value 0.0935 , ratio 0.99876
+        -> AGREES: 0.093384 | reference value 0.0935, ratio 0.99876
  247  p61.30.3  x2  orbital-period = add(add(1.0121312, pow(22, 303)), T_Pl)
         -> AGREES-AFTER: 5.9355e+07 s | reference value 5.9355e+07 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  248  p61.33.4  x2  rotation-period = add(add(1.2210323, pow(22, 300)), T_Pl)
@@ -811,7 +811,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  256  p62.21.5  x2  semi-major-axis = add(add(10.3101022, pow(22, 232)), l_Pl)
         -> AGREES-AFTER: 7.7855e+11 m | reference value 7.7848e+11 m, ratio 1.0001 | read with: 'add' read as 'mul' (2 places)
  257  p62.24.6  x2  eccentricity = 0.0030121
-        -> AGREES: 0.048401 | reference value 0.0487 , ratio 0.99386
+        -> AGREES: 0.048401 | reference value 0.0487, ratio 0.99386
  258  p62.25.6  x2  orbital-period = add(add(12.3301012, pow(22, 303)), T_Pl)
         -> AGREES-AFTER: 3.7425e+08 s | reference value 3.7434e+08 s, ratio 0.99977 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  259  p62.28.7  x2  rotation-period = add(add(12.2200220, pow(22, 233)), T_Pl)
@@ -856,7 +856,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  275  p63.27.6  x2  semi-major-axis = add(add(1.3013221, pow(22, 233)), l_Pl)
         -> AGREES-AFTER: 2.8767e+12 m | reference value 2.867e+12 m, ratio 1.0034 | read with: 'add' read as 'mul' (2 places)
  276  p63.30.7  x2  eccentricity = 0.0030011
-        -> AGREES: 0.04718 | reference value 0.0469 , ratio 1.006
+        -> AGREES: 0.04718 | reference value 0.0469, ratio 1.006
  277  p63.31.7  x2  orbital-period = add(add(10.3233211, pow(22, 310)), T_Pl)
         -> AGREES-AFTER: 2.661e+09 s | reference value 2.6512e+09 s, ratio 1.0037 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  278  p63.35.1  x2  rotation-period = add(add(1.0212231, pow(22, 300)), T_Pl)
@@ -876,7 +876,7 @@ STATEMENTS (each distinct statement once, with the positions of its copies)
  284  p64.4.4  x2  semi-major-axis = add(add(2.3021110, pow(22, 233)), l_Pl)
         -> AGREES-AFTER: 4.5035e+12 m | reference value 4.515e+12 m, ratio 0.99746 | read with: 'add' read as 'mul' (2 places)
  285  p64.7.5  x2  eccentricity = 0.0002031
-        -> AGREES: 0.008606 | reference value 0.0097 , ratio 0.88721
+        -> AGREES: 0.008606 | reference value 0.0097, ratio 0.88721
  286  p64.8.5  x2  orbital-period = add(add(21.2211121, pow(22, 310)), T_Pl)
         -> AGREES-AFTER: 5.2004e+09 s | reference value 5.2003e+09 s, ratio 1 | read with: 'add' read as 'mul' (2 places); T_Pl read as t_Pl
  287  p64.11.6  x2  rotation-period = add(add(1.0103122, pow(22, 300)), T_Pl)
